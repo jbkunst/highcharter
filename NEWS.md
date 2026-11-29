@@ -284,6 +284,10 @@ Bundled Highcharts JS: 12.6.2.
 
 ## Bug fixes
 
+* Thanks to @chenyangsu for the `hchart.survfit()` logarithmic percentage
+  scale correction and regression test (#854, commit
+  [b09bfb3](https://github.com/jbkunst/highcharter/commit/b09bfb3c3a663cc93e1e7a6399696e009b901e01)).
+
 * Spanish, Portuguese and Japanese presets translate the sound playback
   and MIDI download menu items.
 
