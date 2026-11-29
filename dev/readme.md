@@ -333,7 +333,10 @@ updates its scatter through a Shiny proxy. Keep both panels' dimensions and
 plot margins aligned, and use the same filtered cohort for counts and detail.
 
 `dev/build-shinylive.R` exports the apps to `live/<name>/` and shares one
-Shinylive runtime and one highcharter archive across them. In GitHub Actions,
+Shinylive runtime and one highcharter archive across them. Declare extra app
+dependencies in the export script's generated `DESCRIPTION`: Shinylive does
+not scan the example sources stored as `example.txt` for packages.
+In GitHub Actions,
 `dev-wasm` builds the checkout with the R installation in the webR image.
 It disables the image's rig APT repository before installing build dependencies.
 The pkgdown job receives its

@@ -19,11 +19,15 @@ build_shiny_gallery <- function(site_dir) {
     "highcharter.tar.gz"
   )
   # Shinylive discovers these imports before the example starts. Keep its
-  # dependency scan away from the CRAN release of highcharter.
+  # dependency scan away from the CRAN release of highcharter. Example sources
+  # use .txt below, so declare their additional packages here explicitly.
   write.dcf(
     cbind(
       Package = "galleryapp",
-      Imports = paste("shiny,", read.dcf("DESCRIPTION")[1, "Imports"])
+      Imports = paste(
+        "shiny, bslib, palmerpenguins,",
+        read.dcf("DESCRIPTION")[1, "Imports"]
+      )
     ),
     file.path(app, "DESCRIPTION")
   )
