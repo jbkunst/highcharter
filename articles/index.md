@@ -2,10 +2,12 @@
 
 ### Get started
 
-- [Highcharter](https://jkunst.com/highcharter/articles/highcharter.md):
+- [Get started](https://jkunst.com/highcharter/articles/highcharter.md):
 
-- [First steps on highcharter
-  package](https://jkunst.com/highcharter/articles/first-steps.md):
+  Explore the Charts, Stock and Maps bundle with a few complete
+  examples, then follow the guide for the kind of chart you need.
+
+- [First steps](https://jkunst.com/highcharter/articles/first-steps.md):
 
   Start here if this is your first time with highcharter. You’ll learn
   the main functions to get a chart from a data frame and some basic

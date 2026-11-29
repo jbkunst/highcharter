@@ -219,57 +219,10 @@ hchart(
 
 ## Pokemon
 
-Select a Pokémon type to explore its secondary types.
-
-Show R code
-
-``` r
-
-library(highcharter)
-library(dplyr)
-
-counts <- pokemon |>
-  count(type_1, type_2, type_1_color, name = "n") |>
-  mutate(type_2 = coalesce(type_2, paste("Only", type_1)))
-
-nodes <- data_to_hierarchical(counts, c(type_1, type_2), n)
-palette <- setNames(pokemon$type_1_color, pokemon$type_1)
-nodes <- lapply(nodes, function(node) {
-  if (node$level == 1L) {
-    node$color <- unname(palette[node$name])
-  }
-  node$name <- tools::toTitleCase(node$name)
-  node
-})
-
-label_style <- list(fontFamily = "Shadows Into Light", fontSize = "15px")
-
-hchart(
-  nodes,
-  type = "treemap",
-  name = "All Pokémon",
-  allowTraversingTree = TRUE,
-  breadcrumbs = list(
-    buttonTheme = list(style = label_style),
-    separator = list(style = label_style)
-  ),
-  dataLabels = list(
-    style = c(
-      label_style,
-      list(fontWeight = "normal", color = "contrast", textOutline = "none")
-    )
-  ),
-  layoutAlgorithm = "squarified",
-  levelIsConstant = FALSE,
-  levels = list(list(level = 1, dataLabels = list(enabled = TRUE)))
-) |>
-  hc_title(
-    text = "Pokémon by type",
-    style = list(fontFamily = "Shadows Into Light", fontWeight = "normal")
-  ) |>
-  hc_tooltip(style = label_style) |>
-  hc_size(height = 480)
-```
+See the [interactive Pokémon
+treemap](https://jkunst.com/highcharter/articles/drilldown.html#pokemon-types)
+for primary and secondary types, including the complete data preparation
+and R code.
 
 ## A reading survey on a Likert scale
 
@@ -480,12 +433,16 @@ overlay keeps both axes legible over the stars.
 
 ## Word cloud
 
-The 160 most frequent terms in R’s graphics manual fill the cloud. Word
-size reflects the number of mentions across help-page descriptions.
+The 160 most frequent terms in R’s graphics manual fill the cloud,
+excluding generic words such as “plot” and “plots”. Word size reflects
+the number of mentions across help-page descriptions. The cloud uses IBM
+Plex Sans.
 
 Show R code
 
 ``` r
+
+library(highcharter)
 
 manual <- tools::Rd_db("graphics")
 descriptions <- vapply(
@@ -513,6 +470,8 @@ stopwords <- c(
   "will",
   "function",
   "functions",
+  "plot",
+  "plots",
   "specified",
   "their",
   "other",
@@ -536,7 +495,7 @@ hchart(
   rotation = list(from = -45, to = 45, orientations = 5),
   minFontSize = 8,
   maxFontSize = 42,
-  style = list(fontFamily = "Georgia, serif", fontWeight = "bold")
+  style = list(fontFamily = "IBM Plex Sans", fontWeight = "normal")
 ) |>
   hc_colors(c("#143f50", "#276774", "#347c74", "#9a5435", "#614876")) |>
   hc_title(text = "The language of R graphics") |>
@@ -555,6 +514,8 @@ prerequisites and the filled portion of each bar shows completion.
 Show R code
 
 ``` r
+
+library(highcharter)
 
 tasks <- data.frame(
   name = c("Import", "Clean", "Explore", "Model", "Review", "Publish"),
@@ -605,64 +566,12 @@ hchart(tasks, "gantt", name = "Release plan") |>
   hc_size(height = 355)
 ```
 
-## Volcanoes along the southern Andes
+## Volcanoes and plate boundaries
 
-Eight volcanoes form a chain inland from the offshore boundary of the
-Nazca and South American plates. Hover over a triangle to identify a
-volcano. The GeoJSON contains the boundary as a line and the volcanoes
-as points, so the two layers get separate legend entries. [Download the
-map
-layers](https://jkunst.com/highcharter/articles/data/southern-andes.geojson).
-
-Volcano locations come from the [Smithsonian Global Volcanism
-Program](https://volcano.si.edu/). The boundary comes from Peter Bird’s
-[PB2002 model](https://doi.org/10.1029/2001GC000252), converted to
-GeoJSON by [Hugo Ahlenius, Nordpil and
-contributors](https://github.com/fraxen/tectonicplates).
-
-Show R code
-
-``` r
-
-andes <- geojsonio::geojson_list(geojsonio::as.json(
-  "data/southern-andes.geojson"
-))
-
-hcmap(
-  "cl",
-  name = "Chile",
-  nullColor = "#e5eceb",
-  enableMouseTracking = FALSE,
-  showInLegend = FALSE
-) |>
-  hc_add_series(data = andes, name = c("Plate boundary", "Volcanoes")) |>
-  hc_mapView(
-    fitToGeometry = list(
-      type = "MultiPoint",
-      coordinates = list(c(-76, -42.5), c(-70.4, -35.7))
-    )
-  ) |>
-  hc_plotOptions(
-    mapline = list(color = "#265675", lineWidth = 3),
-    mappoint = list(
-      color = "#b34e30",
-      marker = list(symbol = "triangle", radius = 5),
-      dataLabels = list(
-        filter = list(property = "name", operator = "==", value = "Villarrica")
-      )
-    )
-  ) |>
-  hc_legend(enabled = TRUE) |>
-  hc_title(text = "Volcanoes along the southern Andes") |>
-  hc_tooltip(headerFormat = "", pointFormat = "{point.name}")
-```
-
-### Explore the global distribution
-
-Switch from the regional view to the full Holocene catalogue. Each
-triangle marks a volcano, including submarine features. Hover for its
-name, country, landform and elevation. Toggle the plate boundaries in
-the legend to compare the volcanic arcs around the Pacific with
+Start in southern Chile, then use the minus zoom button to explore the
+global Holocene catalogue. Each triangle marks a volcano, including
+submarine features. Hover for its name, country, landform and elevation.
+Toggle the plate boundaries in the legend to compare volcanic arcs with
 volcanoes in plate interiors.
 
 Show R code
@@ -676,15 +585,20 @@ hcmap(
   "custom/world.topo.json",
   name = "Land",
   showInLegend = FALSE,
-  nullColor = "rgba(92,126,118,0.20)",
+  nullColor = "#424242",
   borderWidth = 0.3,
   enableMouseTracking = FALSE
 ) |>
+  hc_chart(backgroundColor = "#161C20") |>
+  hc_mapView(
+    center = c(-73, -39),
+    zoom = 5
+  ) |>
   hc_add_series(
     type = "mapline",
     name = "Plate boundaries",
     data = lapply(plates$features, function(f) list(geometry = f$geometry)),
-    color = "#547682",
+    color = "#d35400",
     lineWidth = 1.2,
     enableMouseTracking = FALSE
   ) |>
@@ -693,23 +607,28 @@ hcmap(
     "mappoint",
     hcaes(name = name, lon = lon, lat = lat),
     name = "Holocene volcanoes",
-    color = "rgba(175,68,40,0.76)",
+    color = "rgba(241,196,15,0.65)",
     marker = list(symbol = "triangle", radius = 3),
     dataLabels = list(enabled = FALSE),
     turboThreshold = 0
   ) |>
-  hc_title(text = "Volcanoes and plate boundaries") |>
-  hc_subtitle(
-    text = "1,215 Holocene volcanoes · Smithsonian Global Volcanism Program"
+  hc_title(
+    text = "Volcanoes and plate boundaries",
+    style = list(color = "#f0f0f0")
   ) |>
-  hc_legend(enabled = TRUE) |>
+  hc_subtitle(
+    text = "1,215 Holocene volcanoes · Smithsonian Global Volcanism Program",
+    style = list(color = "#c4c4c4")
+  ) |>
+  hc_legend(enabled = TRUE, itemStyle = list(color = "#f0f0f0")) |>
   hc_mapNavigation(enabled = TRUE, enableMouseWheelZoom = FALSE) |>
   hc_tooltip(
     headerFormat = "",
     pointFormat = "<b>{point.name}</b> · {point.country}<br>{point.landform}<br>Elevation: {point.elevation:,.0f} m"
   ) |>
   hc_caption(
-    text = "Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil."
+    text = "Use the minus (−) zoom button to explore the rest of the world.<br>Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil.",
+    style = list(color = "#c4c4c4")
   )
 ```
 
@@ -717,112 +636,6 @@ hcmap(
 extract](https://jkunst.com/highcharter/articles/data/holocene-volcanoes.csv.gz)
 · [Download the simplified plate
 boundaries](https://jkunst.com/highcharter/articles/data/plate-boundaries.geojson.gz).
-
-## South Atlantic wind field
-
-On 27 March 2004, Hurricane Catarina approached southern Brazil. This
-snapshot shows ERA5 wind at 10 m at 18:00 UTC. Each arrow points
-downwind and its color gives the speed. Sampling the 0.25° reanalysis
-every 0.75° keeps the circulation legible at this scale. Hover over an
-arrow for its speed and bearing. [Copernicus
-ERA5](https://doi.org/10.24381/cds.adbb2d47) · [NASA satellite image of
-Catarina](https://science.nasa.gov/earth/earth-observatory/rare-south-atlantic-tropical-cyclone-12939/).
-
-Show R code
-
-``` r
-
-wind <- read.csv(system.file(
-  "extdata",
-  "catarina-wind.csv",
-  package = "highcharter"
-))
-wind$speed <- sqrt(wind$u^2 + wind$v^2)
-wind$bearing <- (atan2(wind$u, wind$v) * 180 / pi + 360) %% 360
-
-# Draw each arrow in local east/north coordinates, then convert to longitude/latitude.
-arrows <- lapply(seq_len(nrow(wind)), function(i) {
-  cell <- wind[i, ]
-  angle <- cell$bearing * pi / 180
-  along <- c(-0.24, 0.24, 0.08, 0.24, 0.08)
-  across <- c(0, 0, -0.09, 0, 0.09)
-  east <- along * sin(angle) + across * cos(angle)
-  north <- along * cos(angle) - across * sin(angle)
-  coordinates <- Map(
-    c,
-    cell$lon + east / cos(cell$lat * pi / 180),
-    cell$lat + north
-  )
-  list(
-    value = cell$speed,
-    bearing = cell$bearing,
-    lon = cell$lon,
-    lat = cell$lat,
-    geometry = list(type = "LineString", coordinates = coordinates)
-  )
-})
-
-hcmap(
-  "custom/world.topo.json",
-  nullColor = "#f0eee8",
-  borderColor = "#a8b1af",
-  showInLegend = FALSE,
-  enableMouseTracking = FALSE
-) |>
-  hc_chart(plotBackgroundColor = "#eaf3f6") |>
-  hc_mapView(
-    projection = list(name = "WebMercator"),
-    padding = 0,
-    fitToGeometry = list(
-      type = "MultiPoint",
-      coordinates = list(c(-56, -33.5), c(-40.5, -22.75))
-    )
-  ) |>
-  hc_add_series(
-    type = "mapline",
-    name = "10 m wind",
-    data = arrows,
-    colorKey = "value",
-    lineWidth = 2,
-    tooltip = list(
-      pointFormat = "{point.lat:.1f}°, {point.lon:.1f}° · {point.value:.1f} m/s towards {point.bearing:.0f}°"
-    )
-  ) |>
-  hc_colorAxis(
-    min = 0,
-    max = 15,
-    tickPositions = c(0, 3, 6, 9, 12, 15),
-    stops = color_stops(colors = c("#497991", "#137b78", "#c87b21", "#a63742"))
-  ) |>
-  hc_legend(
-    layout = "horizontal",
-    align = "center",
-    title = list(text = "Wind speed (m/s)")
-  ) |>
-  hc_add_series(
-    type = "mappoint",
-    name = "Coastal cities",
-    showInLegend = FALSE,
-    color = "#45434a",
-    marker = list(radius = 2),
-    data = list(
-      list(name = "Florianópolis", lon = -48.55, lat = -27.60),
-      list(name = "Porto Alegre", lon = -51.23, lat = -30.03)
-    ),
-    dataLabels = list(
-      enabled = TRUE,
-      format = "{point.name}",
-      align = "right",
-      style = list(fontSize = "10px", fontWeight = "normal")
-    )
-  ) |>
-  hc_caption(
-    text = "Wind: Copernicus Climate Change Service (ERA5), sampled at 0.75°."
-  ) |>
-  hc_title(text = "Catarina off the coast of Brazil") |>
-  hc_subtitle(text = "Surface wind · 27 March 2004, 18:00 UTC") |>
-  hc_size(height = 500)
-```
 
 ## Tile map
 
@@ -834,6 +647,8 @@ grid](https://gist.github.com/maartenzam/787498bbc07ae06b637447dbd430ea0a).
 Show R code
 
 ``` r
+
+library(highcharter)
 
 grid_file <- system.file(
   "extdata",

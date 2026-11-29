@@ -1,4 +1,10 @@
 // Keep the initializer in pkgdown's shared asset, including on the 404 page.
+// Preserve bookmarks to the wind example after moving it from Showcase to Maps.
+if (window.location.pathname.endsWith('/articles/showcase.html') &&
+    window.location.hash === '#south-atlantic-wind-field') {
+  window.location.replace('maps.html#south-atlantic-wind-field');
+}
+
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 gtag('js', new Date());

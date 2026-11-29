@@ -1,4 +1,4 @@
-# First steps on highcharter package
+# First steps
 
 ## Introduction
 

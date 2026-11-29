@@ -39,6 +39,11 @@
         this.playControls = H.createElement('div', {
             id: 'play-controls'
         }, null, this.chart.renderTo, null);
+        // Match the chart theme rather than the surrounding page's defaults.
+        H.css(this.playControls, {
+            color: this.chart.options.colors[0],
+            fontFamily: this.chart.options.chart.style.fontFamily
+        });
 
         // Play/pause HTML-button
         this.playPauseBtn = H.createElement('button', {
@@ -58,6 +63,7 @@
         // Important: max must be set before value in order to allow for
         // higher numbers than 100.
         this.playRange.value = H.pick(this.options.startIndex, this.dataLength - 1);
+        H.css(this.playRange, { accentColor: this.chart.options.colors[0] });
 
         // Play-range HTML-output
         this.playOutput = H.createElement('label', {

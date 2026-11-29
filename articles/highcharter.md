@@ -1,4 +1,9 @@
-# Highcharter
+# Get started
+
+Explore Charts, Stock and Maps below, then continue with the guide for
+the kind of chart you need. For a step-by-step tutorial on building and
+customizing a chart, see [First
+steps](https://jkunst.com/highcharter/articles/first-steps.md).
 
 ## Highcharts
 

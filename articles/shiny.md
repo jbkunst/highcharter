@@ -79,12 +79,13 @@ and `input$eq_point_drag$y` gives its gain during a drag.
 
 ## Linked views
 
-The dotplot shows mean petal length by species, rounded to the nearest
-millimeter. With `colorByPoint = TRUE`, each species gets its own color.
-Pause over a species for 200 ms or click it for an immediate selection.
-The detail shows petal length and width for its 50 flowers in the same
-color. A Shiny proxy animates the 50 dots to the new species’
-measurements and updates the color and title. The axes stay fixed for
+Each dot counts one penguin with recorded bill length and depth. The
+species have different sample sizes: 151 Adelie, 68 Chinstrap and 123
+Gentoo. Two birds without bill measurements are omitted from both views.
+With `colorByPoint = TRUE`, each species gets its own color. Pause over
+a species for 200 ms or click it for an immediate selection. A Shiny
+proxy updates the detail’s points, color and title. Both panels have the
+same size and aligned plotting areas; the detail axes stay fixed for
 comparison.
 
 [Open the app in its own

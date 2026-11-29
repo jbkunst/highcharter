@@ -667,6 +667,13 @@ hchart(schedule, "gantt", name = "Tasks") |>
 [See the release schedule with dependencies and completion
 bars](https://jkunst.com/highcharter/articles/showcase.html#gantt-schedules).
 
+Show R code
+
+``` r
+
+library(highcharter)
+```
+
 ### Venn intersections
 
 These illustrative counts describe overlapping skills among 100
@@ -726,6 +733,13 @@ hchart(
   hc_size(height = 310)
 ```
 
+Show R code
+
+``` r
+
+library(highcharter)
+```
+
 ### solidgauge
 
 Show R code
@@ -774,12 +788,12 @@ highchart() |>
 ### Related articles
 
 Explore the finished [world tile
-map](https://jkunst.com/highcharter/articles/showcase.html#tile-map),
+map](https://jkunst.com/highcharter/articles/showcase.html#tile-map) and
 [word
 cloud](https://jkunst.com/highcharter/articles/showcase.html#word-cloud)
-and [wind
-map](https://jkunst.com/highcharter/articles/showcase.html#south-atlantic-wind-field)
-in Showcase.
+in Showcase, and the [wind
+map](https://jkunst.com/highcharter/articles/maps.html#south-atlantic-wind-field)
+in Maps.
 
 See [Icons and
 pictograms](https://jkunst.com/highcharter/articles/showcase.html#icons-and-pictograms)
@@ -837,43 +851,61 @@ hchart(
 )
 ```
 
-The `bellcurve` series fits a normal curve using the sample mean and
-standard deviation. This example uses all 32 fuel-economy observations
-in `mtcars`. For a kernel density estimate, see
+### Derived series and targets
+
+The histogram and normal bell curve use the 32 fuel-economy observations
+in `mtcars`. Highcharts derives both from a hidden base series. Pareto
+combines counts sorted from largest to smallest with their cumulative
+percentage. The bullet compares three daily temperatures with a target
+of 18 °C. For a kernel density estimate, see
 [Densities](https://jkunst.com/highcharter/articles/hchart.html#densities).
 
-Show R code
+Show derived series and target charts in R
 
 ``` r
 
 fuel <- mtcars |> transmute(x = row_number(), y = mpg)
-hchart(fuel, "scatter", id = "fuel", visible = FALSE, showInLegend = FALSE) |>
-  hc_add_series(
-    type = "bellcurve",
-    baseSeries = "fuel",
-    name = "Normal curve"
-  ) |>
-  hc_xAxis(title = list(text = "Fuel economy (mpg)"))
-```
-
-### Comparing a measurement with a target
-
-The bullet compares ten daily means (`y`) with a `target` of 18 °C.
-
-Show R code
-
-``` r
-
-daily <- tibble::tibble(
-  name = paste(rep(c("W1", "W2"), each = 5), rep(temperatures$name, 2)),
-  y = c(temperatures$y, 18, 19, 17, 20, 18)
+issues <- data.frame(
+  name = c("Delivery", "Packaging", "Payment", "Other"),
+  y = c(40, 30, 20, 10)
 )
-hchart(
-  daily,
-  "bullet",
-  hcaes(x = name, y = y, target = 18),
-  colorByPoint = TRUE
-) |>
-  hc_yAxis(title = list(text = "Temperature (°C)")) |>
-  hc_size(height = 300)
+
+gallery(c("bellcurve", "histogram", "pareto", "bullet"), function(type) {
+  if (type %in% c("bellcurve", "histogram")) {
+    return(
+      hchart(fuel, "scatter", id = "fuel", visible = FALSE) |>
+        hc_add_series(type = type, baseSeries = "fuel", name = type) |>
+        hc_xAxis(title = list(text = "Fuel economy (mpg)")) |>
+        hc_yAxis(title = list(text = ""))
+    )
+  }
+  if (type == "pareto") {
+    return(
+      hchart(issues, "column", hcaes(x = name, y = y), id = "issues") |>
+        hc_yAxis(
+          list(title = list(text = "")),
+          list(
+            min = 0,
+            max = 100,
+            opposite = TRUE,
+            title = list(text = ""),
+            labels = list(format = "{value}%")
+          )
+        ) |>
+        hc_add_series(
+          type = "pareto",
+          baseSeries = "issues",
+          yAxis = 1,
+          name = "Cumulative share",
+          tooltip = list(valueSuffix = "%")
+        )
+    )
+  }
+  hchart(
+    head(temperatures, 3),
+    "bullet",
+    hcaes(x = name, y = y, target = 18)
+  ) |>
+    hc_yAxis(title = list(text = "Temperature (°C)"))
+})
 ```

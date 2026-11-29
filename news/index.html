@@ -21,7 +21,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Get started</h6></li>
-    <li><a class="dropdown-item" href="../articles/first-steps.html">First steps on highcharter package</a></li>
+    <li><a class="dropdown-item" href="../articles/first-steps.html">First steps</a></li>
     <li><a class="dropdown-item" href="../articles/hchart.html">hchart Function</a></li>
     <li><a class="dropdown-item" href="../articles/data-helpers.html">Prepare chart data with data helpers</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -70,6 +70,11 @@
 <ul><li><p><code><a href="../reference/hc_connect.html">hc_connect()</a></code> links tooltips, crosshairs, X zoom and legend visibility across widgets in HTML documents, including separate Quarto chunks.</p></li>
 <li><p>Cluster dendrograms use a native treegraph with rectangular branches at the observed merge heights. Set <code>link$type</code> to change the branch shape.</p></li>
 </ul><div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/hchart.html">hchart()</a></code> accepts <code>type = "treegraph"</code> for cluster trees to use a native layout by tree depth, and <code>type = "networkgraph"</code> for igraph networks to arrange nodes in the browser. Existing layouts remain the defaults.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="upgrading-from-cran-development-version">Upgrading from CRAN 0.9.5<a class="anchor" aria-label="anchor" href="#upgrading-from-cran-development-version"></a></h3>
 <ul><li>CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 12.6.2.</li>
 <li>highcharter now requires R 4.1 or later. New code can use the base R pipe <code>|&gt;</code>. Packages that import <code>%&gt;%</code> from highcharter should import it from magrittr instead.</li>
@@ -103,7 +108,7 @@
 <li><p>This release replaces the per-preset constructors with one public constructor. The collection keeps <code>tufte</code> as its single Tufte preset. The theme vignette shows how to recreate the former <code>tufte2</code> bar style. This release refreshes <code>ft</code> and <code>economist</code> and adds <code>carbon</code>, <code>cloudscape</code> and <code>bslib</code>. Cloudscape uses the AWS chart palette and Open Sans, with circular markers and gridlines on both axes. The bslib preset inherits Bootstrap colors and the base font.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-development-version-1">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version-1"></a></h3>
 <ul><li><p><code><a href="../reference/hchart.html">hchart()</a></code> draws the counterfactual prediction, pointwise effect and cumulative effect from a <code>CausalImpact</code> fit with posterior intervals and a marker at the start of the intervention (<a href="https://github.com/jbkunst/highcharter/issues/274" class="external-link">#274</a>).</p></li>
 <li><p><code><a href="../reference/color_stops.html">color_stops()</a></code> accepts optional <code>positions</code> to place each supplied color at an exact point on the gradient.</p></li>
 <li><p><code>hchart(ecdf(x))</code> draws an empirical cumulative distribution as a step line.</p></li>
@@ -148,7 +153,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p><code><a href="../reference/hchart.html">hchart()</a></code> now uses the levels of a factor mapped to <code>x</code> to order the x-axis categories, including when the data are split into series (<a href="https://github.com/jbkunst/highcharter/issues/373" class="external-link">#373</a>).</p></li>
+<ul><li><p>Spanish, Portuguese and Japanese presets translate the sound playback and MIDI download menu items.</p></li>
+<li><p>Motion playback controls use the chart theme’s base color and font.</p></li>
+<li><p>Native networkgraph tooltips display vertex names through <code>nodeFormat</code>.</p></li>
+<li><p>Cluster dendrogram labels contrast with the chart background instead of the invisible node markers, keeping leaf names readable on light themes.</p></li>
+<li><p><code><a href="../reference/hchart.html">hchart()</a></code> now uses the levels of a factor mapped to <code>x</code> to order the x-axis categories, including when the data are split into series (<a href="https://github.com/jbkunst/highcharter/issues/373" class="external-link">#373</a>).</p></li>
 <li><p>Table tooltips show whole counts without decimal places. Matrix heatmaps, tilemaps and contours honor <code>hc_tooltip(valueDecimals = ...)</code>.</p></li>
 <li><p><code><a href="../reference/hcmap.html">hcmap()</a></code> and <code><a href="../reference/hc_add_series_map.html">hc_add_series_map()</a></code> use the column named by <code>value</code> even when the input already contains a different column called <code>value</code>.</p></li>
 <li><p>Joined maps use the data range for their color scale. Adding a map layer with <code><a href="../reference/hc_add_series_map.html">hc_add_series_map()</a></code> preserves any color axes already configured. Use <code>hc_colorAxis(min = 0)</code> for a scale that starts at zero.</p></li>

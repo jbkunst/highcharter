@@ -12,6 +12,13 @@ Bundled Highcharts JS: 12.6.2.
   at the observed merge heights. Set `link$type` to change the branch
   shape.
 
+### New features
+
+- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
+  accepts `type = "treegraph"` for cluster trees to use a native layout
+  by tree depth, and `type = "networkgraph"` for igraph networks to
+  arrange nodes in the browser. Existing layouts remain the defaults.
+
 ### Upgrading from CRAN 0.9.5
 
 - CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to
@@ -386,6 +393,18 @@ Bundled Highcharts JS: 12.6.2.
   library.
 
 ### Bug fixes
+
+- Spanish, Portuguese and Japanese presets translate the sound playback
+  and MIDI download menu items.
+
+- Motion playback controls use the chart theme’s base color and font.
+
+- Native networkgraph tooltips display vertex names through
+  `nodeFormat`.
+
+- Cluster dendrogram labels contrast with the chart background instead
+  of the invisible node markers, keeping leaf names readable on light
+  themes.
 
 - [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) now
   uses the levels of a factor mapped to `x` to order the x-axis

@@ -41,9 +41,6 @@ to supply a JavaScript callback.
 library(dplyr)
 #> 
 #> Attaching package: ‘dplyr’
-#> The following objects are masked from ‘package:igraph’:
-#> 
-#>     as_data_frame, groups, union
 #> The following objects are masked from ‘package:stats’:
 #> 
 #>     filter, lag

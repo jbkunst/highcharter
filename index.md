@@ -41,8 +41,10 @@ drilldown, annotations, exporting and accessibility features.
 
 ## Where to start
 
+- [Get started](https://jkunst.com/highcharter/articles/highcharter.md):
+  explore what’s possible with Charts, Stock and Maps.
 - [First steps](https://jkunst.com/highcharter/articles/first-steps.md):
-  create your first chart from a data frame.
+  build and customize your first chart from a data frame.
 - [`hchart()` guide](https://jkunst.com/highcharter/articles/hchart.md):
   chart time series, forecasts and other R objects.
 - [Showcase](https://jkunst.com/highcharter/articles/showcase.md):

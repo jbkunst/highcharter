@@ -277,7 +277,7 @@ Move the slider from January to July to compare summer and winter across
 the four cities. Each cell follows the same city and day of the month
 through 2025. Use the first 28 days so every month has the same grid.
 Each step updates the cell’s `value` while the color scale stays fixed
-in degrees Celsius.
+in degrees Celsius. Playback advances one month every 1.5 seconds.
 
 ``` r
 
@@ -319,26 +319,98 @@ highchart() |>
     headerFormat = "",
     pointFormat = "{series.yAxis.categories.(point.y)}, day {series.xAxis.categories.(point.x)}<br>{point.value:.1f} °C"
   ) |>
-  hc_motion(labels = month.name, startIndex = 0, magnet = list(step = 1))
+  hc_motion(
+    labels = month.name,
+    startIndex = 0,
+    magnet = list(step = 1),
+    updateInterval = 1500
+  )
 ```
 
 ## Chart language
 
-Open the export menu on each chart to compare the same controls in
-Chilean Spanish and French. Each widget captures the language in effect
-when it is created. Restore the previous setting with `options(old)`
-after creating them.
+Hover over a month to compare its date in Spanish, French, Portuguese,
+Norwegian Bokmål, Simplified Chinese and Japanese across six connected
+Stock charts. The first 36 months of `AirPassengers` keep individual
+months easy to inspect. Use the translated range buttons to change the
+period in all six panels, and open each export menu to compare its
+controls. Each widget captures its own language when created;
+`options(old)` restores the previous session setting after building the
+grid.
 
 ``` r
 
-old <- hc_set_language("es-CL")
-spanish <- hchart(AirPassengers) |> hc_exporting(enabled = TRUE)
-hc_set_language("fr-FR")
-french <- hchart(AirPassengers) |> hc_exporting(enabled = TRUE)
+library(highcharter)
+hc_set_theme("hcrt")
+
+locales <- c(
+  "Spanish (Chile)" = "es-CL",
+  "French" = "fr-FR",
+  "Portuguese (Brazil)" = "pt-BR",
+  "Norwegian (Bokmal)" = "nb-NO",
+  "Simplified Chinese" = "zh-CN",
+  "Japanese" = "ja-JP"
+)
+old <- options("highcharter.lang")
+charts <- lapply(names(locales), function(language) {
+  hc_set_language(locales[[language]])
+  highchart(type = "stock") |>
+    hc_add_series(head(AirPassengers, 36), name = "Passengers") |>
+    # Raise the chart's stacking context while its export menu is open.
+    hc_chart(
+      events = list(
+        exportMenuShown = JS(
+          "function () { this.container.style.zIndex = '1'; }"
+        ),
+        exportMenuHidden = JS(
+          "function () { this.container.style.zIndex = '0'; }"
+        )
+      )
+    ) |>
+    hc_title(text = language) |>
+    # Permit one-month ranges with monthly observations.
+    hc_xAxis(crosshair = TRUE, minRange = 28 * 86400000) |>
+    hc_yAxis(title = list(text = NULL)) |>
+    hc_legend(enabled = FALSE) |>
+    hc_navigator(enabled = FALSE) |>
+    hc_scrollbar(enabled = FALSE) |>
+    hc_rangeSelector(enabled = TRUE, selected = 5) |>
+    hc_tooltip(
+      xDateFormat = "%[B] %Y",
+      valueDecimals = 0,
+      outside = TRUE,
+      split = FALSE
+    ) |>
+    hc_exporting(enabled = TRUE) |>
+    hc_connect("chart-language", sync = c("hover", "zoom")) |>
+    hc_size(height = 380)
+})
 options(old)
 
-htmltools::tagList(spanish, french)
+language_grid <- htmltools::browsable(htmltools::tagList(
+  htmltools::tags$meta(
+    name = "viewport",
+    content = "width=device-width, initial-scale=1"
+  ),
+  htmltools::tags$style(
+    ".chart-language-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+     .chart-language-grid > div { min-width: 0; }
+     @media (max-width: 575px) { .chart-language-grid { grid-template-columns: 1fr; } }"
+  ),
+  htmltools::div(class = "chart-language-grid", charts),
+  htmltools::tags$p(
+    "Japanese interface labels are AI-generated translations, not human-reviewed. Localized dates use the browser's Intl formatting."
+  )
+))
+
+if (interactive()) {
+  print(language_grid)
+}
+language_grid
 ```
+
+Japanese interface labels are AI-generated translations, not
+human-reviewed. Localized dates use the browser's Intl formatting.
 
 [`hc_set_language()`](https://jkunst.com/highcharter/reference/hc_language.md)
 selects the text shown in chart controls. To choose the typeface for

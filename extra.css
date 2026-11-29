@@ -82,6 +82,41 @@ main h3, main h4, main h5 { font-weight: 400; }
   height: auto;
   aspect-ratio: 166 / 192;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .template-home .page-header .logo {
+    animation: home-sticker-turn 24s ease-in-out infinite;
+  }
+}
+@keyframes home-sticker-turn {
+  0%, 80%, 100% {
+    content: url("home-hex.svg");
+    transform: perspective(600px) rotateY(0deg);
+  }
+  82% {
+    content: url("home-hex.svg");
+    transform: perspective(600px) rotateY(90deg);
+  }
+  82.01% {
+    content: url("logo.png");
+    transform: perspective(600px) rotateY(-90deg);
+  }
+  84%, 90% {
+    content: url("logo.png");
+    transform: perspective(600px) rotateY(0deg);
+  }
+  92% {
+    content: url("logo.png");
+    transform: perspective(600px) rotateY(90deg);
+  }
+  92.01% {
+    content: url("home-hex.svg");
+    transform: perspective(600px) rotateY(-90deg);
+  }
+  94% {
+    content: url("home-hex.svg");
+    transform: perspective(600px) rotateY(0deg);
+  }
+}
 .template-article-index h3,
 .template-article-index .h3,
 .template-article-index a { font-weight: 400; }
