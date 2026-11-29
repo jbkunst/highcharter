@@ -72,7 +72,7 @@ network_comparison <- htmltools::browsable(htmltools::tagList(
   htmltools::div(class = "layout-comparison", fixed, native)
 ))
 
-if (interactive()) {
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
   print(network_comparison)
 }
 network_comparison

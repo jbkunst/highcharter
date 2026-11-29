@@ -1,5 +1,11 @@
 # Chart example data
 
+- `holocene-volcanoes.csv.gz` contains the 1,215 Holocene entries in the [May 2026 Smithsonian GVP snapshot distributed by moderndive](https://github.com/moderndive/volcanoes/tree/7afe3f61fbce18173f41cd009a4c53b7468ea407). It retains the volcano ID, name, country, primary volcano type, coordinates and elevation in metres. [Smithsonian Global Volcanism Program terms and attribution](https://volcano.si.edu/gvp_terms.cfm).
+- `plate-boundaries.geojson.gz` retains the named lines of [PB2002](https://github.com/fraxen/tectonicplates/blob/339b0c56563c118307b1f4542703047f5f698fae/GeoJSON/PB2002_boundaries.json), simplified at 0.2 degrees and rounded to two decimals for the world map. Peter Bird, converted by Hugo Ahlenius, Nordpil and contributors, [ODC Attribution 1.0](https://opendatacommons.org/licenses/by/1-0/).
+- `stars.csv` preserves the 404-star sample used in [Nadieh Bremer's Hertzsprung–Russell diagram](https://bl.ocks.org/nbremer/eb0d1fd4118b731d069e2ff98dfadc47), formerly distributed as `highcharter::stars`.
+
+`stars-field.jpg` is the background photograph [ESO/Digitized Sky Survey 2, around the Hubble Ultra Deep Field](https://www.eso.org/public/images/eso1832b/), credited in the Stars example. The script embeds this local image so it also works outside the website.
+
 `les-miserables.csv` contains 254 weighted co-appearance links among 77
 characters from Victor Hugo's novel, compiled by Donald Knuth for the
 [Stanford GraphBase](https://www-cs.stanford.edu/~knuth/sgb.html), whose original

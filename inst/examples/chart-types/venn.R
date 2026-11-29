@@ -28,7 +28,7 @@ skills <- tibble::tibble(
 ) |>
   dplyr::mutate(label = ifelse(lengths(sets) == 1L, name, as.character(value)))
 
-hchart(
+chart <- hchart(
   skills,
   "venn",
   name = "Analysts",
@@ -52,3 +52,8 @@ hchart(
     style = list(fontSize = "11px")
   ) |>
   hc_size(height = 310)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart

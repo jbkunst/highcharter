@@ -17,7 +17,7 @@ nodes <- lapply(nodes, function(node) {
 
 label_style <- list(fontFamily = "Shadows Into Light", fontSize = "15px")
 
-hchart(
+chart <- hchart(
   nodes,
   type = "treemap",
   name = "All Pokémon",
@@ -42,3 +42,8 @@ hchart(
   ) |>
   hc_tooltip(style = label_style) |>
   hc_size(height = 480)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart

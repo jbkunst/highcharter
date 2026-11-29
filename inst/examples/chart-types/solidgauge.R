@@ -7,7 +7,7 @@ col_stops <- data.frame(
   stringsAsFactors = FALSE
 )
 
-highchart() |>
+chart <- highchart() |>
   hc_chart(type = "solidgauge") |>
   hc_pane(
     startAngle = -90,
@@ -38,3 +38,8 @@ highchart() |>
     )
   ) |>
   hc_size(height = 300)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart

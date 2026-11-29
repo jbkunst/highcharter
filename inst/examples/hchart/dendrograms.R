@@ -37,10 +37,24 @@ dendrogram_comparison <- htmltools::browsable(htmltools::tagList(
      .layout-comparison > div { min-width: 0; }
      @media (max-width: 800px) { .layout-comparison { grid-template-columns: 1fr; } }"
   ),
-  htmltools::div(class = "layout-comparison", heights, tree)
+  htmltools::tags$section(
+    htmltools::tags$button(
+      "Change branches",
+      type = "button",
+      class = "btn btn-outline-primary btn-sm",
+      onclick = "
+        const panel = this.closest('section');
+        const chart = Highcharts.charts.find(c => c && panel.contains(c.renderTo));
+        const series = chart.series[0], styles = ['orthogonal', 'curved', 'straight'];
+        const next = (styles.indexOf(series.options.link.type) + 1) % styles.length;
+        series.update({ link: { type: styles[next] } });
+      "
+    ),
+    htmltools::div(class = "layout-comparison", heights, tree)
+  )
 ))
 
-if (interactive()) {
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
   print(dendrogram_comparison)
 }
 dendrogram_comparison

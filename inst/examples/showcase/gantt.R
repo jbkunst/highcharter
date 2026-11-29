@@ -25,7 +25,7 @@ tasks$color <- c(
   "#ac7955"
 )
 
-hchart(tasks, "gantt", name = "Release plan") |>
+chart <- hchart(tasks, "gantt", name = "Release plan") |>
   hc_title(text = "From raw data to release") |>
   hc_subtitle(
     text = "Exploration and modelling run in parallel before review"
@@ -48,3 +48,8 @@ hchart(tasks, "gantt", name = "Release plan") |>
     )
   ) |>
   hc_size(height = 355)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart

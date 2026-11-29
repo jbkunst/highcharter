@@ -63,6 +63,20 @@ source("dev/build-shinylive.R", local = TRUE)
 # pkgdown also handles root Markdown pages, the sitemap and the search index.
 cli::cli_h2("6/7 Render the documentation and generate the site indexes")
 
+# Keep existing article download URLs while the example inputs ship in extdata.
+downloads <- c(
+  "stars.csv",
+  "holocene-volcanoes.csv.gz",
+  "plate-boundaries.geojson.gz"
+)
+download_dir <- file.path(site_dir, "articles", "data")
+dir.create(download_dir, recursive = TRUE, showWarnings = FALSE)
+stopifnot(all(file.copy(
+  file.path("inst", "extdata", downloads),
+  download_dir,
+  overwrite = TRUE
+)))
+
 # Windows cannot install a package that is loaded in the current R process.
 pkgload::unload("highcharter")
 pkgdown::build_site_github_pages(

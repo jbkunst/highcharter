@@ -230,44 +230,7 @@ carries a sequence of population-weighted means from the local Gapminder data.
 The fixed value scale makes the changes comparable. Press Play or drag the
 year slider; the chart begins in 1952.
 
-```{r motion-life-expectancy}
-history <- gapminder::gapminder |>
-  group_by(continent, year) |>
-  summarise(lifeExp = weighted.mean(lifeExp, pop), .groups = "drop")
-
-years <- sort(unique(history$year))
-points <- history |>
-  arrange(continent, year) |>
-  group_by(name = as.character(continent)) |>
-  summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
-
-highchart() |>
-  hc_chart(type = "bar", spacingBottom = 88) |>
-  hc_title(text = "Longer lives, different trajectories") |>
-  hc_subtitle(text = "Population-weighted life expectancy by continent") |>
-  hc_xAxis(categories = points$name) |>
-  hc_yAxis(
-    min = 25,
-    max = 85,
-    title = list(text = "Life expectancy (years)")
-  ) |>
-  hc_add_series(
-    name = "Life expectancy",
-    data = list_parse(points),
-    colorByPoint = TRUE
-  ) |>
-  hc_tooltip(valueDecimals = 1, valueSuffix = " years") |>
-  hc_motion(
-    labels = as.character(years),
-    startIndex = 0,
-    magnet = list(step = 1),
-    updateInterval = 900
-  ) |>
-  hc_credits(enabled = TRUE, position = list(y = -65)) |>
-  hc_caption(
-    text = "Source: Gapminder. The continent means are weighted by population."
-  ) |>
-  hc_size(height = 460)
+```{r motion-life-expectancy, code=readLines(system.file("examples", "modules", "life-expectancy-motion.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 ### A month-by-month temperature heatmap
@@ -278,51 +241,7 @@ four cities. Each cell follows the same city and day of the month through
 updates the cell's `value` while the color scale stays fixed in degrees Celsius.
 Playback advances one month every 1.5 seconds.
 
-```{r motion-heatmap}
-cities <- sort(unique(city_weather$city))
-cells <- city_weather |>
-  arrange(date) |>
-  mutate(
-    x = as.integer(format(date, "%d")) - 1L,
-    y = match(city, cities) - 1L
-  ) |>
-  filter(x < 28) |>
-  group_by(x, y) |>
-  summarise(
-    value = first(temp_mean),
-    sequence = list(lapply(temp_mean, function(t) list(value = t))),
-    .groups = "drop"
-  )
-
-highchart() |>
-  hc_chart(spacingBottom = 85) |>
-  hc_title(text = "Daily mean temperatures, 2025") |>
-  hc_xAxis(
-    categories = as.character(1:28),
-    title = list(text = "Day of month")
-  ) |>
-  hc_yAxis(categories = cities, title = list(text = NULL)) |>
-  hc_colorAxis(
-    min = floor(min(city_weather$temp_mean)),
-    max = ceiling(max(city_weather$temp_mean)),
-    minColor = "#e6f1f5",
-    maxColor = "#883429"
-  ) |>
-  hc_add_series(
-    type = "heatmap",
-    name = "Daily mean",
-    data = list_parse(cells)
-  ) |>
-  hc_tooltip(
-    headerFormat = "",
-    pointFormat = "{series.yAxis.categories.(point.y)}, day {series.xAxis.categories.(point.x)}<br>{point.value:.1f} °C"
-  ) |>
-  hc_motion(
-    labels = month.name,
-    startIndex = 0,
-    magnet = list(step = 1),
-    updateInterval = 1500
-  )
+```{r motion-heatmap, code=readLines(system.file("examples", "modules", "temperature-motion.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 ## Chart language

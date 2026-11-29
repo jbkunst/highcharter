@@ -1,11 +1,6 @@
 ---
 title: Showcase
 output: rmarkdown::html_vignette
-resource_files:
-  - data/stars.csv
-  - data/southern-andes.geojson
-  - data/holocene-volcanoes.csv.gz
-  - data/plate-boundaries.geojson.gz
 description: >
   In this vignette we'll review some examples to show what highcharts and
   highcharter can do in terms of customization and design.
@@ -36,89 +31,7 @@ For short examples grouped by data shape, see [Chart types](chart-types.html).
 
 ::: {.himym-chart}
 
-```{r bar, echo=FALSE}
-favorite_bars <- data.frame(
-  bar = c(
-    "Mclaren's",
-    "McGee's",
-    "P & G",
-    "White Horse Tavern",
-    "King Cole Bar"
-  ),
-  percent = c(30, 28, 27, 12, 3)
-)
-favorite_pies <- data.frame(
-  pie = c(
-    "Strawberry Rhubarb",
-    "Pumpkin",
-    "Lemon Meringue",
-    "Blueberry",
-    "Key Lime"
-  ),
-  percent = c(85, 64, 75, 100, 57)
-)
-
-highchart() |>
-  # Data
-  hc_add_series(
-    favorite_pies,
-    "column",
-    hcaes(
-      x = pie,
-      y = percent
-    ),
-    name = "Pie"
-  ) |>
-  hc_add_series(
-    favorite_bars,
-    "pie",
-    hcaes(
-      name = bar,
-      y = percent
-    ),
-    name = "Bars"
-  ) |>
-  # Options for each type of series
-  hc_plotOptions(
-    series = list(
-      showInLegend = FALSE,
-      pointFormat = "{point.y}%",
-      colorByPoint = TRUE
-    ),
-    pie = list(
-      center = c("83%", "46%"),
-      size = "62%",
-      dataLabels = list(enabled = FALSE)
-    )
-  ) |>
-  # Axis
-  hc_yAxis(
-    width = "64%",
-    title = list(text = "percentage of tastiness"),
-    labels = list(format = "{value}%"),
-    max = 100
-  ) |>
-  hc_xAxis(
-    width = "64%",
-    categories = favorite_pies$pie
-  ) |>
-  # Titles, subtitle, caption and credits
-  hc_title(
-    text = "How I Met Your Mother: Pie Chart Bar Graph"
-  ) |>
-  hc_subtitle(
-    text = "This is a bar graph describing my favorite pies
-    including a pie chart describing my favorite bars"
-  ) |>
-  hc_caption(
-    text = "The values represented are in percentage of tastiness and awesomeness."
-  ) |>
-  hc_credits(
-    enabled = TRUE,
-    text = "Source: HIMYM",
-    href = "https://www.youtube.com/watch?v=f_J8QU1m0Ng",
-    style = list(fontSize = "12px")
-  )
+```{r bar, echo=FALSE, code=readLines(system.file("examples", "showcase", "himym.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 :::
@@ -140,53 +53,13 @@ These two Gapminder examples come from [Using tooltips in unexpected ways](https
 Each bubble is a country in 2007. Hover over one to see its population from 1952 to 2007.
 The `ttdata` column holds that country's observations as a list of points.
 
-```{r tooltip-gapminder, echo=FALSE}
-library(dplyr)
-library(purrr)
-library(highcharter)
-
-gp <- gapminder::gapminder |>
-  arrange(desc(year)) |>
-  distinct(country, .keep_all = TRUE)
+```{r tooltip-gapminder, include=FALSE, code=readLines(system.file("examples", "showcase", "tooltip-charts.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 ```{r tooltip-population, echo=FALSE}
-gp2 <- gapminder::gapminder |>
-  select(country, x = year, y = pop) |>
-  group_nest(country, .key = "ttdata") |>
-  mutate(ttdata = map(ttdata, list_parse))
-
-gptot <- left_join(gp, gp2, by = "country")
-
-hchart(
-  gptot,
-  "point",
-  hcaes(lifeExp, gdpPercap, name = country, size = pop, group = continent)
-) |>
-  hc_yAxis(type = "logarithmic") |>
-  hc_tooltip(
-    useHTML = TRUE,
-    headerFormat = "<b>{point.key}</b>",
-    pointFormatter = tooltip_chart(
-      accesor = "ttdata",
-      hc_opts = list(
-        series = list(list(name = "point.name")),
-        tooltip = list(
-          headerFormat = "{point.x}<br>",
-          pointFormat = "{series.name}: {point.y:,.0f}"
-        )
-      )
-    )
-  )
+tooltip_population
 ```
 
-<details>
-<summary>Show R code</summary>
-
-```{r tooltip-population-source, ref.label=c("tooltip-gapminder", "tooltip-population"), eval=FALSE, echo=TRUE}
-```
-
-</details>
 
 ### A scatter plot inside a donut
 
@@ -195,61 +68,13 @@ slice to see its countries in the center of the donut. The scatter plot shows
 life expectancy on the horizontal axis and GDP per capita on the vertical axis.
 
 ```{r tooltip-donut, echo=FALSE}
-donutdata <- gp |>
-  group_by(continent) |>
-  summarise(pop = sum(as.double(pop)), .groups = "drop")
-
-donutdata2 <- gp |>
-  select(continent, name = country, x = lifeExp, y = gdpPercap) |>
-  group_nest(continent, .key = "ttdata") |>
-  mutate(ttdata = map(ttdata, list_parse)) |>
-  left_join(donutdata, by = "continent")
-
-hchart(
-  donutdata2,
-  "pie",
-  hcaes(name = continent, y = pop),
-  name = "Population share",
-  innerSize = "78%"
-) |>
-  hc_tooltip(
-    useHTML = TRUE,
-    headerFormat = "<b>{point.key}</b>",
-    pointFormatter = tooltip_chart(
-      accesor = "ttdata",
-      hc_opts = list(
-        chart = list(type = "scatter"),
-        series = list(list(name = "point.name")),
-        tooltip = list(
-          headerFormat = "<b>{point.name}</b><br>",
-          pointFormat = "Life expectancy: {point.x:.1f} years<br>GDP per capita: ${point.y:,.0f}"
-        ),
-        credits = list(enabled = FALSE),
-        plotOptions = list(scatter = list(marker = list(radius = 2)))
-      ),
-      width = 200,
-      height = 150
-    ),
-    positioner = JS(
-      "function (width, height) {
-      const chart = this.chart, center = chart.series[0].center;
-      return {
-        x: chart.plotLeft + center[0] - width / 2,
-        y: chart.plotTop + center[1] - height / 2
-      };
-    }"
-    ),
-    shadow = FALSE,
-    borderWidth = 0,
-    backgroundColor = "transparent",
-    hideDelay = 1000
-  )
+tooltip_donut
 ```
 
 <details>
 <summary>Show R code</summary>
 
-```{r tooltip-donut-source, ref.label=c("tooltip-gapminder", "tooltip-donut"), eval=FALSE, echo=TRUE}
+```{r tooltip-donut-source, ref.label="tooltip-gapminder", eval=FALSE, echo=TRUE}
 ```
 
 </details>
@@ -265,74 +90,7 @@ Where do readers agree, and where are they divided? Each row in this
 illustrative survey adds to 100%. The midpoint of the neutral response sits
 at zero. Click **Neutral** in the legend to toggle both halves together.
 
-```{r reading-survey, echo=FALSE}
-survey <- data.frame(
-  item = c("I read for pleasure", "I discuss books", "I prefer print"),
-  strongly_disagree = c(5, 12, 15),
-  disagree = c(10, 28, 20),
-  neutral = c(15, 20, 30),
-  agree = c(40, 30, 20),
-  strongly_agree = c(30, 10, 15)
-)
-
-highchart() |>
-  hc_chart(type = "bar") |>
-  hc_title(text = "How do you feel about reading?") |>
-  hc_xAxis(categories = survey$item) |>
-  hc_yAxis(
-    min = -100,
-    max = 100,
-    title = list(text = "Share of responses"),
-    labels = list(
-      formatter = JS("function () { return Math.abs(this.value) + '%'; }")
-    )
-  ) |>
-  hc_plotOptions(series = list(stacking = "normal", borderWidth = 0)) |>
-  hc_add_series(
-    name = "Strongly disagree",
-    data = -survey$strongly_disagree,
-    color = "#96422f",
-    legendIndex = 0
-  ) |>
-  hc_add_series(
-    name = "Disagree",
-    data = -survey$disagree,
-    color = "#dc9b82",
-    legendIndex = 1
-  ) |>
-  hc_add_series(
-    name = "Strongly agree",
-    data = survey$strongly_agree,
-    color = "#22685d",
-    legendIndex = 4
-  ) |>
-  hc_add_series(
-    name = "Agree",
-    data = survey$agree,
-    color = "#76b5a4",
-    legendIndex = 3
-  ) |>
-  hc_add_series(
-    name = "Neutral",
-    id = "neutral",
-    data = survey$neutral / 2,
-    color = "#c8c8c8",
-    legendIndex = 2
-  ) |>
-  hc_add_series(
-    name = "Neutral",
-    linkedTo = "neutral",
-    data = -survey$neutral / 2,
-    color = "#c8c8c8"
-  ) |>
-  hc_tooltip(
-    formatter = JS(
-      "function () {
-    const share = Math.abs(this.y) * (this.series.name === 'Neutral' ? 2 : 1);
-    return this.category + '<br>' + this.series.name + ': ' + share + '%';
-  }"
-    )
-  )
+```{r reading-survey, echo=FALSE, code=readLines(system.file("examples", "showcase", "reading-survey.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 <details>
@@ -349,34 +107,7 @@ Inspired by [Weather Radials](http://weather-radials.com/), each spoke shows one
 maximum temperature, and its color reflects the daily mean. The monthly lines
 in `highcharts_demo()` average those same daily means for each city.
 
-```{r weather, echo=FALSE}
-santiago <- subset(city_weather, city == "Santiago")
-
-hchart(
-  santiago,
-  type = "columnrange",
-  hcaes(x = date, low = temp_min, high = temp_max, color = temp_mean)
-) |>
-  hc_chart(polar = TRUE) |>
-  hc_yAxis(
-    title = list(text = NULL),
-    labels = list(format = "{value} °C"),
-    showFirstLabel = FALSE
-  ) |>
-  hc_xAxis(
-    title = list(text = NULL),
-    gridLineWidth = 0.5,
-    labels = list(format = "{value:%b}")
-  ) |>
-  hc_tooltip(
-    headerFormat = "<b>{point.x:%e %B %Y}</b><br>",
-    pointFormat = "Min: {point.low} °C<br>Mean: {point.temp_mean} °C<br>Max: {point.high} °C"
-  ) |>
-  hc_title(text = "Daily temperature range in Santiago, 2025") |>
-  hc_subtitle(text = "ERA5 reanalysis via Open-Meteo") |>
-  hc_size(
-    height = 600
-  )
+```{r weather, echo=FALSE, code=readLines(system.file("examples", "showcase", "daily-temperature.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 <details>
@@ -392,76 +123,7 @@ hchart(
 Inspired by Nadieh Bremer's [block](http://bl.ocks.org/nbremer/eb0d1fd4118b731d069e2ff98dfadc47).
 [Download the star sample (CSV)](data/stars.csv).
 
-```{r stars, echo=FALSE}
-stars <- read.csv("data/stars.csv")
-
-colors <- c(
-  "#FB1108",
-  "#FD150B",
-  "#FA7806",
-  "#FBE426",
-  "#FCFB8F",
-  "#F3F5E7",
-  "#C7E4EA",
-  "#ABD6E6",
-  "#9AD2E1"
-)
-
-stars$color <- highcharter::colorize(log(stars$temp), colors)
-
-x <- c("Luminosity", "Temperature", "Distance", "Radius")
-y <- sprintf("{point.%s:.2f}", c("lum", "temp", "distance", "radiussun"))
-
-tltip <- tooltip_table(x, y)
-
-hchart(
-  stars,
-  "scatter",
-  hcaes(
-    temp,
-    lum,
-    size = radiussun,
-    color = color
-  ),
-  minSize = 2,
-  maxSize = 20
-) |>
-  hc_chart(
-    # backgroundColor = "black"
-    backgroundColor = hex_to_rgba("#071426", 0.88),
-    divBackgroundImage = "../stars-field.jpg"
-  ) |>
-  hc_xAxis(
-    title = list(text = "Temperature", style = list(color = "#F2F6FF")),
-    type = "logarithmic",
-    gridLineWidth = 0,
-    reversed = TRUE,
-    labels = list(style = list(color = "#F2F6FF")),
-    lineColor = "#A9B9D2"
-  ) |>
-  hc_yAxis(
-    title = list(text = "Luminosity", style = list(color = "#F2F6FF")),
-    type = "logarithmic",
-    gridLineWidth = 0,
-    labels = list(style = list(color = "#F2F6FF")),
-    lineColor = "#A9B9D2"
-  ) |>
-  hc_title(
-    style = list(color = "#F2F6FF"),
-    text = "Our nearest Stars"
-  ) |>
-  hc_subtitle(
-    style = list(color = "#DCE5EF"),
-    text = "In a Hertzsprung-Russell diagram"
-  ) |>
-  hc_tooltip(
-    useHTML = TRUE,
-    headerFormat = "",
-    pointFormat = tltip
-  ) |>
-  hc_size(
-    height = 700
-  )
+```{r stars, echo=FALSE, code=readLines(system.file("examples", "showcase", "stars.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 <details>
@@ -512,59 +174,7 @@ Holocene catalogue. Each triangle marks a volcano, including submarine features.
 Hover for its name, country, landform and elevation. Toggle the plate boundaries
 in the legend to compare volcanic arcs with volcanoes in plate interiors.
 
-```{r global-volcanoes, echo=FALSE}
-volcanoes <- read.csv("data/holocene-volcanoes.csv.gz")
-plates <- jsonlite::read_json("data/plate-boundaries.geojson.gz")
-
-hcmap(
-  "custom/world.topo.json",
-  name = "Land",
-  showInLegend = FALSE,
-  nullColor = "#424242",
-  borderWidth = 0.3,
-  enableMouseTracking = FALSE
-) |>
-  hc_chart(backgroundColor = "#161C20") |>
-  hc_mapView(
-    center = c(-73, -39),
-    zoom = 5
-  ) |>
-  hc_add_series(
-    type = "mapline",
-    name = "Plate boundaries",
-    data = lapply(plates$features, function(f) list(geometry = f$geometry)),
-    color = "#d35400",
-    lineWidth = 1.2,
-    enableMouseTracking = FALSE
-  ) |>
-  hc_add_series(
-    volcanoes,
-    "mappoint",
-    hcaes(name = name, lon = lon, lat = lat),
-    name = "Holocene volcanoes",
-    color = "rgba(241,196,15,0.65)",
-    marker = list(symbol = "triangle", radius = 3),
-    dataLabels = list(enabled = FALSE),
-    turboThreshold = 0
-  ) |>
-  hc_title(
-    text = "Volcanoes and plate boundaries",
-    style = list(color = "#f0f0f0")
-  ) |>
-  hc_subtitle(
-    text = "1,215 Holocene volcanoes · Smithsonian Global Volcanism Program",
-    style = list(color = "#c4c4c4")
-  ) |>
-  hc_legend(enabled = TRUE, itemStyle = list(color = "#f0f0f0")) |>
-  hc_mapNavigation(enabled = TRUE, enableMouseWheelZoom = FALSE) |>
-  hc_tooltip(
-    headerFormat = "",
-    pointFormat = "<b>{point.name}</b> · {point.country}<br>{point.landform}<br>Elevation: {point.elevation:,.0f} m"
-  ) |>
-  hc_caption(
-    text = "Use the minus (−) zoom button to explore the rest of the world.<br>Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil.",
-    style = list(color = "#c4c4c4")
-  )
+```{r global-volcanoes, echo=FALSE, code=readLines(system.file("examples", "showcase", "volcanoes.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 <details>
@@ -602,94 +212,13 @@ icons that can be used in markers and tooltips. These are the original R and
 Python examples, with the same data and colors. Embedding the SVG directly keeps
 the icons sharp and avoids an intermediate PNG file.
 
+```{r icon-recipes, include=FALSE, code=readLines(system.file("examples", "showcase", "icons-and-pictograms.R", package="highcharter"), encoding="UTF-8")}
+```
+
 ```{r svg-markers, echo=FALSE}
-set.seed(123)
-df <- data.frame(
-  a = round(rnorm(10), 2),
-  b = round(rnorm(10), 2)
-)
-
-fa_to_data_uri <- function(name, fill, width = 22) {
-  size <- paste0(width, "px")
-  icon <- fontawesome::fa(name, fill = fill, width = size, height = size)
-  svg <- as.character(icon)
-  # Standalone images need an XML namespace and intrinsic pixel dimensions.
-  svg <- sub(
-    "<svg",
-    sprintf(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s"',
-      width,
-      width
-    ),
-    svg,
-    fixed = TRUE
-  )
-  svg <- sub(
-    'preserveAspectRatio="none"',
-    'preserveAspectRatio="xMidYMid meet"',
-    svg,
-    fixed = TRUE
-  )
-  paste0(
-    "data:image/svg+xml,",
-    utils::URLencode(svg, reserved = TRUE)
-  )
-}
-
-# Reuse the same colors in markers, series and tooltips.
-rcol <- "#4C83B6"
-pcol <- "#3CAB48"
-rproj <- fa_to_data_uri("r-project", fill = rcol)
-pthon <- fa_to_data_uri("python", fill = pcol)
-
-highchart() |>
-  hc_title(text = "Font Awesome icons") |>
-  hc_add_series(
-    df,
-    "scatter",
-    hcaes(a, b),
-    name = "R icons",
-    color = rcol,
-    marker = list(symbol = paste0("url(", rproj, ")")),
-    icon = as.character(fontawesome::fa(
-      "r-project",
-      fill = rcol,
-      height = "15px",
-      vertical_align = "middle"
-    ))
-  ) |>
-  hc_add_series(
-    df,
-    "scatter",
-    hcaes(b, a),
-    name = "Python icons",
-    color = pcol,
-    marker = list(symbol = paste0("url(", pthon, ")")),
-    icon = as.character(fontawesome::fa(
-      "python",
-      fill = pcol,
-      height = "15px",
-      vertical_align = "middle"
-    ))
-  ) |>
-  hc_tooltip(
-    useHTML = TRUE,
-    pointFormat = paste0(
-      "<b>",
-      "{series.options.icon} ",
-      "[{point.x}, {point.y}]",
-      "</b>"
-    )
-  )
+svg_markers
 ```
 
-<details>
-<summary>Show R code</summary>
-
-```{r svg-markers-source, ref.label="svg-markers", eval=FALSE, echo=TRUE}
-```
-
-</details>
 
 ### Count with pictograms
 
@@ -697,35 +226,13 @@ This example, inspired by [waffle](https://github.com/hrbrmstr/waffle), uses the
 original food categories, counts and colors. Each symbol represents one unit.
 
 ```{r item-icons, echo=FALSE}
-library(dplyr)
-library(purrr)
-
-df2 <- tibble(
-  type = c("fruit", "samminch", "pizza"),
-  amount = c(46, 54, 80),
-  faico = c("apple", "bread-slice", "pizza-slice"),
-  col = c("#d35400", "#907E4D", "#F89101")
-) |>
-  mutate(
-    uri = map2_chr(faico, col, ~ fa_to_data_uri(.x, fill = .y)),
-    marker = map(uri, ~ list(symbol = paste0("url(", .x, ")")))
-  )
-
-hchart(
-  df2,
-  "item",
-  hcaes(name = type, y = amount),
-  name = "What I eat",
-  showInLegend = TRUE
-) |>
-  hc_legend(labelFormat = "{name} <span style='opacity: 0.4'>{y}</span>") |>
-  hc_colors(pull(df2, col))
+pictograms
 ```
 
 <details>
 <summary>Show R code</summary>
 
-```{r item-icons-source, ref.label="item-icons", eval=FALSE, echo=TRUE}
+```{r item-icons-source, ref.label="icon-recipes", eval=FALSE, echo=TRUE}
 ```
 
 </details>

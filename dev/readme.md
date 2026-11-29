@@ -16,18 +16,32 @@ in `tests/`, and website articles in `vignettes/`.
 | `sandbox/` | The serializer benchmark and the [offline chart transitions](sandbox/transitions/README.md), including their source and data. |
 
 Article scripts are installed from `inst/examples/`, grouped by their main
-article (`showcase/`, `drilldown/` and `chart-types/`). Keep each recipe runnable
+article (for example `showcase/`, `hchart/`, `maps/` and `modules/`). Keep each recipe runnable
 on its own, including its package and data loading. Render a complete recipe
 in one article and link to it from other articles rather than repeating the
 chart. Read and evaluate the same script when showing its source in a vignette.
+Scripts return their chart objects and print a preview when sourced
+interactively outside knitr, so article rendering does not duplicate the output.
 To compare R and native Highcharts layouts locally, run `pkgload::load_all(".")`
 in an interactive R session, then source either `inst/examples/hchart/networks.R`
 for the Les Misérables network (needs igraph), or
 `inst/examples/hchart/dendrograms.R` for the article's nine bird families (needs ape).
 Each script opens its two variants independently and uses packaged data.
+The hchart article reads both comparison scripts directly, so the published
+dendrogram and network comparisons use the same recipes as local review.
+Showcase reads every complete example from its own script. The tooltip pair
+and icon pair each share one script, including their common data or helper;
+the article displays their chart objects in separate sections and shows the
+shared source once. Module Motion examples and the language grid use scripts too.
+Short progressive examples and the canonical From data to charts article stay
+in their vignettes. The option examples used by roxygen stay in `dev/examples-api/`.
 For installed highcharter, source the scripts through `system.file()`.
 The site-only Shiny apps live in `pkgdown/shiny/`. Installed example inputs live
 in `inst/extdata/`. Article-only datasets and their sources live in `vignettes/data/`.
+Showcase's star sample, background photo, volcano catalogue and plate boundaries
+ship in `inst/extdata/`; their provenance is documented there. The site builder
+copies the three downloadable data files to `articles/data/`, preserving the
+article's existing download links. The Stars script embeds its packaged photo.
 `data-raw/maps.R` refreshes the country and custom RDS files in `inst/maps/`.
 The refresh uses pinned upstream sources and mapshaper for the Chilean regions.
 `data-raw/world_income.R` and `data-raw/city_weather.R` refresh the offline data from the World Bank and Open-Meteo.

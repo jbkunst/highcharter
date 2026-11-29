@@ -391,23 +391,7 @@ hchart(fit, tree = 2)
 
 ## Dendrograms and phylogenies
 
-Both examples show the same nine families from the bird phylogeny in **ape**.
-
-```{r bird-families, eval=requireNamespace("ape", quietly=TRUE)}
-data("bird.families", package = "ape")
-families <- c(
-  "Rheidae",
-  "Casuariidae",
-  "Struthionidae",
-  "Phasianidae",
-  "Numididae",
-  "Odontophoridae",
-  "Anhimidae",
-  "Dendrocygnidae",
-  "Anatidae"
-)
-birds <- ape::keep.tip(bird.families, families)
-```
+The cluster-tree comparison and phylogeny use the same nine bird families from **ape**.
 
 ### Cluster dendrograms
 
@@ -415,25 +399,12 @@ The tree is ultrametric, so all tips are the same distance from the root.
 In its dendrogram, the height of each join gives the distance between tips
 on opposite branches of that join. Hover over a join to see how many families
 it contains. Both `hchart(fit)` and `hchart(as.dendrogram(fit))` use this layout.
-Use `hchart(fit, type = "treegraph")` for Highcharts' native layout by tree
-depth; its spacing does not represent merge heights.
+The left panel preserves merge heights. The right uses
+`hchart(fit, type = "treegraph")` for Highcharts' native layout by tree depth;
+its spacing does not represent merge heights. Change branches cycles the left
+panel through rectangular, curved and triangular links.
 
-```{r cluster-dendrogram, eval=requireNamespace("ape", quietly=TRUE)}
-htmltools::tags$section(
-  htmltools::tags$button(
-    "Change branches",
-    type = "button",
-    class = "btn btn-outline-primary btn-sm",
-    onclick = "
-    const panel = this.closest('section');
-    const chart = Highcharts.charts.find(c => c && panel.contains(c.renderTo));
-    const series = chart.series[0], styles = ['orthogonal', 'curved', 'straight'];
-    const next = (styles.indexOf(series.options.link.type) + 1) % styles.length;
-    series.update({ link: { type: styles[next] } });
-  "
-  ),
-  hchart(as.hclust(birds))
-)
+```{r cluster-dendrogram, eval=requireNamespace("ape", quietly=TRUE), code=readLines(system.file("examples", "hchart", "dendrograms.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 ### Phylogenies
@@ -448,28 +419,17 @@ hchart(birds)
 
 ## Networks {#igraph-package}
 
-```{r}
-library(igraph)
-N <- 40
+Compare the same 77 characters and 254 co-appearance links from Les Misérables,
+compiled by Donald Knuth for the [Stanford GraphBase](https://www-cs.stanford.edu/~knuth/sgb.html).
+The left chart uses `hchart(characters, layout = layout_with_kk)` to calculate
+fixed positions in igraph. The right uses `type = "networkgraph"` with a live
+Highcharts simulation: drag a character to explore its connections.
+Colors identify detected communities, point size reflects the number of
+connections, and link width reflects co-appearance counts.
 
-net <- sample_gnp(N, p = 2 / N)
-wc <- cluster_walktrap(net)
-
-V(net)$label <- seq(N)
-V(net)$name <- paste("I'm #", seq(N))
-V(net)$page_rank <- round(page_rank(net)$vector, 2)
-V(net)$betweenness <- round(betweenness(net), 2)
-V(net)$degree <- degree(net)
-V(net)$size <- V(net)$degree
-V(net)$comm <- as.vector(membership(wc))
-V(net)$color <- colorize(membership(wc))
-
-hchart(net, layout = layout_with_fr)
+```{r networks, eval=requireNamespace("igraph", quietly=TRUE), code=readLines(system.file("examples", "hchart", "networks.R", package="highcharter"), encoding="UTF-8")}
 ```
 
-Use `hchart(net, type = "networkgraph")` to let Highcharts arrange the nodes.
-Set `layoutAlgorithm = list(enableSimulation = TRUE)` for a live simulation.
-The installed `examples/hchart/networks.R` script compares both representations
-with the Les Misérables character network. The separate
-`examples/hchart/dendrograms.R` script compares the cluster-tree layouts using
-the bird families above.
+This is the same installed `examples/hchart/networks.R` recipe used for local
+review. The separate `examples/hchart/dendrograms.R` script compares the
+cluster-tree layouts using the bird families above.

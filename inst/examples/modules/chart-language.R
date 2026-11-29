@@ -61,7 +61,7 @@ language_grid <- htmltools::browsable(htmltools::tagList(
   )
 ))
 
-if (interactive()) {
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
   print(language_grid)
 }
 language_grid
