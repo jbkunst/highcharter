@@ -215,102 +215,21 @@ hcmap(
   hc_title(text = "Standard time in Europe")
 ```
 
-## Overlay point locations and a vector field
+## South Atlantic wind field
 
-`mappoint` places airports by longitude and latitude. For a geographic vector
-field, `flowmap` draws an arrow between two coordinate pairs. This example
-places a simulated tornado over the lower Paraná, near the Río de la Plata.
-The footprint is enlarged so the rotation is visible at a regional scale.
-Arrow length shows relative speed. The airports are geographic reference points.
+On 27 March 2004, Hurricane Catarina approached southern Brazil. This snapshot
+shows ERA5 wind at 10 m at 18:00 UTC. Each arrow points downwind and its color
+gives the speed. Sampling the 0.25° reanalysis every 0.75° keeps the circulation
+legible at this scale. Hover over an arrow for its speed and bearing.
+[Copernicus ERA5](https://doi.org/10.24381/cds.adbb2d47) ·
+[NASA satellite image of Catarina](https://science.nasa.gov/earth/earth-observatory/rare-south-atlantic-tropical-cyclone-12939/).
 
-```{r wind-data}
-# fmt: skip
-airports <- tibble::tribble(
-  ~name,                     ~code, ~lon,   ~lat,
-  "Rosario",                 "ROS", -60.79, -32.90,
-  "Buenos Aires Aeroparque", "AEP", -58.42, -34.56,
-  "Buenos Aires Ezeiza",     "EZE", -58.54, -34.82,
-  "Montevideo Carrasco",     "MVD", -56.03, -34.84
-)
+The land is a `map` layer and coastal cities are `mappoint` locations. The
+wind arrows are GeoJSON `LineString` geometries drawn with `mapline`.
+Arrow length is fixed for legibility; `colorKey = "value"` connects wind speed
+to the color axis. The arrow geometry includes both the shaft and the head.
 
-wind <- data.frame(
-  radius = rep(c(0.32, 0.65, 0.98), c(6, 12, 18)),
-  angle = 2 * pi * c((0:5) / 6, (0:11) / 12, (0:17) / 18)
-)
-wind <- wind |>
-  mutate(
-    east = cos(angle),
-    north = sin(angle),
-    lon = -59.65 + radius * east / cos(-33.85 * pi / 180),
-    lat = -33.85 + radius * north,
-    speed = 1 - 0.6 * radius
-  )
-
-arrows <- with(
-  wind,
-  Map(
-    function(lon, lat, east, north, speed) {
-      list(
-        from = c(lon, lat),
-        to = c(
-          lon + 0.36 * speed * (north - 0.25 * east) / cos(lat * pi / 180),
-          lat - 0.36 * speed * (east + 0.25 * north)
-        )
-      )
-    },
-    lon,
-    lat,
-    east,
-    north,
-    speed
-  )
-)
-```
-
-```{r wind-map}
-hcmap(
-  atlas$ar,
-  nullColor = "rgba(106,120,124,0.12)",
-  borderColor = "#ACB8B5",
-  showInLegend = FALSE
-) |>
-  hc_add_series(
-    type = "map",
-    mapData = atlas$uy,
-    nullColor = "rgba(106,120,124,0.12)",
-    borderColor = "#ACB8B5",
-    showInLegend = FALSE
-  ) |>
-  hc_mapView(
-    projection = list(name = "WebMercator"),
-    fitToGeometry = list(
-      type = "MultiPoint",
-      coordinates = list(c(-61.45, -35.25), c(-55.55, -32.55))
-    )
-  ) |>
-  hc_add_series(
-    data = arrows,
-    type = "flowmap",
-    name = "Simulated wind",
-    color = "#237469",
-    fillOpacity = 0.9,
-    width = 1.6,
-    markerEnd = list(width = 3, height = 6),
-    curveFactor = 0,
-    enableMouseTracking = FALSE
-  ) |>
-  hc_add_series(
-    data = airports,
-    type = "mappoint",
-    name = "Airports",
-    hcaes(lon = lon, lat = lat, name = name),
-    color = "#934426",
-    marker = list(symbol = "circle", radius = 3),
-    dataLabels = list(enabled = TRUE, format = "{point.code}")
-  ) |>
-  hc_title(text = "A simulated wind field over the lower Paraná") |>
-  hc_tooltip(headerFormat = "", pointFormat = "{point.name} ({point.code})") |>
-  hc_mapNavigation(enabled = TRUE, enableMouseWheelZoom = FALSE)
+```{r catarina, code=readLines(system.file("examples", "maps", "catarina-wind.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 ## Overlay geometry on web tiles {#laguna-seca}

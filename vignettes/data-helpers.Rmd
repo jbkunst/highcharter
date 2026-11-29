@@ -130,12 +130,8 @@ Count Pokémon by primary and secondary type. `data_to_hierarchical()` turns
 each primary type into a parent node and each observed combination into a
 leaf. Pokémon with a single type get their own leaf, such as “Only Electric”.
 
-In this [treemap from Showcase](showcase.html#pokemon), the area of each
-rectangle shows the number of Pokémon. Click a primary type to explore its
-secondary types.
-
-```{r hierarchy-nodes, code=readLines(system.file("examples", "pokemon.R", package="highcharter"), encoding="UTF-8")}
-```
+See the [complete Pokémon treemap](drilldown.html#pokemon-types) for data
+preparation, hierarchy nodes and interactive navigation.
 
 ## Annotation labels
 

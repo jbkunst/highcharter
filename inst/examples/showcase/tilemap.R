@@ -1,3 +1,5 @@
+library(highcharter)
+
 #' ## Tile map
 #'
 #' This local copy of [Maarten Lambrechts' world tile grid](https://gist.github.com/maartenzam/787498bbc07ae06b637447dbd430ea0a)

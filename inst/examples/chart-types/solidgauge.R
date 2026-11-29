@@ -1,3 +1,5 @@
+library(highcharter)
+
 #' ## solidgauge
 col_stops <- data.frame(
   q = c(0.15, 0.4, .8),

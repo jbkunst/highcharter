@@ -38,8 +38,10 @@ annotations, exporting and accessibility features.
 
 ## Where to start
 
+- [Get started](articles/highcharter.html):
+  explore what's possible with Charts, Stock and Maps.
 - [First steps](articles/first-steps.html):
-  create your first chart from a data frame.
+  build and customize your first chart from a data frame.
 - [`hchart()` guide](articles/hchart.html):
   chart time series, forecasts and other R objects.
 - [Showcase](articles/showcase.html):

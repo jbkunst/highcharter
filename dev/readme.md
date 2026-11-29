@@ -15,7 +15,19 @@ in `tests/`, and website articles in `vignettes/`.
 | `highcharts-bundle/` | The pinned npm manifests, module selection, build and update scripts. See its [bundle guide](highcharts-bundle/README.md). `preview/` and `node_modules/` are generated locally and ignored by Git. |
 | `sandbox/` | The serializer benchmark and the [offline chart transitions](sandbox/transitions/README.md), including their source and data. |
 
-Article scripts are installed from `inst/examples/`. The site-only Shiny apps live in `pkgdown/shiny/`. Installed example inputs live in `inst/extdata/`. Article-only datasets and their sources live in `vignettes/data/`.
+Article scripts are installed from `inst/examples/`, grouped by their main
+article (`showcase/`, `drilldown/` and `chart-types/`). Keep each recipe runnable
+on its own, including its package and data loading. Render a complete recipe
+in one article and link to it from other articles rather than repeating the
+chart. Read and evaluate the same script when showing its source in a vignette.
+To compare R and native Highcharts layouts locally, run `pkgload::load_all(".")`
+in an interactive R session, then source either `inst/examples/hchart/networks.R`
+for the Les Misérables network (needs igraph), or
+`inst/examples/hchart/dendrograms.R` for the article's nine bird families (needs ape).
+Each script opens its two variants independently and uses packaged data.
+For installed highcharter, source the scripts through `system.file()`.
+The site-only Shiny apps live in `pkgdown/shiny/`. Installed example inputs live
+in `inst/extdata/`. Article-only datasets and their sources live in `vignettes/data/`.
 `data-raw/maps.R` refreshes the country and custom RDS files in `inst/maps/`.
 The refresh uses pinned upstream sources and mapshaper for the Chilean regions.
 `data-raw/world_income.R` and `data-raw/city_weather.R` refresh the offline data from the World Bank and Open-Meteo.
@@ -91,6 +103,11 @@ Keep the IBM license beside them. The template names the family and
 `pkgdown/extra.css` loads the files directly.
 
 The public homepage focuses on installation, bundle features and getting started.
+Its Get started link opens `vignettes/highcharter.Rmd`, the Charts, Stock and Maps
+overview. First steps opens the separate tutorial in `vignettes/first-steps.Rmd`
+for building and customizing a chart. Keep these roles clear in the homepage
+links and article titles. The original sticker with its name remains in
+`man/figures/logo.png`; the homepage uses the separate `home-hex.svg` artwork.
 Keep maintenance instructions in this guide. The navbar brand and homepage title
 use Datalegreya fonts served locally from `pkgdown/assets/fonts/`. The homepage
 uses Gradient, restored from the repository history; the navbar uses Thin for
@@ -103,6 +120,10 @@ after each font loads. The navbar uses the same graph sequence without the
 `{rpackage}` suffix. Accessible labels and the plain-text fallback remain the
 package name. On the homepage, `pkgdown/assets/home-hex.svg` places the paper
 plane from `man/figures/hexicon.svg` beside the title.
+When motion is allowed, the homepage sticker makes two short half-turns every
+24 seconds: it briefly reveals the original named `logo.png`, then returns to
+`home-hex.svg`. The CSS animation uses the logo copied by pkgdown and keeps the
+same dimensions. Reduced-motion readers always see the static unnamed sticker.
 
 In an R session at the repository root:
 
@@ -178,6 +199,19 @@ which plots a sample of diamonds across nine panels with paired axes.
 Showcase includes the Font Awesome marker and pictogram examples with folded R code.
 Both former article URLs point to that section. Omit build dates and maintainer
 bylines from articles; retain the author credit on guest contributions.
+The Catarina wind example lives only in Maps and reads its standalone recipe
+from `inst/examples/maps/catarina-wind.R`. It replaces the simulated wind field.
+Its `mapline` layer preserves the colored wind arrows and automatic color axis.
+The bundled Highcharts 12.6.2 flowmap does not automatically apply color-axis
+colors to its arrows; keep the mapline recipe until upstream supports this.
+The shared initializer redirects its former Showcase fragment to Maps.
+The local Motion plugin styles its playback controls from the chart's first
+theme color and font family. Preserve its upstream license notice when editing
+it, and bump the `highcharts-motion` dependency version in `hc_motion()` when
+changing its JavaScript or CSS. The monthly heatmap uses a 1.5-second interval.
+The Modules language grid reads `inst/examples/modules/chart-language.R`.
+Source that script after `pkgload::load_all(".")` to review its six linked
+languages and 36-month series locally, including its responsive layout.
 
 pkgdown redirects use the canonical website URL. To review old URLs on a local
 server, regenerate redirects with `pkgdown::build_redirects(override =
@@ -193,7 +227,7 @@ All four shopping categories have an illustrative session duration for `z`.
 Variable pie and packed bubble use a zero size baseline so the smallest
 observation remains visible. Network nodes set `marker.radius` explicitly from
 team headcounts. The compact three-set Venn recipe lives in
-`inst/examples/venn.R` and is reused by the article.
+`inst/examples/chart-types/venn.R` and is reused by the article.
 [From data to charts](../vignettes/from-data-to-charts.Rmd) is the
 canonical source for the homepage's data preparation, R chart definitions,
 theme, captions and four states. Start every homepage chart change there, then
@@ -294,6 +328,9 @@ share its source. Each directory holds one ordinary `app.R`. Run an example from
 `shiny::runApp("pkgdown/shiny/events")` after loading the local package.
 Edit that same file to update both the app and the source shown in the article.
 The Stock walkthrough also uses the gallery's Stock app.
+The linked-views app counts penguins with complete bill measurements and
+updates its scatter through a Shiny proxy. Keep both panels' dimensions and
+plot margins aligned, and use the same filtered cohort for counts and detail.
 
 `dev/build-shinylive.R` exports the apps to `live/<name>/` and shares one
 Shinylive runtime and one highcharter archive across them. In GitHub Actions,

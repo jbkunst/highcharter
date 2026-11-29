@@ -4,7 +4,7 @@
 \alias{hchart.igraph}
 \title{Plot igraph objects using Highcharts}
 \usage{
-\method{hchart}{igraph}(object, ..., layout = NULL)
+\method{hchart}{igraph}(object, ..., layout = NULL, type = c("igraph", "networkgraph"))
 }
 \arguments{
 \item{object}{An igraph object.}
@@ -12,25 +12,28 @@
 \item{...}{Additional arguments for the data series
 (\url{https://api.highcharts.com/highcharts/series}).}
 
-\item{layout}{A layout from igraph package.}
+\item{layout}{An igraph layout function, used only with \code{type = "igraph"}.}
+
+\item{type}{\code{"igraph"} uses positions calculated in R; \code{"networkgraph"}
+lets Highcharts arrange the network in the browser. Both show connectivity,
+without arrowheads for directed edges.}
 }
 \description{
 Plot igraph objects using Highcharts
 }
+\details{
+The native networkgraph retains isolated vertices and stores vertex
+attributes in each node's \code{custom} field. Vertex \code{label} (or \code{name}) supplies
+the displayed name, \code{color} sets the node color and \code{size} sets its radius
+in pixels. Edge attributes, including \code{color} and \code{width}, are retained.
+Pass \code{layoutAlgorithm = list(enableSimulation = TRUE)} for a live simulation.
+Customize node tooltips with \code{tooltip = list(nodeFormat = "{point.name}")};
+\code{linkFormat} controls edge tooltips.
+}
 \examples{
 \dontshow{if (requireNamespace("igraph", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-library(igraph)
-N <- 40
-net <- sample_gnp(N, p = 2 / N)
-wc <- cluster_walktrap(net)
-V(net)$label <- seq(N)
-V(net)$name <- paste("I'm #", seq(N))
-V(net)$page_rank <- round(page_rank(net)$vector, 2)
-V(net)$betweenness <- round(betweenness(net), 2)
-V(net)$degree <- degree(net)
-V(net)$size <- V(net)$degree
-V(net)$comm <- as.vector(membership(wc))
-V(net)$color <- colorize(membership(wc))
-hchart(net, layout = layout_with_fr)
+net <- igraph::make_graph("Zachary")
+hchart(net, layout = igraph::layout_with_kk)
+hchart(net, type = "networkgraph")
 \dontshow{\}) # examplesIf}
 }

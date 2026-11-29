@@ -1,5 +1,14 @@
 # Chart example data
 
+`les-miserables.csv` contains 254 weighted co-appearance links among 77
+characters from Victor Hugo's novel, compiled by Donald Knuth for the
+[Stanford GraphBase](https://www-cs.stanford.edu/~knuth/sgb.html), whose original
+programs and data are public domain. It retains only endpoints and weights
+from the [JSON snapshot in Mike Bostock's example](https://gist.githubusercontent.com/mbostock/4062045/raw/35f1541d6e814e51eb4b6ddf4d235b4d39012fab/miserables.json).
+The CSV renames `source,target,value` to `from,to,weight` and omits the example's
+group assignments. The R recipe calculates communities afresh with igraph.
+The network describes the novel's characters, rather than a musical production.
+
 `districts.geojson` and `districts.topo.json` encode the same two illustrative
 districts in the maps vignette. Their `code` properties are the strings
 `"01"` and `"02"`.

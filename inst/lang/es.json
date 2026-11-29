@@ -12,6 +12,8 @@
   "viewData": "Ver tabla de datos",
   "hideData": "Ocultar tabla de datos",
   "exportInProgress": "Exportando...",
+  "playAsSound": "Reproducir como sonido",
+  "downloadMIDI": "Descargar MIDI",
   "exportData": {
     "annotationHeader": "Anotaciones",
     "categoryHeader": "Categoría",

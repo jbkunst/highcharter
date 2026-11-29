@@ -100,5 +100,5 @@ For a geographic example, [click Chile to explore its regions](maps.html#drill-d
 
 Click a primary type to explore its secondary types. Area shows the number of Pokémon.
 
-```{r pokemon, code=readLines(system.file("examples", "pokemon.R", package="highcharter"), encoding="UTF-8")}
+```{r pokemon, code=readLines(system.file("examples", "drilldown", "pokemon.R", package="highcharter"), encoding="UTF-8")}
 ```

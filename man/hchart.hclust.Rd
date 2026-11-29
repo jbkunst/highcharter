@@ -6,9 +6,9 @@
 \alias{hchart.phylo}
 \title{Draw a cluster dendrogram or a phylogeny}
 \usage{
-\method{hchart}{hclust}(object, ...)
+\method{hchart}{hclust}(object, ..., type = c("dendrogram", "treegraph"))
 
-\method{hchart}{dendrogram}(object, ...)
+\method{hchart}{dendrogram}(object, ..., type = c("dendrogram", "treegraph"))
 
 \method{hchart}{phylo}(object, ..., layout = c("fan", "rectangular"))
 }
@@ -16,6 +16,9 @@
 \item{object}{An \code{hclust}, \code{dendrogram}, or \code{ape::phylo} object.}
 
 \item{...}{Highcharts treegraph series options for cluster trees, or line options for phylogeny branches.}
+
+\item{type}{For cluster trees, \code{"dendrogram"} preserves merge heights;
+\code{"treegraph"} uses the native Highcharts layout.}
 
 \item{layout}{For a phylogeny, \code{"fan"} (radial) or \code{"rectangular"}.}
 }
@@ -34,6 +37,8 @@ to show each join at its merge height. The treegraph defaults for these
 methods are \code{link = list(type = "orthogonal", bendAt = 0, radius = 0)}.
 Use \code{hchart(fit, link = list(type = "straight"))} for triangular branches
 or \code{type = "curved"} inside \code{link} to restore the native curved treegraph style.
+Set \code{type = "treegraph"} for Highcharts' native layout by tree depth.
+This shows the hierarchy without representing merge heights as distances.
 }
 \examples{
 \dontshow{if (requireNamespace("ape", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -44,6 +49,7 @@ families <- c(
 )
 birds <- ape::keep.tip(bird.families, families)
 hchart(stats::as.hclust(birds))
+hchart(stats::as.hclust(birds), type = "treegraph")
 hchart(birds)
 \dontshow{\}) # examplesIf}
 }

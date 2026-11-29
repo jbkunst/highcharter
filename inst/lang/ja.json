@@ -14,6 +14,8 @@
   "viewData": "データ表を表示",
   "hideData": "データ表を非表示",
   "exportInProgress": "エクスポート中...",
+  "playAsSound": "音声で再生",
+  "downloadMIDI": "MIDIをダウンロード",
   "exportData": {
     "annotationHeader": "注釈",
     "categoryHeader": "カテゴリ",

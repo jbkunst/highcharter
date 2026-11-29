@@ -1,3 +1,5 @@
+library(highcharter)
+
 #' ## Gantt schedules
 tasks <- data.frame(
   name = c("Import", "Clean", "Explore", "Model", "Review", "Publish"),

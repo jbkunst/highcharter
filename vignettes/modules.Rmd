@@ -276,6 +276,7 @@ Move the slider from January to July to compare summer and winter across the
 four cities. Each cell follows the same city and day of the month through
 2025. Use the first 28 days so every month has the same grid. Each step
 updates the cell's `value` while the color scale stays fixed in degrees Celsius.
+Playback advances one month every 1.5 seconds.
 
 ```{r motion-heatmap}
 cities <- sort(unique(city_weather$city))
@@ -316,23 +317,25 @@ highchart() |>
     headerFormat = "",
     pointFormat = "{series.yAxis.categories.(point.y)}, day {series.xAxis.categories.(point.x)}<br>{point.value:.1f} °C"
   ) |>
-  hc_motion(labels = month.name, startIndex = 0, magnet = list(step = 1))
+  hc_motion(
+    labels = month.name,
+    startIndex = 0,
+    magnet = list(step = 1),
+    updateInterval = 1500
+  )
 ```
 
 ## Chart language
 
-Open the export menu on each chart to compare the same controls in Chilean
-Spanish and French. Each widget captures the language in effect when it is
-created. Restore the previous setting with `options(old)` after creating them.
+Hover over a month to compare its date in Spanish, French, Portuguese,
+Norwegian Bokmål, Simplified Chinese and Japanese across six connected Stock
+charts. The first 36 months of `AirPassengers` keep individual months easy to
+inspect. Use the translated range buttons to change the period
+in all six panels, and open each export menu to compare its controls.
+Each widget captures its own language when created;
+`options(old)` restores the previous session setting after building the grid.
 
-```{r chart-language}
-old <- hc_set_language("es-CL")
-spanish <- hchart(AirPassengers) |> hc_exporting(enabled = TRUE)
-hc_set_language("fr-FR")
-french <- hchart(AirPassengers) |> hc_exporting(enabled = TRUE)
-options(old)
-
-htmltools::tagList(spanish, french)
+```{r chart-language, code=readLines(system.file("examples", "modules", "chart-language.R", package="highcharter"), encoding="UTF-8")}
 ```
 
 `hc_set_language()` selects the text shown in chart controls. To choose the
