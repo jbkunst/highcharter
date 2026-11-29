@@ -1,5 +1,5 @@
 ---
-title: First steps on highcharter package
+title: First steps
 output: rmarkdown::html_vignette
 description: >
   Start here if this is your first time with highcharter. You'll learn the main
@@ -7,7 +7,7 @@ description: >
 editor_options:
   chunk_output_type: console
 vignette: >
-  %\VignetteIndexEntry{First steps on highcharter package}
+  %\VignetteIndexEntry{First steps}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

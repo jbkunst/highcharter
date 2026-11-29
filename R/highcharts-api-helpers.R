@@ -413,7 +413,7 @@ hc_motion <- function(hc, enabled = TRUE, startIndex = 0, ...) {
   if (enabled) {
     dep <- htmltools::htmlDependency(
       name = "highcharts-motion",
-      version = "1.0.0",
+      version = "1.0.1",
       src = c(
         file = system.file(
           "htmlwidgets/lib/highcharts",

@@ -1,29 +1,48 @@
 #' Plot igraph objects using Highcharts
 #'
 #' @param object An igraph object.
-#' @param layout A layout from igraph package.
+#' @param layout An igraph layout function, used only with `type = "igraph"`.
+#' @param type `"igraph"` uses positions calculated in R; `"networkgraph"`
+#'   lets Highcharts arrange the network in the browser. Both show connectivity,
+#'   without arrowheads for directed edges.
+#' @details The native networkgraph retains isolated vertices and stores vertex
+#'   attributes in each node's `custom` field. Vertex `label` (or `name`) supplies
+#'   the displayed name, `color` sets the node color and `size` sets its radius
+#'   in pixels. Edge attributes, including `color` and `width`, are retained.
+#'   Pass `layoutAlgorithm = list(enableSimulation = TRUE)` for a live simulation.
+#'   Customize node tooltips with `tooltip = list(nodeFormat = "{point.name}")`;
+#'   `linkFormat` controls edge tooltips.
 #' @param ... Additional arguments for the data series
 #'    (\url{https://api.highcharts.com/highcharts/series}).
 #' @importFrom dplyr left_join select
 #' @importFrom stats setNames
 #' @importFrom rlang .data
 #' @examplesIf requireNamespace("igraph", quietly = TRUE)
-#' library(igraph)
-#' N <- 40
-#' net <- sample_gnp(N, p = 2 / N)
-#' wc <- cluster_walktrap(net)
-#' V(net)$label <- seq(N)
-#' V(net)$name <- paste("I'm #", seq(N))
-#' V(net)$page_rank <- round(page_rank(net)$vector, 2)
-#' V(net)$betweenness <- round(betweenness(net), 2)
-#' V(net)$degree <- degree(net)
-#' V(net)$size <- V(net)$degree
-#' V(net)$comm <- as.vector(membership(wc))
-#' V(net)$color <- colorize(membership(wc))
-#' hchart(net, layout = layout_with_fr)
+#' net <- igraph::make_graph("Zachary")
+#' hchart(net, layout = igraph::layout_with_kk)
+#' hchart(net, type = "networkgraph")
 #' @export
-hchart.igraph <- function(object, ..., layout = NULL) {
+hchart.igraph <- function(
+  object,
+  ...,
+  layout = NULL,
+  type = c("igraph", "networkgraph")
+) {
   rlang::check_installed("igraph", reason = "to chart an igraph object.")
+  type <- match.arg(type)
+  if (type == "networkgraph") {
+    if (!is.null(layout)) {
+      warning(
+        "`layout` is ignored for type = 'networkgraph'; use `layoutAlgorithm`.",
+        call. = FALSE
+      )
+    }
+    return(.hchart_igraph_networkgraph(object, ...))
+  }
+  .hchart_igraph_layout(object, ..., layout = layout)
+}
+
+.hchart_igraph_layout <- function(object, ..., layout = NULL) {
   # data
   if (is.null(layout)) {
     layout <- igraph::layout_nicely
@@ -165,4 +184,58 @@ hchart.igraph <- function(object, ..., layout = NULL) {
     hc_add_series_list(dse)
 
   hc
+}
+
+.hchart_igraph_networkgraph <- function(object, ...) {
+  # Numeric vertex IDs keep connectivity independent of names and labels.
+  vertices <- igraph::vertex_attr(object)
+  nodes <- lapply(seq_len(igraph::vcount(object)), function(i) {
+    attrs <- lapply(vertices, `[[`, i)
+    node <- list(id = as.character(i), custom = attrs)
+    label <- attrs$label
+    if (is.null(label)) {
+      label <- attrs$name
+    }
+    if (is.null(label)) {
+      label <- i
+    }
+    node$name <- as.character(label)
+    if (!is.null(attrs$color)) {
+      node$color <- attrs$color
+    }
+    if (!is.null(attrs$size)) {
+      node$marker <- list(radius = attrs$size)
+    }
+    node
+  })
+  endpoints <- igraph::as_edgelist(object, names = FALSE)
+  edges <- igraph::edge_attr(object)
+  links <- lapply(seq_len(nrow(endpoints)), function(i) {
+    link <- lapply(edges, `[[`, i)
+    link$from <- as.character(endpoints[i, 1])
+    link$to <- as.character(endpoints[i, 2])
+    link
+  })
+  series <- .merge_options(
+    list(
+      type = "networkgraph",
+      data = links,
+      nodes = nodes,
+      dataLabels = list(
+        enabled = TRUE,
+        format = "{point.name}",
+        linkFormat = "",
+        style = list(fontWeight = "normal", textOutline = "none")
+      ),
+      tooltip = list(
+        headerFormat = "",
+        nodeFormat = "{point.name}",
+        linkFormat = "{point.fromNode.name} - {point.toNode.name}"
+      )
+    ),
+    list(...)
+  )
+  highchart() |>
+    hc_legend(enabled = FALSE) |>
+    hc_add_series_list(list(series))
 }

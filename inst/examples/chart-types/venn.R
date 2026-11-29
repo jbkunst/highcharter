@@ -1,3 +1,5 @@
+library(highcharter)
+
 #' ## Venn intersections
 #'
 #' These illustrative counts describe overlapping skills among 100 analysts.

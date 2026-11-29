@@ -54,6 +54,7 @@ test_that("cluster charts preserve heights and the supplied leaf order", {
   opts <- hchart(fit)$x$hc_opts
   expect_equal(opts, hchart(dend)$x$hc_opts)
   expect_identical(opts$series[[1]]$type, "treegraph")
+  expect_false(opts$series[[1]]$dataLabels$inside)
   nodes <- opts$series[[1]]$data
   leaf_names <- function(nodes) {
     tips <- Filter(function(node) node$custom$members == 1L, nodes)

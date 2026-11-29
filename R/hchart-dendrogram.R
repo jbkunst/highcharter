@@ -9,7 +9,11 @@
 #' methods are `link = list(type = "orthogonal", bendAt = 0, radius = 0)`.
 #' Use `hchart(fit, link = list(type = "straight"))` for triangular branches
 #' or `type = "curved"` inside `link` to restore the native curved treegraph style.
+#' Set `type = "treegraph"` for Highcharts' native layout by tree depth.
+#' This shows the hierarchy without representing merge heights as distances.
 #' @param object An `hclust`, `dendrogram`, or `ape::phylo` object.
+#' @param type For cluster trees, `"dendrogram"` preserves merge heights;
+#'   `"treegraph"` uses the native Highcharts layout.
 #' @param layout For a phylogeny, `"fan"` (radial) or `"rectangular"`.
 #' @param ... Highcharts treegraph series options for cluster trees, or line options for phylogeny branches.
 #' @return A highchart htmlwidget.
@@ -21,15 +25,30 @@
 #' )
 #' birds <- ape::keep.tip(bird.families, families)
 #' hchart(stats::as.hclust(birds))
+#' hchart(stats::as.hclust(birds), type = "treegraph")
 #' hchart(birds)
 #' @export
-hchart.hclust <- function(object, ...) {
-  hchart(stats::as.dendrogram(object), ...)
+hchart.hclust <- function(object, ..., type = c("dendrogram", "treegraph")) {
+  hchart(stats::as.dendrogram(object), ..., type = match.arg(type))
 }
 
 #' @rdname hchart.hclust
 #' @export
-hchart.dendrogram <- function(object, ...) {
+hchart.dendrogram <- function(
+  object,
+  ...,
+  type = c("dendrogram", "treegraph")
+) {
+  type <- match.arg(type)
+  tree <- .dendrogram_nodes(object)
+  if (type == "treegraph") {
+    return(.hchart_dendrogram_treegraph(tree, ...))
+  }
+  .hchart_dendrogram_heights(tree, ...)
+}
+
+# Both representations share node identities and hierarchy, not positioning.
+.dendrogram_nodes <- function(object) {
   nodes <- list()
   leaves <- integer()
   max_depth <- 1L
@@ -57,9 +76,15 @@ hchart.dendrogram <- function(object, ...) {
     }
   }
   visit(object)
+  list(nodes = nodes, leaves = leaves, max_depth = max_depth)
+}
+
+.hchart_dendrogram_heights <- function(tree, ...) {
+  nodes <- tree$nodes
+  leaves <- tree$leaves
   # Align tips in traversal order while the numeric axis sets merge heights.
   for (i in leaves) {
-    nodes[[i]]$level <- max_depth
+    nodes[[i]]$level <- tree$max_depth
   }
   nodes[[leaves[1L]]]$dataLabels <- list(align = "left")
   nodes[[leaves[length(leaves)]]]$dataLabels <- list(align = "right")
@@ -93,6 +118,7 @@ hchart.dendrogram <- function(object, ...) {
       collapseButton = list(enabled = FALSE),
       dataLabels = list(
         enabled = TRUE,
+        inside = FALSE,
         format = "{point.name}",
         linkFormat = "",
         y = 20,
@@ -121,6 +147,48 @@ hchart.dendrogram <- function(object, ...) {
       title = list(text = "Merge height")
     ) |>
     hc_yAxis(visible = FALSE) |>
+    hc_legend(enabled = FALSE) |>
+    hc_add_series_list(list(series))
+}
+
+.hchart_dendrogram_treegraph <- function(tree, ...) {
+  nodes <- lapply(tree$nodes, function(node) {
+    node$custom$height <- node$x
+    node$x <- NULL
+    if (node$custom$members == 1L) {
+      node$level <- tree$max_depth
+    }
+    node
+  })
+  series <- .merge_options(
+    list(
+      type = "treegraph",
+      data = nodes,
+      link = list(type = "orthogonal", bendAt = 0, radius = 0),
+      marker = list(radius = 0.1, lineWidth = 0),
+      collapseButton = list(enabled = FALSE),
+      dataLabels = list(
+        enabled = TRUE,
+        inside = FALSE,
+        format = "{point.name}",
+        linkFormat = "",
+        align = "center",
+        rotation = -45,
+        crop = FALSE,
+        overflow = "allow",
+        y = 25,
+        style = list(fontWeight = "normal", textOutline = "none")
+      ),
+      tooltip = list(
+        headerFormat = "",
+        pointFormat = "{point.name}<br/>Height: {point.custom.height}<br/>Members: {point.custom.members}",
+        linkFormat = "{point.toNode.name}"
+      )
+    ),
+    list(...)
+  )
+  highchart() |>
+    hc_chart(inverted = TRUE, marginBottom = 100) |>
     hc_legend(enabled = FALSE) |>
     hc_add_series_list(list(series))
 }

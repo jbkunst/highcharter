@@ -1,10 +1,13 @@
 ---
-title: Highcharter
+title: Get started
+description: >
+  Explore the Charts, Stock and Maps bundle with a few complete examples,
+  then follow the guide for the kind of chart you need.
 output: rmarkdown::html_vignette
 editor_options: 
   chunk_output_type: console
 vignette: >
-  %\VignetteIndexEntry{Highcharter}
+  %\VignetteIndexEntry{Get started}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}    
 ---
@@ -12,6 +15,10 @@ vignette: >
 ```{r, include=FALSE}
 highcharter::hc_set_theme("hcrt", tooltip = list(valueDecimals = 2))
 ```
+
+Explore Charts, Stock and Maps below, then continue with the guide for the
+kind of chart you need. For a step-by-step tutorial on building and customizing
+a chart, see [First steps](first-steps.html).
 
 ## Highcharts
 

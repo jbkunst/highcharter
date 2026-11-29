@@ -1,3 +1,5 @@
+library(highcharter)
+
 #' ## Word cloud
 #'
 #' Count words across the chart descriptions in R's installed graphics manual.
@@ -27,6 +29,8 @@ stopwords <- c(
   "will",
   "function",
   "functions",
+  "plot",
+  "plots",
   "specified",
   "their",
   "other",
@@ -50,7 +54,7 @@ hchart(
   rotation = list(from = -45, to = 45, orientations = 5),
   minFontSize = 8,
   maxFontSize = 42,
-  style = list(fontFamily = "Georgia, serif", fontWeight = "bold")
+  style = list(fontFamily = "IBM Plex Sans", fontWeight = "normal")
 ) |>
   hc_colors(c("#143f50", "#276774", "#347c74", "#9a5435", "#614876")) |>
   hc_title(text = "The language of R graphics") |>
