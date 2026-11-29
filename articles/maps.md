@@ -267,7 +267,7 @@ arrows <- lapply(seq_len(nrow(wind)), function(i) {
   )
 })
 
-hcmap(
+chart <- hcmap(
   "custom/world.topo.json",
   nullColor = "#f0eee8",
   borderColor = "#a8b1af",
@@ -327,6 +327,11 @@ hcmap(
   hc_title(text = "Catarina off the coast of Brazil") |>
   hc_subtitle(text = "Surface wind \u00b7 27 March 2004, 18:00 UTC") |>
   hc_size(height = 500)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Overlay geometry on web tiles

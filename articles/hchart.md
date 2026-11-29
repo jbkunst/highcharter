@@ -428,25 +428,8 @@ hchart(fit, tree = 2)
 
 ## Dendrograms and phylogenies
 
-Both examples show the same nine families from the bird phylogeny in
-**ape**.
-
-``` r
-
-data("bird.families", package = "ape")
-families <- c(
-  "Rheidae",
-  "Casuariidae",
-  "Struthionidae",
-  "Phasianidae",
-  "Numididae",
-  "Odontophoridae",
-  "Anhimidae",
-  "Dendrocygnidae",
-  "Anatidae"
-)
-birds <- ape::keep.tip(bird.families, families)
-```
+The cluster-tree comparison and phylogeny use the same nine bird
+families from **ape**.
 
 ### Cluster dendrograms
 
@@ -454,27 +437,74 @@ The tree is ultrametric, so all tips are the same distance from the
 root. In its dendrogram, the height of each join gives the distance
 between tips on opposite branches of that join. Hover over a join to see
 how many families it contains. Both `hchart(fit)` and
-`hchart(as.dendrogram(fit))` use this layout. Use
-`hchart(fit, type = "treegraph")` for Highcharts’ native layout by tree
-depth; its spacing does not represent merge heights.
+`hchart(as.dendrogram(fit))` use this layout. The left panel preserves
+merge heights. The right uses `hchart(fit, type = "treegraph")` for
+Highcharts’ native layout by tree depth; its spacing does not represent
+merge heights. Change branches cycles the left panel through
+rectangular, curved and triangular links.
 
 ``` r
 
-htmltools::tags$section(
-  htmltools::tags$button(
-    "Change branches",
-    type = "button",
-    class = "btn btn-outline-primary btn-sm",
-    onclick = "
-    const panel = this.closest('section');
-    const chart = Highcharts.charts.find(c => c && panel.contains(c.renderTo));
-    const series = chart.series[0], styles = ['orthogonal', 'curved', 'straight'];
-    const next = (styles.indexOf(series.options.link.type) + 1) % styles.length;
-    series.update({ link: { type: styles[next] } });
-  "
-  ),
-  hchart(as.hclust(birds))
+# Compare merge heights and native treegraph layouts.
+# From the checkout, first run pkgload::load_all(".").
+library(highcharter)
+hc_set_theme("hcrt")
+
+# The same nine bird families as the hchart article.
+data("bird.families", package = "ape")
+birds <- ape::keep.tip(
+  bird.families,
+  c(
+    "Rheidae",
+    "Casuariidae",
+    "Struthionidae",
+    "Phasianidae",
+    "Numididae",
+    "Odontophoridae",
+    "Anhimidae",
+    "Dendrocygnidae",
+    "Anatidae"
+  )
 )
+fit <- as.hclust(birds)
+heights <- hchart(fit, dataLabels = list(rotation = -45, y = 35)) |>
+  hc_title(text = "Dendrogram: merge heights") |>
+  hc_chart(marginBottom = 100)
+tree <- hchart(fit, type = "treegraph") |>
+  hc_title(text = "Dendrogram: native treegraph") |>
+  hc_subtitle(text = "Spacing represents tree depth, not merge height")
+
+dendrogram_comparison <- htmltools::browsable(htmltools::tagList(
+  htmltools::tags$meta(
+    name = "viewport",
+    content = "width=device-width, initial-scale=1"
+  ),
+  htmltools::tags$style(
+    ".layout-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+     .layout-comparison > div { min-width: 0; }
+     @media (max-width: 800px) { .layout-comparison { grid-template-columns: 1fr; } }"
+  ),
+  htmltools::tags$section(
+    htmltools::tags$button(
+      "Change branches",
+      type = "button",
+      class = "btn btn-outline-primary btn-sm",
+      onclick = "
+        const panel = this.closest('section');
+        const chart = Highcharts.charts.find(c => c && panel.contains(c.renderTo));
+        const series = chart.series[0], styles = ['orthogonal', 'curved', 'straight'];
+        const next = (styles.indexOf(series.options.link.type) + 1) % styles.length;
+        series.update({ link: { type: styles[next] } });
+      "
+    ),
+    htmltools::div(class = "layout-comparison", heights, tree)
+  )
+))
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(dendrogram_comparison)
+}
+dendrogram_comparison
 ```
 
 Change branches
@@ -492,29 +522,97 @@ hchart(birds)
 
 ## Networks
 
+Compare the same 77 characters and 254 co-appearance links from Les
+Misérables, compiled by Donald Knuth for the [Stanford
+GraphBase](https://www-cs.stanford.edu/~knuth/sgb.html). The left chart
+uses `hchart(characters, layout = layout_with_kk)` to calculate fixed
+positions in igraph. The right uses `type = "networkgraph"` with a live
+Highcharts simulation: drag a character to explore its connections.
+Colors identify detected communities, point size reflects the number of
+connections, and link width reflects co-appearance counts.
+
 ``` r
 
+# Compare igraph and native networkgraph layouts.
+# From the checkout, first run pkgload::load_all(".").
+library(highcharter)
 library(igraph)
-N <- 40
 
-net <- sample_gnp(N, p = 2 / N)
-wc <- cluster_walktrap(net)
+hc_set_theme("hcrt")
 
-V(net)$label <- seq(N)
-V(net)$name <- paste("I'm #", seq(N))
-V(net)$page_rank <- round(page_rank(net)$vector, 2)
-V(net)$betweenness <- round(betweenness(net), 2)
-V(net)$degree <- degree(net)
-V(net)$size <- V(net)$degree
-V(net)$comm <- as.vector(membership(wc))
-V(net)$color <- colorize(membership(wc))
+# Les Miserables: 77 characters and 254 weighted co-appearance links.
+# Knuth's Stanford GraphBase data; provenance in extdata/README.md.
+links <- read.csv(system.file(
+  "extdata",
+  "les-miserables.csv",
+  package = "highcharter",
+  mustWork = TRUE
+))
+characters <- graph_from_data_frame(links, directed = FALSE)
+communities <- membership(cluster_walktrap(characters))
+V(characters)$degree <- degree(characters)
+V(characters)$community <- as.integer(communities)
+V(characters)$color <- colorize(communities)
+V(characters)$size <- 3 + sqrt(degree(characters)) * 1.4
+E(characters)$width <- sqrt(E(characters)$weight) / 2
+E(characters)$color <- "rgba(71,71,92,0.25)"
 
-hchart(net, layout = layout_with_fr)
+# Label well-connected characters; every character has a hover tooltip.
+fixed <- hchart(
+  characters,
+  layout = layout_with_kk,
+  dataLabels = list(
+    enabled = TRUE,
+    inside = FALSE,
+    format = "{point.name}",
+    y = -10,
+    filter = list(property = "degree", operator = ">", value = 15),
+    style = list(textOutline = "2px contrast")
+  )
+) |>
+  hc_title(text = "Les Miserables: igraph") |>
+  hc_subtitle(text = "Fixed positions calculated in R") |>
+  hc_legend(enabled = FALSE)
+
+native <- hchart(
+  characters,
+  type = "networkgraph",
+  layoutAlgorithm = list(
+    enableSimulation = TRUE,
+    integration = "verlet",
+    linkLength = 40,
+    maxIterations = 200
+  ),
+  tooltip = list(
+    nodeFormat = "<b>{point.name}</b><br>Connections: {point.custom.degree}",
+    linkFormat = "{point.fromNode.name} - {point.toNode.name}<br>Co-appearances: {point.weight}"
+  ),
+  dataLabels = list(
+    filter = list(property = "degree", operator = ">", value = 15)
+  )
+) |>
+  hc_title(text = "Les Miserables: networkgraph") |>
+  hc_subtitle(text = "Drag a character to explore the network")
+
+network_comparison <- htmltools::browsable(htmltools::tagList(
+  htmltools::tags$meta(
+    name = "viewport",
+    content = "width=device-width, initial-scale=1"
+  ),
+  htmltools::tags$style(
+    ".layout-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+     .layout-comparison > div { min-width: 0; }
+     @media (max-width: 800px) { .layout-comparison { grid-template-columns: 1fr; } }"
+  ),
+  htmltools::div(class = "layout-comparison", fixed, native)
+))
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(network_comparison)
+}
+network_comparison
 ```
 
-Use `hchart(net, type = "networkgraph")` to let Highcharts arrange the
-nodes. Set `layoutAlgorithm = list(enableSimulation = TRUE)` for a live
-simulation. The installed `examples/hchart/networks.R` script compares
-both representations with the Les Misérables character network. The
-separate `examples/hchart/dendrograms.R` script compares the
-cluster-tree layouts using the bird families above.
+This is the same installed `examples/hchart/networks.R` recipe used for
+local review. The separate `examples/hchart/dendrograms.R` script
+compares the cluster-tree layouts using the bird families above.

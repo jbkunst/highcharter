@@ -13,6 +13,8 @@ Show R code
 
 ``` r
 
+library(highcharter)
+
 favorite_bars <- data.frame(
   bar = c(
     "Mclaren's",
@@ -34,7 +36,7 @@ favorite_pies <- data.frame(
   percent = c(85, 64, 75, 100, 57)
 )
 
-highchart() |>
+chart <- highchart() |>
   # Data
   hc_add_series(
     favorite_pies,
@@ -95,6 +97,11 @@ highchart() |>
     href = "https://www.youtube.com/watch?v=f_J8QU1m0Ng",
     style = list(fontSize = "12px")
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Charts inside tooltips
@@ -107,46 +114,6 @@ ways](https://jkunst.com/blog/posts/2019-02-04-using-tooltips-in-unexpected-ways
 Each bubble is a country in 2007. Hover over one to see its population
 from 1952 to 2007. The `ttdata` column holds that country’s observations
 as a list of points.
-
-Show R code
-
-``` r
-
-library(dplyr)
-library(purrr)
-library(highcharter)
-
-gp <- gapminder::gapminder |>
-  arrange(desc(year)) |>
-  distinct(country, .keep_all = TRUE)
-gp2 <- gapminder::gapminder |>
-  select(country, x = year, y = pop) |>
-  group_nest(country, .key = "ttdata") |>
-  mutate(ttdata = map(ttdata, list_parse))
-
-gptot <- left_join(gp, gp2, by = "country")
-
-hchart(
-  gptot,
-  "point",
-  hcaes(lifeExp, gdpPercap, name = country, size = pop, group = continent)
-) |>
-  hc_yAxis(type = "logarithmic") |>
-  hc_tooltip(
-    useHTML = TRUE,
-    headerFormat = "<b>{point.key}</b>",
-    pointFormatter = tooltip_chart(
-      accesor = "ttdata",
-      hc_opts = list(
-        series = list(list(name = "point.name")),
-        tooltip = list(
-          headerFormat = "{point.x}<br>",
-          pointFormat = "{series.name}: {point.y:,.0f}"
-        )
-      )
-    )
-  )
-```
 
 ### A scatter plot inside a donut
 
@@ -166,6 +133,35 @@ library(highcharter)
 gp <- gapminder::gapminder |>
   arrange(desc(year)) |>
   distinct(country, .keep_all = TRUE)
+
+gp2 <- gapminder::gapminder |>
+  select(country, x = year, y = pop) |>
+  group_nest(country, .key = "ttdata") |>
+  mutate(ttdata = map(ttdata, list_parse))
+
+gptot <- left_join(gp, gp2, by = "country")
+
+tooltip_population <- hchart(
+  gptot,
+  "point",
+  hcaes(lifeExp, gdpPercap, name = country, size = pop, group = continent)
+) |>
+  hc_yAxis(type = "logarithmic") |>
+  hc_tooltip(
+    useHTML = TRUE,
+    headerFormat = "<b>{point.key}</b>",
+    pointFormatter = tooltip_chart(
+      accesor = "ttdata",
+      hc_opts = list(
+        series = list(list(name = "point.name")),
+        tooltip = list(
+          headerFormat = "{point.x}<br>",
+          pointFormat = "{series.name}: {point.y:,.0f}"
+        )
+      )
+    )
+  )
+
 donutdata <- gp |>
   group_by(continent) |>
   summarise(pop = sum(as.double(pop)), .groups = "drop")
@@ -176,7 +172,7 @@ donutdata2 <- gp |>
   mutate(ttdata = map(ttdata, list_parse)) |>
   left_join(donutdata, by = "continent")
 
-hchart(
+tooltip_donut <- hchart(
   donutdata2,
   "pie",
   hcaes(name = continent, y = pop),
@@ -215,6 +211,15 @@ hchart(
     backgroundColor = "transparent",
     hideDelay = 1000
   )
+
+tooltip_charts <- htmltools::browsable(htmltools::tagList(
+  tooltip_population,
+  tooltip_donut
+))
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(tooltip_charts)
+}
+tooltip_charts
 ```
 
 ## Pokemon
@@ -235,6 +240,8 @@ Show R code
 
 ``` r
 
+library(highcharter)
+
 survey <- data.frame(
   item = c("I read for pleasure", "I discuss books", "I prefer print"),
   strongly_disagree = c(5, 12, 15),
@@ -244,7 +251,7 @@ survey <- data.frame(
   strongly_agree = c(30, 10, 15)
 )
 
-highchart() |>
+chart <- highchart() |>
   hc_chart(type = "bar") |>
   hc_title(text = "How do you feel about reading?") |>
   hc_xAxis(categories = survey$item) |>
@@ -302,6 +309,11 @@ highchart() |>
   }"
     )
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Daily temperature range
@@ -316,9 +328,11 @@ Show R code
 
 ``` r
 
+library(highcharter)
+
 santiago <- subset(city_weather, city == "Santiago")
 
-hchart(
+chart <- hchart(
   santiago,
   type = "columnrange",
   hcaes(x = date, low = temp_min, high = temp_max, color = temp_mean)
@@ -343,6 +357,11 @@ hchart(
   hc_size(
     height = 600
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Stars
@@ -356,7 +375,34 @@ Show R code
 
 ``` r
 
-stars <- read.csv("data/stars.csv")
+library(highcharter)
+
+background_file <- system.file(
+  "extdata",
+  "stars-field.jpg",
+  package = "highcharter",
+  mustWork = TRUE
+)
+background <- paste0(
+  "data:image/jpeg;base64,",
+  gsub(
+    "\n",
+    "",
+    jsonlite::base64_enc(readBin(
+      background_file,
+      "raw",
+      n = file.info(background_file)$size
+    )),
+    fixed = TRUE
+  )
+)
+
+stars <- read.csv(system.file(
+  "extdata",
+  "stars.csv",
+  package = "highcharter",
+  mustWork = TRUE
+))
 
 colors <- c(
   "#FB1108",
@@ -377,7 +423,7 @@ y <- sprintf("{point.%s:.2f}", c("lum", "temp", "distance", "radiussun"))
 
 tltip <- tooltip_table(x, y)
 
-hchart(
+chart <- hchart(
   stars,
   "scatter",
   hcaes(
@@ -392,7 +438,7 @@ hchart(
   hc_chart(
     # backgroundColor = "black"
     backgroundColor = hex_to_rgba("#071426", 0.88),
-    divBackgroundImage = "../stars-field.jpg"
+    divBackgroundImage = background
   ) |>
   hc_xAxis(
     title = list(text = "Temperature", style = list(color = "#F2F6FF")),
@@ -425,6 +471,11 @@ hchart(
   hc_size(
     height = 700
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 Background photograph: [ESO/Digitized Sky Survey 2, around the Hubble
@@ -486,7 +537,7 @@ terms <- head(
   160
 )
 
-hchart(
+chart <- hchart(
   terms,
   "wordcloud",
   name = "Mentions",
@@ -504,6 +555,11 @@ hchart(
     pointFormat = "{point.weight:,.0f} mentions in the graphics manual"
   ) |>
   hc_size(height = 420)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Gantt schedules
@@ -541,7 +597,7 @@ tasks$color <- c(
   "#ac7955"
 )
 
-hchart(tasks, "gantt", name = "Release plan") |>
+chart <- hchart(tasks, "gantt", name = "Release plan") |>
   hc_title(text = "From raw data to release") |>
   hc_subtitle(
     text = "Exploration and modelling run in parallel before review"
@@ -564,6 +620,11 @@ hchart(tasks, "gantt", name = "Release plan") |>
     )
   ) |>
   hc_size(height = 355)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Volcanoes and plate boundaries
@@ -578,10 +639,22 @@ Show R code
 
 ``` r
 
-volcanoes <- read.csv("data/holocene-volcanoes.csv.gz")
-plates <- jsonlite::read_json("data/plate-boundaries.geojson.gz")
+library(highcharter)
 
-hcmap(
+volcanoes <- read.csv(system.file(
+  "extdata",
+  "holocene-volcanoes.csv.gz",
+  package = "highcharter",
+  mustWork = TRUE
+))
+plates <- jsonlite::read_json(system.file(
+  "extdata",
+  "plate-boundaries.geojson.gz",
+  package = "highcharter",
+  mustWork = TRUE
+))
+
+chart <- hcmap(
   "custom/world.topo.json",
   name = "Land",
   showInLegend = FALSE,
@@ -630,6 +703,11 @@ hcmap(
     text = "Use the minus (−) zoom button to explore the rest of the world.<br>Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil.",
     style = list(color = "#c4c4c4")
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 [Download the volcano catalogue
@@ -657,7 +735,11 @@ grid_file <- system.file(
 )
 data <- utils::read.csv(grid_file, na.strings = character())
 
-hchart(data, "tilemap", hcaes(x = x, y = y, name = name, group = region)) |>
+chart <- hchart(
+  data,
+  "tilemap",
+  hcaes(x = x, y = y, name = name, group = region)
+) |>
   hc_title(text = "One country, one tile") |>
   hc_chart(type = "tilemap") |>
   hc_plotOptions(
@@ -677,6 +759,11 @@ hchart(data, "tilemap", hcaes(x = x, y = y, name = name, group = region)) |>
   hc_xAxis(visible = FALSE) |>
   hc_yAxis(visible = FALSE) |>
   hc_size(height = 800)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Icons and pictograms
@@ -689,9 +776,17 @@ the original R and Python examples, with the same data and colors.
 Embedding the SVG directly keeps the icons sharp and avoids an
 intermediate PNG file.
 
+### Count with pictograms
+
+This example, inspired by [waffle](https://github.com/hrbrmstr/waffle),
+uses the original food categories, counts and colors. Each symbol
+represents one unit.
+
 Show R code
 
 ``` r
+
+library(highcharter)
 
 set.seed(123)
 df <- data.frame(
@@ -732,7 +827,7 @@ pcol <- "#3CAB48"
 rproj <- fa_to_data_uri("r-project", fill = rcol)
 pthon <- fa_to_data_uri("python", fill = pcol)
 
-highchart() |>
+svg_markers <- highchart() |>
   hc_title(text = "Font Awesome icons") |>
   hc_add_series(
     df,
@@ -771,17 +866,6 @@ highchart() |>
       "</b>"
     )
   )
-```
-
-### Count with pictograms
-
-This example, inspired by [waffle](https://github.com/hrbrmstr/waffle),
-uses the original food categories, counts and colors. Each symbol
-represents one unit.
-
-Show R code
-
-``` r
 
 library(dplyr)
 library(purrr)
@@ -797,7 +881,7 @@ df2 <- tibble(
     marker = map(uri, ~ list(symbol = paste0("url(", .x, ")")))
   )
 
-hchart(
+pictograms <- hchart(
   df2,
   "item",
   hcaes(name = type, y = amount),
@@ -806,6 +890,15 @@ hchart(
 ) |>
   hc_legend(labelFormat = "{name} <span style='opacity: 0.4'>{y}</span>") |>
   hc_colors(pull(df2, col))
+
+icon_examples <- htmltools::browsable(htmltools::tagList(
+  svg_markers,
+  pictograms
+))
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(icon_examples)
+}
+icon_examples
 ```
 
 See the [Highcharts item chart

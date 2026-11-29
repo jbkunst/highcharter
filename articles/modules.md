@@ -232,6 +232,9 @@ Press Play or drag the year slider; the chart begins in 1952.
 
 ``` r
 
+library(highcharter)
+library(dplyr)
+
 history <- gapminder::gapminder |>
   group_by(continent, year) |>
   summarise(lifeExp = weighted.mean(lifeExp, pop), .groups = "drop")
@@ -242,7 +245,7 @@ points <- history |>
   group_by(name = as.character(continent)) |>
   summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
 
-highchart() |>
+chart <- highchart() |>
   hc_chart(type = "bar", spacingBottom = 88) |>
   hc_title(text = "Longer lives, different trajectories") |>
   hc_subtitle(text = "Population-weighted life expectancy by continent") |>
@@ -269,6 +272,11 @@ highchart() |>
     text = "Source: Gapminder. The continent means are weighted by population."
   ) |>
   hc_size(height = 460)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ### A month-by-month temperature heatmap
@@ -280,6 +288,9 @@ Each step updates the cell’s `value` while the color scale stays fixed
 in degrees Celsius. Playback advances one month every 1.5 seconds.
 
 ``` r
+
+library(highcharter)
+library(dplyr)
 
 cities <- sort(unique(city_weather$city))
 cells <- city_weather |>
@@ -296,7 +307,7 @@ cells <- city_weather |>
     .groups = "drop"
   )
 
-highchart() |>
+chart <- highchart() |>
   hc_chart(spacingBottom = 85) |>
   hc_title(text = "Daily mean temperatures, 2025") |>
   hc_xAxis(
@@ -325,6 +336,11 @@ highchart() |>
     magnet = list(step = 1),
     updateInterval = 1500
   )
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ## Chart language
@@ -403,7 +419,7 @@ language_grid <- htmltools::browsable(htmltools::tagList(
   )
 ))
 
-if (interactive()) {
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
   print(language_grid)
 }
 language_grid

@@ -707,7 +707,7 @@ skills <- tibble::tibble(
 ) |>
   dplyr::mutate(label = ifelse(lengths(sets) == 1L, name, as.character(value)))
 
-hchart(
+chart <- hchart(
   skills,
   "venn",
   name = "Analysts",
@@ -731,6 +731,11 @@ hchart(
     style = list(fontSize = "11px")
   ) |>
   hc_size(height = 310)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 Show R code
@@ -752,7 +757,7 @@ col_stops <- data.frame(
   stringsAsFactors = FALSE
 )
 
-highchart() |>
+chart <- highchart() |>
   hc_chart(type = "solidgauge") |>
   hc_pane(
     startAngle = -90,
@@ -783,6 +788,11 @@ highchart() |>
     )
   ) |>
   hc_size(height = 300)
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
 ```
 
 ### Related articles

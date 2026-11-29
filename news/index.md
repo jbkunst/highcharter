@@ -394,6 +394,12 @@ Bundled Highcharts JS: 12.6.2.
 
 ### Bug fixes
 
+- [`hchart.survfit()`](https://jkunst.com/highcharter/reference/hchart.survfit.md)
+  with `fun = "logpct"` uses a logarithmic percentage y-axis and maps
+  non-positive values to `NA`
+  ([\#854](https://github.com/jbkunst/highcharter/issues/854),
+  [@chenyangsu](https://github.com/chenyangsu)).
+
 - Spanish, Portuguese and Japanese presets translate the sound playback
   and MIDI download menu items.
 
