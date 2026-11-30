@@ -31,7 +31,7 @@ hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist))
 
 ```r
 hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(hc_theme("carbon"))
+  hc_add_theme(theme = "carbon")
 ```
 
 **Preset for subsequent charts.** Set the theme before creating the first
@@ -134,7 +134,7 @@ To change a single chart, pass a theme to `highchart(theme = ...)` when
 constructing it, or apply one to an existing widget.
 
 ```{r}
-sales_chart() |> hc_add_theme(hc_theme("economist"))
+sales_chart() |> hc_add_theme(theme = "economist")
 ```
 
 ## Create a theme in R
@@ -212,7 +212,7 @@ typography:
 ```
 
 In a multi-user Shiny app, apply per-user choices with
-`hc_add_theme(hc_theme(input$preset))` inside `renderHighchart()`.
+`hc_add_theme(theme = input$preset)` inside `renderHighchart()`.
 The setter changes an R process option shared by its sessions.
 
 ## The collection

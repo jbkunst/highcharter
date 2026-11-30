@@ -7,7 +7,7 @@
 \usage{
 hc_add_annotation(hc, ...)
 
-hc_add_annotations(hc, x)
+hc_add_annotations(hc, annotations)
 }
 \arguments{
 \item{hc}{A \code{highchart} widget.}
@@ -15,7 +15,7 @@ hc_add_annotations(hc, x)
 \item{...}{Named options for one Highcharts annotation, including \code{labels}
 and \code{shapes}. See \code{\link[=data_to_annotation_labels]{data_to_annotation_labels()}} to create labels from rows.}
 
-\item{x}{A list of annotations or a data frame with one annotation per row.}
+\item{annotations}{A list of annotations or a data frame with one annotation per row.}
 }
 \description{
 Add annotations to a chart

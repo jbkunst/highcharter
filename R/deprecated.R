@@ -89,12 +89,3 @@ hc_add_series.lm <- function(
 #' @rdname hc_add_series.lm
 #' @export
 hc_add_series.loess <- hc_add_series.lm
-
-#' Compatibility alias for multiple y axes
-#'
-#' @inheritParams hc_yAxis
-#' @export
-hc_yAxis_multiples <- function(hc, ...) {
-  .Deprecated("hc_yAxis")
-  hc_yAxis(hc, ...)
-}

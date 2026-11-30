@@ -2,23 +2,19 @@
 % Please edit documentation in R/helpers.R
 \name{list_parse}
 \alias{list_parse}
-\alias{list_parse2}
 \title{Convert an object to list with identical structure}
 \usage{
-list_parse(df)
-
-list_parse2(df)
+list_parse(data, keep_names = TRUE)
 }
 \arguments{
-\item{df}{A data frame to parse to list}
+\item{data}{A data frame with one row per point.}
+
+\item{keep_names}{Keep column names in each row list.}
 }
 \description{
-Each row becomes one list of values. \code{list_parse()} keeps column names and
-\code{list_parse2()} drops them. Both keep rows with missing values.
+Each row becomes one list of values, including rows with missing values.
 }
 \examples{
-
-x <- data.frame(a = 1:3, type = c("A", "C", "B"), stringsAsFactors = FALSE)
-list_parse(x)
-list_parse2(x)
+list_parse(head(cars))
+list_parse(head(cars), keep_names = FALSE)
 }

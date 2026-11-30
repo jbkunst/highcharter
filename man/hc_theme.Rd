@@ -34,7 +34,7 @@ from a packaged preset or supply your own named Highcharts options.
 }
 \examples{
 hc_themes()
-highchart(theme = hc_theme("ft")) |> hc_add_series(data = c(3, 1, 4))
+highchart(theme = "ft") |> hc_add_series(data = c(3, 1, 4))
 team <- hc_theme("carbon", colors = c("#005F73", "#CA6702"),
   chart = list(style = list(fontFamily = "IBM Plex Sans")))
 old <- hc_set_theme(team)

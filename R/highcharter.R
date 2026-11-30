@@ -6,7 +6,7 @@
 #'
 #' @param hc_opts A `list` object containing options defined as
 #'    \url{https://api.highcharts.com/highcharts/}.
-#' @param theme A \code{hc_theme} class object-
+#' @param theme A preset name or an object created with [hc_theme()].
 #' @param type A character value to set if use Highchart, Highstock or
 #'   Highmap. Options are \code{"chart"}, \code{"stock"} and \code{"map"}.
 #' @param width A numeric width in pixels, or a CSS width such as `"100%"`.
@@ -69,7 +69,7 @@ highchart <- function(
   # forward options using x
   x <- list(
     hc_opts = hc_opts,
-    theme = theme,
+    theme = if (is.null(theme)) NULL else resolve_theme(theme),
     conf_opts = conf_opts,
     type = type
   )

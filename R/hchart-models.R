@@ -159,7 +159,7 @@ hchart.cv.glmnet <- function(object, ...) {
       color = "#909090",
       whiskerLength = "55%",
       enableMouseTracking = FALSE,
-      data = list_parse2(points[c("x", "low", "high")])
+      data = list_parse(points[c("x", "low", "high")], keep_names = FALSE)
     ) |>
     hc_legend(enabled = FALSE)
 }

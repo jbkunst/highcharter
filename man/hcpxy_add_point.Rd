@@ -6,7 +6,7 @@
 \usage{
 hcpxy_add_point(
   proxy,
-  id = NULL,
+  series_id = NULL,
   point,
   redraw = TRUE,
   shift = FALSE,
@@ -16,7 +16,7 @@ hcpxy_add_point(
 \arguments{
 \item{proxy}{A \code{higchartProxy} object.}
 
-\item{id}{A character vector indicating the \code{id} of the series to update.}
+\item{series_id}{ID of the series containing the point.}
 
 \item{point}{The point options. If options is a single number, a point with
 that y value is appended to the series. If it is an list, it will be

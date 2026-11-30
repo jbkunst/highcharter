@@ -4,12 +4,12 @@
 \alias{hc_add_theme}
 \title{Apply a theme to a chart}
 \usage{
-hc_add_theme(hc, hc_thm)
+hc_add_theme(hc, theme)
 }
 \arguments{
 \item{hc}{A highchart widget.}
 
-\item{hc_thm}{A theme built with \code{\link[=hc_theme]{hc_theme()}}.}
+\item{theme}{A preset name or an object created with \code{\link[=hc_theme]{hc_theme()}}.}
 }
 \value{
 The widget with the selected theme.
@@ -20,5 +20,5 @@ Apply a theme to a chart
 \examples{
 highchart() |>
   hc_add_series(data = c(7, 5, 9)) |>
-  hc_add_theme(hc_theme("ft"))
+  hc_add_theme(theme = "ft")
 }

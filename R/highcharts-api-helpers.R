@@ -158,7 +158,7 @@ validate_args <- function(name, options) {
 #' In `hc_opts`, use `"point.name"` to read a field from the hovered point
 #' and `JS()` to supply a JavaScript callback.
 #'
-#' @param accesor A string indicating the name of the column where the data is.
+#' @param data_field A string indicating the name of the column where the data is.
 #' @param hc_opts A list of options using the  \url{https://api.highcharts.com/highcharts/}
 #'   syntax.
 #' @param width Width of the tooltip chart in pixels.
@@ -196,11 +196,11 @@ validate_args <- function(name, options) {
 #'   hc_yAxis(type = "logarithmic")
 #'
 #' hc |>
-#'   hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(accesor = "ttdata"))
+#'   hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(data_field = "ttdata"))
 #'
 #' hc |>
 #'   hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(
-#'     accesor = "ttdata",
+#'     data_field = "ttdata",
 #'     hc_opts = list(chart = list(type = "column"))
 #'   ))
 #'
@@ -209,7 +209,7 @@ validate_args <- function(name, options) {
 #'     useHTML = TRUE,
 #'     positioner = JS("function () { return { x: this.chart.plotLeft + 10, y: 10}; }"),
 #'     pointFormatter = tooltip_chart(
-#'       accesor = "ttdata",
+#'       data_field = "ttdata",
 #'       hc_opts = list(
 #'         title = list(text = "point.country"),
 #'         xAxis = list(title = list(text = "lifeExp")),
@@ -222,7 +222,7 @@ validate_args <- function(name, options) {
 #'   hc_tooltip(
 #'     useHTML = TRUE,
 #'     pointFormatter = tooltip_chart(
-#'       accesor = "ttdata",
+#'       data_field = "ttdata",
 #'       hc_opts = list(
 #'         legend = list(enabled = TRUE),
 #'         series = list(list(color = "gray", name = "point.name"))
@@ -231,17 +231,17 @@ validate_args <- function(name, options) {
 #'   )
 #' @export
 tooltip_chart <- function(
-  accesor = NULL,
+  data_field,
   hc_opts = NULL,
   width = 250,
   height = 150
 ) {
-  stopifnot(is.character(accesor), length(accesor) == 1L)
+  stopifnot(is.character(data_field), length(data_field) == 1L)
 
   point_field <- function(name) {
     JS(sprintf("point[%s]", toJSON(name, auto_unbox = TRUE)))
   }
-  hc_opts$series[[1L]]$data <- point_field(accesor)
+  hc_opts$series[[1L]]$data <- point_field(data_field)
   if (!has_name(hc_opts$series[[1L]], "color")) {
     hc_opts$series[[1L]]$color <- "point.color"
   }

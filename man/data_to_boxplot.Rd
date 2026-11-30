@@ -7,8 +7,8 @@
 data_to_boxplot(
   data,
   variable,
-  group_var = NULL,
-  group_var2 = NULL,
+  group = NULL,
+  series = NULL,
   add_outliers = FALSE,
   ...
 )
@@ -18,9 +18,9 @@ data_to_boxplot(
 
 \item{variable}{The variable to calculate the box plot data.}
 
-\item{group_var}{A variable to split calculation}
+\item{group}{A variable to split calculation}
 
-\item{group_var2}{A second variable to create separate series.}
+\item{series}{A second variable to create separate series.}
 
 \item{add_outliers}{A logical value indicating if outliers series should
 be calculated. Default to \code{FALSE}.}

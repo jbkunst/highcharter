@@ -16,7 +16,7 @@ highchartstock(
 \item{hc_opts}{A \code{list} object containing options defined as
 \url{https://api.highcharts.com/highcharts/}.}
 
-\item{theme}{A \code{hc_theme} class object-}
+\item{theme}{A preset name or an object created with \code{\link[=hc_theme]{hc_theme()}}.}
 
 \item{width}{A numeric width in pixels, or a CSS width such as \code{"100\%"}.}
 

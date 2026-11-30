@@ -4,10 +4,10 @@
 \alias{tooltip_chart}
 \title{Helper to create charts in tooltips.}
 \usage{
-tooltip_chart(accesor = NULL, hc_opts = NULL, width = 250, height = 150)
+tooltip_chart(data_field, hc_opts = NULL, width = 250, height = 150)
 }
 \arguments{
-\item{accesor}{A string indicating the name of the column where the data is.}
+\item{data_field}{A string indicating the name of the column where the data is.}
 
 \item{hc_opts}{A list of options using the  \url{https://api.highcharts.com/highcharts/}
 syntax.}
@@ -56,11 +56,11 @@ hc <- hchart(
   hc_yAxis(type = "logarithmic")
 
 hc |>
-  hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(accesor = "ttdata"))
+  hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(data_field = "ttdata"))
 
 hc |>
   hc_tooltip(useHTML = TRUE, pointFormatter = tooltip_chart(
-    accesor = "ttdata",
+    data_field = "ttdata",
     hc_opts = list(chart = list(type = "column"))
   ))
 
@@ -69,7 +69,7 @@ hc |>
     useHTML = TRUE,
     positioner = JS("function () { return { x: this.chart.plotLeft + 10, y: 10}; }"),
     pointFormatter = tooltip_chart(
-      accesor = "ttdata",
+      data_field = "ttdata",
       hc_opts = list(
         title = list(text = "point.country"),
         xAxis = list(title = list(text = "lifeExp")),
@@ -82,7 +82,7 @@ hc |>
   hc_tooltip(
     useHTML = TRUE,
     pointFormatter = tooltip_chart(
-      accesor = "ttdata",
+      data_field = "ttdata",
       hc_opts = list(
         legend = list(enabled = TRUE),
         series = list(list(color = "gray", name = "point.name"))

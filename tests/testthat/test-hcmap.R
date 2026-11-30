@@ -144,7 +144,13 @@ test_that("both map helpers use the requested column and retain the join key", {
       hcmap(map, data = df, value = value, joinBy = join)
     },
     function(df, value, join) {
-      hc_add_series_map(highchart(), map, df, value, join)
+      hc_add_series_map(
+        highchart(),
+        map,
+        data = df,
+        value = value,
+        joinBy = join
+      )
     }
   )) {
     for (value in c("change", "value")) {
@@ -173,7 +179,7 @@ test_that("country codes and canonical paths use the same installed boundaries",
   expect_identical(map("CL"), chile)
   expect_identical(map("countries/cl/cl-all"), chile)
   expect_identical(
-    map("countries/cl/cl-all.js", download_map_data = FALSE),
+    map("countries/cl/cl-all.js", map_source = "cdn"),
     chile
   )
   regions <- get_data_from_map(chile)
@@ -182,7 +188,7 @@ test_that("country codes and canonical paths use the same installed boundaries",
   expect_equal(regions$`hc-key`[regions$cut == "08"], "cl-bi")
   expect_equal(map("custom/world.topo.json")$type, "Topology")
   expect_error(map("zz"), "No packaged country map")
-  external <- hcmap("countries/us/us-ca-all", download_map_data = FALSE)
+  external <- hcmap("countries/us/us-ca-all", map_source = "cdn")
   remote <- Filter(function(dep) !is.null(dep$src$href), external$dependencies)
   expect_length(remote, 1L)
   expect_identical(

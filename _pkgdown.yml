@@ -163,9 +163,6 @@ reference:
   - hchart.igraph
   - hchart.survfit
   - starts_with("hc_add_series.")
-- title: Deprecated
-  contents:
-  - hc_yAxis_multiples
 articles:
 - title: Get started
   navbar: Get started

@@ -6,7 +6,7 @@
 \usage{
 hcmap(
   map = "custom/world",
-  download_map_data = TRUE,
+  map_source = c("r", "cdn"),
   data = NULL,
   value = NULL,
   joinBy = NULL,
@@ -19,15 +19,15 @@ such as \code{"countries/jp/jp-all"} or \code{"custom/world"}, or a loaded map l
 See \code{\link[=hc_maps]{hc_maps()}} for installed identifiers. Country codes and their matching
 collection paths use the same local file.}
 
-\item{download_map_data}{For maps outside the package, download the map in R
-(\code{TRUE}, the default) or attach the CDN script to the widget (\code{FALSE}).}
+\item{map_source}{For maps outside the package, download the map in R
+(\code{"r"}, the default) or attach the CDN script to the widget (\code{"cdn"}).}
 
 \item{data}{Optional data to make a choropleth, in case of use
 the joinBy and value are needed.}
 
 \item{value}{A string value with the name of the variable to chart.}
 
-\item{joinBy}{What property to join the \code{map} and \code{df}.}
+\item{joinBy}{What property to join the \code{map} and \code{data}.}
 
 \item{...}{Additional shared arguments for the data series
 (\url{https://api.highcharts.com/highcharts/series}).}

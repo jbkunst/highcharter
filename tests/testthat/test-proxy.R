@@ -161,3 +161,19 @@ test_that("proxy updates reject unnamed options before sending a message", {
   expect_error(hcpxy_update_point(proxy, "units", 0, "red"), "Name each option")
   expect_length(capture$messages(), 0)
 })
+
+test_that("point operations send the series ID and zero-based point indices", {
+  capture <- local_proxy_session()
+  proxy <- highchartProxy("chart", capture$session)
+  hcpxy_add_point(proxy, series_id = "sales", point = list(y = 9))
+  hcpxy_update_point(proxy, series_id = "sales", point_index = 0:1, y = 7)
+  hcpxy_remove_point(proxy, series_id = "sales", point_index = 0L)
+  messages <- capture$messages()
+  expect_identical(
+    vapply(messages, function(m) m$message$idSeries, ""),
+    rep("sales", 4)
+  )
+  expect_identical(messages[[2]]$message$idPoint, 0L)
+  expect_identical(messages[[3]]$message$idPoint, 1L)
+  expect_identical(messages[[4]]$message$i, 0L)
+})

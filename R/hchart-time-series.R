@@ -61,7 +61,7 @@ hchart.CausalImpact <- function(object, ...) {
       )
     ) |>
     hc_add_series(
-      data = list_parse2(data.frame(x, series$response)),
+      data = list_parse(data.frame(x, series$response), keep_names = FALSE),
       type = "line",
       name = "Observed"
     )
@@ -72,13 +72,13 @@ hchart.CausalImpact <- function(object, ...) {
     interval <- series[paste0(key, c(".lower", ".upper"))]
     hc <- hc |>
       hc_add_series(
-        data = list_parse2(data.frame(x, series[[key]])),
+        data = list_parse(data.frame(x, series[[key]]), keep_names = FALSE),
         type = "line",
         name = labels[i],
         yAxis = i - 1L
       ) |>
       hc_add_series(
-        data = list_parse2(data.frame(x, interval)),
+        data = list_parse(data.frame(x, interval), keep_names = FALSE),
         type = "arearange",
         name = paste(labels[i], "interval"),
         linkedTo = ":previous",

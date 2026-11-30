@@ -4,19 +4,19 @@
 \alias{hc_add_series_map}
 \title{Add a map series}
 \usage{
-hc_add_series_map(hc, map, df, value, joinBy, ...)
+hc_add_series_map(hc, map, data, value, joinBy, ...)
 }
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
 \item{map}{A \code{list} object loaded from a geojson file.}
 
-\item{df}{A \code{data.frame} object with data to chart. Code region and value are
+\item{data}{A \code{data.frame} object with data to chart. Code region and value are
 required.}
 
 \item{value}{A string value with the name of the variable to chart.}
 
-\item{joinBy}{What property to join the  \code{map} and \code{df}}
+\item{joinBy}{What property to join the  \code{map} and \code{data}}
 
 \item{...}{Additional shared arguments for the data series
 (\url{https://api.highcharts.com/highcharts/series}).}

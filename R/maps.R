@@ -2,10 +2,10 @@
 #'
 #' @param hc A `highchart` `htmlwidget` object.
 #' @param map A `list` object loaded from a geojson file.
-#' @param df A `data.frame` object with data to chart. Code region and value are
+#' @param data A `data.frame` object with data to chart. Code region and value are
 #'   required.
 #' @param value A string value with the name of the variable to chart.
-#' @param joinBy What property to join the  \code{map} and \code{df}
+#' @param joinBy What property to join the  \code{map} and \code{data}
 #' @param ... Additional shared arguments for the data series
 #'   (\url{https://api.highcharts.com/highcharts/series}).
 #'
@@ -23,19 +23,19 @@
 #' @details This function force the highchart object to be map type.
 #' @importFrom utils tail
 #' @export
-hc_add_series_map <- function(hc, map, df, value, joinBy, ...) {
+hc_add_series_map <- function(hc, map, data, value, joinBy, ...) {
   stopifnot(
     is.highchart(hc),
     is.list(map),
-    is.data.frame(df),
+    is.data.frame(data),
     length(value) == 1L,
-    value %in% names(df),
+    value %in% names(data),
     length(joinBy) > 0L,
-    tail(joinBy, 1) %in% names(df)
+    tail(joinBy, 1) %in% names(data)
   )
 
   hc$x$type <- "map"
-  add_joined_map(hc, map, df, value, joinBy, ...)
+  add_joined_map(hc, map, data, value, joinBy, ...)
 }
 
 add_joined_map <- function(hc, map, data, value, joinBy, ...) {
@@ -94,12 +94,12 @@ hc_maps <- function() {
 #'   such as `"countries/jp/jp-all"` or `"custom/world"`, or a loaded map list.
 #'   See [hc_maps()] for installed identifiers. Country codes and their matching
 #'   collection paths use the same local file.
-#' @param download_map_data For maps outside the package, download the map in R
-#'   (`TRUE`, the default) or attach the CDN script to the widget (`FALSE`).
+#' @param map_source For maps outside the package, download the map in R
+#'   (`"r"`, the default) or attach the CDN script to the widget (`"cdn"`).
 #' @param data Optional data to make a choropleth, in case of use
 #'   the joinBy and value are needed.
 #' @param value A string value with the name of the variable to chart.
-#' @param joinBy What property to join the \code{map} and \code{df}.
+#' @param joinBy What property to join the \code{map} and \code{data}.
 #' @param ... Additional shared arguments for the data series
 #'   (\url{https://api.highcharts.com/highcharts/series}).
 #'
@@ -121,12 +121,13 @@ hc_maps <- function() {
 #' @export
 hcmap <- function(
   map = "custom/world",
-  download_map_data = TRUE,
+  map_source = c("r", "cdn"),
   data = NULL,
   value = NULL,
   joinBy = NULL,
   ...
 ) {
+  map_source <- match.arg(map_source)
   validate_args("hcmap", rlang::enquos(...))
   hc <- highchart(type = "map")
 
@@ -138,7 +139,7 @@ hcmap <- function(
     mapdata <- map
   } else {
     map <- fix_map_name(map)
-    if (download_map_data) {
+    if (map_source == "r") {
       mapdata <- download_map_data(map)
     } else {
       dep <- htmlDependency(

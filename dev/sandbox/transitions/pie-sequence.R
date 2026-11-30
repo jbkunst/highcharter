@@ -431,10 +431,13 @@ history_chart <- function(type, stacking = NULL) {
         name = unname(continent_names[[continent]]),
         color = unname(continent_colors[[continent]]),
         stacking = stacking,
-        data = list_parse2(data.frame(
-          x = rows$year,
-          y = rows$exports_usd / 1e12
-        ))
+        data = list_parse(
+          data.frame(
+            x = rows$year,
+            y = rows$exports_usd / 1e12
+          ),
+          keep_names = FALSE
+        )
       )
   }
   hc

@@ -16,7 +16,7 @@
 #' @seealso [hc_add_theme()], [hc_theme_merge()], `vignette("themes", package = "highcharter")`
 #' @examples
 #' hc_themes()
-#' highchart(theme = hc_theme("ft")) |> hc_add_series(data = c(3, 1, 4))
+#' highchart(theme = "ft") |> hc_add_series(data = c(3, 1, 4))
 #' team <- hc_theme("carbon", colors = c("#005F73", "#CA6702"),
 #'   chart = list(style = list(fontFamily = "IBM Plex Sans")))
 #' old <- hc_set_theme(team)
@@ -121,20 +121,21 @@ hc_set_theme <- function(theme, ...) {
 #' Apply a theme to a chart
 #'
 #' @param hc A highchart widget.
-#' @param hc_thm A theme built with [hc_theme()].
+#' @param theme A preset name or an object created with [hc_theme()].
 #' @return The widget with the selected theme.
 #' @examples
 #' highchart() |>
 #'   hc_add_series(data = c(7, 5, 9)) |>
-#'   hc_add_theme(hc_theme("ft"))
+#'   hc_add_theme(theme = "ft")
 #' @export
-hc_add_theme <- function(hc, hc_thm) {
-  stopifnot(
-    is.highchart(hc),
-    "The theme used is not from hc_theme class" = .is_hc_theme(hc_thm)
-  )
-  hc$x$theme <- hc_thm
+hc_add_theme <- function(hc, theme) {
+  stopifnot(is.highchart(hc))
+  hc$x$theme <- resolve_theme(theme)
   .hc_apply_fonts(hc, "theme")
+}
+
+resolve_theme <- function(theme) {
+  if (.is_hc_theme(theme)) theme else hc_theme(theme)
 }
 
 #' Merge chart themes

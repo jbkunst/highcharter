@@ -19,7 +19,7 @@ test_that("axis wrappers accept collections and preserve other axes on named upd
   expect_identical(opts[[1]]$height, "75%")
   expect_identical(opts[[2]]$top, "75%")
   expect_identical(opts[[2]]$title, list(text = "Value"))
-  expect_warning(hc_yAxis_multiples(highchart(), x), "deprecated")
+  expect_false("hc_yAxis_multiples" %in% getNamespaceExports("highcharter"))
 })
 
 test_that("a single axis category stays an array when serialized", {

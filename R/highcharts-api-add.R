@@ -55,7 +55,10 @@ ts_x_values <- function(data) {
 #' @importFrom stats time
 #' @export
 hc_add_series.ts <- function(hc, data, ...) {
-  series <- list_parse2(data.frame(ts_x_values(data), as.vector(data)))
+  series <- list_parse(
+    data.frame(ts_x_values(data), as.vector(data)),
+    keep_names = FALSE
+  )
 
   hc_add_series(hc, data = series, ...)
 }
@@ -120,10 +123,13 @@ hc_add_series.xts <- function(hc, data, ..., name = NULL) {
   series <- lapply(seq_len(n), function(i) {
     opts$name <- name[i]
     opts$id <- id[i]
-    opts$data <- list_parse2(data.frame(
-      timestamps,
-      value = as.vector(data[, i])
-    ))
+    opts$data <- list_parse(
+      data.frame(
+        timestamps,
+        value = as.vector(data[, i])
+      ),
+      keep_names = FALSE
+    )
     opts
   })
   hc_add_series_list(hc, series)
@@ -164,10 +170,13 @@ hc_add_series.ohlc <- function(
   }
 
   timestamps <- datetime_to_timestamp(time(data))
-  points <- list_parse2(data.frame(
-    timestamps,
-    as.matrix(data[, columns, drop = FALSE])
-  ))
+  points <- list_parse(
+    data.frame(
+      timestamps,
+      as.matrix(data[, columns, drop = FALSE])
+    ),
+    keep_names = FALSE
+  )
   hc_add_series(hc, data = points, name = name, type = type, ...)
 }
 
@@ -212,7 +221,10 @@ hc_add_series.forecast <- function(
   }
   hc <- hc_add_series(
     hc,
-    data = list_parse2(data.frame(t = tmf, y = as.numeric(data$mean))),
+    data = list_parse(
+      data.frame(t = tmf, y = as.numeric(data$mean)),
+      keep_names = FALSE
+    ),
     name = forecast_name,
     zIndex = 2,
     id = rid,
@@ -231,7 +243,7 @@ hc_add_series.forecast <- function(
 
       hc <- hc |>
         hc_add_series(
-          data = list_parse2(dfbands),
+          data = list_parse(dfbands, keep_names = FALSE),
           name = nmf[m],
           type = "arearange",
           fillOpacity = fillOpacity,
@@ -728,7 +740,7 @@ data_to_options <- function(data, type) {
 #' Shortcut for data series from a list of data series
 #'
 #' @param hc A `highchart` `htmlwidget` object.
-#' @param x A `list` or a `data.frame` of series.
+#' @param series A `list` or a `data.frame` of series.
 #'
 #' @examples
 #'
@@ -740,23 +752,23 @@ data_to_options <- function(data, type) {
 #'   hc_plotOptions(series = list(marker = list(enabled = FALSE))) |>
 #'   hc_add_series_list(ds)
 #' @export
-hc_add_series_list <- function(hc, x) {
-  stopifnot(is.highchart(hc), (is.list(x) | is.data.frame(x)))
+hc_add_series_list <- function(hc, series) {
+  stopifnot(is.highchart(hc), (is.list(series) | is.data.frame(series)))
 
-  if (is.data.frame(x)) {
-    x <- list_parse(x)
+  if (is.data.frame(series)) {
+    series <- list_parse(series)
   }
 
   # Highcharts expects an array even for a single numeric point.
-  for (i in seq_along(x)) {
-    points <- x[[i]][["data"]]
+  for (i in seq_along(series)) {
+    points <- series[[i]][["data"]]
     if (is.numeric(points) && length(points) == 1L && is.null(dim(points))) {
-      x[[i]]$data <- list(unname(points))
+      series[[i]]$data <- list(unname(points))
     }
   }
 
   start <- length(hc$x$hc_opts$series)
-  hc$x$hc_opts$series <- append(hc$x$hc_opts$series, x)
+  hc$x$hc_opts$series <- append(hc$x$hc_opts$series, series)
   .hc_apply_fonts(hc, "hc_opts", "series", append_from = start)
 }
 
@@ -810,17 +822,20 @@ hc_add_annotation <- function(hc, ...) {
 }
 
 #' @rdname hc_add_annotation
-#' @param x A list of annotations or a data frame with one annotation per row.
+#' @param annotations A list of annotations or a data frame with one annotation per row.
 #' @export
-hc_add_annotations <- function(hc, x) {
-  stopifnot(is.highchart(hc), (is.list(x) | is.data.frame(x)))
+hc_add_annotations <- function(hc, annotations) {
+  stopifnot(
+    is.highchart(hc),
+    (is.list(annotations) | is.data.frame(annotations))
+  )
 
-  if (is.data.frame(x)) {
-    x <- list_parse(x)
+  if (is.data.frame(annotations)) {
+    annotations <- list_parse(annotations)
   }
 
   start <- length(hc$x$hc_opts$annotations)
-  hc$x$hc_opts$annotations <- append(hc$x$hc_opts$annotations, x)
+  hc$x$hc_opts$annotations <- append(hc$x$hc_opts$annotations, annotations)
   .hc_apply_fonts(hc, "hc_opts", "annotations", append_from = start)
 }
 

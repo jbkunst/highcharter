@@ -141,23 +141,28 @@ hcpxy_update_series <- function(proxy, id = NULL, ...) {
 #' Update options series in a higchartProxy object
 #'
 #' @param proxy A `higchartProxy` object.
-#' @param id A character indicating the `id` of the series' point to update.
-#' @param id_point A vector value indicating the point's index to update, (0 based).
+#' @param series_id ID of the series containing the point.
+#' @param point_index Zero-based indices of the points to update.
 #' @param ... Arguments defined in \url{https://api.highcharts.com/class-reference/Highcharts.Point}.
 #'   The arguments will be the same for each series. So if you want update data it
 #'   is used this function sequentially for each point
 #'
 #' @export
-hcpxy_update_point <- function(proxy, id = NULL, id_point = NULL, ...) {
+hcpxy_update_point <- function(
+  proxy,
+  series_id = NULL,
+  point_index = NULL,
+  ...
+) {
   checkProxy(proxy)
   options <- validate_args("hcpxy_update_point", list(...))
 
-  for (i in seq_along(id_point)) {
+  for (i in seq_along(point_index)) {
     send_proxy_message(
       proxy,
       "updatePoint",
-      idSeries = id,
-      idPoint = id_point[[i]],
+      idSeries = series_id,
+      idPoint = point_index[[i]],
       options = options
     )
   }
@@ -169,7 +174,7 @@ hcpxy_update_point <- function(proxy, id = NULL, id_point = NULL, ...) {
 #' Add point to a series of a higchartProxy object
 #'
 #' @param proxy A `higchartProxy` object.
-#' @param id A character vector indicating the `id` of the series to update.
+#' @param series_id ID of the series containing the point.
 #' @param point The point options. If options is a single number, a point with
 #'   that y value is appended to the series. If it is an list, it will be
 #'   interpreted as x and y values respectively. If it is an object,
@@ -185,7 +190,7 @@ hcpxy_update_point <- function(proxy, id = NULL, id_point = NULL, ...) {
 #' @export
 hcpxy_add_point <- function(
   proxy,
-  id = NULL,
+  series_id = NULL,
   point,
   redraw = TRUE,
   shift = FALSE,
@@ -196,7 +201,7 @@ hcpxy_add_point <- function(
   send_proxy_message(
     proxy,
     "addPoint",
-    idSeries = id,
+    idSeries = series_id,
     point = point,
     redraw = redraw,
     shift = shift,
@@ -207,22 +212,27 @@ hcpxy_add_point <- function(
 #' Remove point to a series of a higchartProxy object
 #'
 #' @param proxy A `higchartProxy` object.
-#' @param id A character vector indicating the `id` of the series to update.
-#' @param i The index of the point in the data array. Remember js is 0 based index.
+#' @param series_id ID of the series containing the point.
+#' @param point_index Zero-based index of the point to remove.
 #' @param redraw Whether to redraw the chart after the point is added. When
 #'   adding more than one point, it is highly recommended that the redraw option
 #'   be set to false, and instead Highcharts.Chart#redraw is explicitly called
 #'   after the adding of points is finished. Otherwise, the chart will redraw
 #'   after adding each point.
 #' @export
-hcpxy_remove_point <- function(proxy, id = NULL, i = NULL, redraw = TRUE) {
+hcpxy_remove_point <- function(
+  proxy,
+  series_id = NULL,
+  point_index = NULL,
+  redraw = TRUE
+) {
   checkProxy(proxy)
 
   send_proxy_message(
     proxy,
     "removePoint",
-    idSeries = id,
-    i = i,
+    idSeries = series_id,
+    i = point_index,
     redraw = redraw
   )
 }

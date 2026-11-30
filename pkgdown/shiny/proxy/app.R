@@ -198,7 +198,7 @@ server <- function(input, output, session) {
   observeEvent(input$remove, {
     n <- last()
     req(n > 12L)
-    hcpxy_remove_point(passengers, "traffic", i = n - 1L)
+    hcpxy_remove_point(passengers, "traffic", point_index = n - 1L)
     last(n - 1L)
   })
   observeEvent(

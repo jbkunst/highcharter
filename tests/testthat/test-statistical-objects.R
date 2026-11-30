@@ -125,7 +125,10 @@ test_that("causal impact keeps the model index and puts each interval on its eff
       expect_equal(band$yAxis, line$yAxis)
       expect_identical(band$type, "arearange")
       expect_equal(vapply(line$data, "[[", numeric(1), 2), estimates[, i])
-      expect_equal(band$data, list_parse2(data.frame(x, bounds[, c(i, i + 3)])))
+      expect_equal(
+        band$data,
+        list_parse(data.frame(x, bounds[, c(i, i + 3)]), keep_names = FALSE)
+      )
     }
   }
 })

@@ -4,10 +4,13 @@ library(htmltools)
 
 values <- c(6, 4, 3, 2)
 dates <- as.numeric(as.Date("2025-01-01") + 0:9) * 86400000
-prices <- list_parse2(data.frame(
-  dates,
-  price = c(8, 9, 7, 6, 7, 9, 10, 9, 11, 12)
-))
+prices <- list_parse(
+  data.frame(
+    dates,
+    price = c(8, 9, 7, 6, 7, 9, 10, 9, 11, 12)
+  ),
+  keep_names = FALSE
+)
 scores <- c(52, 58, 61, 63, 64, 65, 65, 67, 68, 70, 74, 79)
 
 line <- highchart() |>

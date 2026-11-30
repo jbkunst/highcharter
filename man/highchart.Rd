@@ -17,7 +17,7 @@ highchart(
 \item{hc_opts}{A \code{list} object containing options defined as
 \url{https://api.highcharts.com/highcharts/}.}
 
-\item{theme}{A \code{hc_theme} class object-}
+\item{theme}{A preset name or an object created with \code{\link[=hc_theme]{hc_theme()}}.}
 
 \item{type}{A character value to set if use Highchart, Highstock or
 Highmap. Options are \code{"chart"}, \code{"stock"} and \code{"map"}.}

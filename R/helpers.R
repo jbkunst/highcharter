@@ -8,8 +8,8 @@ get_box_values <- function(x, add_outliers) {
 #'
 #' @param data The data frame containing variables.
 #' @param variable The variable to calculate the box plot data.
-#' @param group_var A variable to split calculation
-#' @param group_var2 A second variable to create separate series.
+#' @param group A variable to split calculation
+#' @param series A second variable to create separate series.
 #' @param add_outliers A logical value indicating if outliers series should
 #'   be calculated. Default to \code{FALSE}.
 #' @param ... Arguments defined in \url{https://api.highcharts.com/highcharts/plotOptions.series}.
@@ -33,8 +33,8 @@ get_box_values <- function(x, add_outliers) {
 data_to_boxplot <- function(
   data,
   variable,
-  group_var = NULL,
-  group_var2 = NULL,
+  group = NULL,
+  series = NULL,
   add_outliers = FALSE,
   ...
 ) {
@@ -42,15 +42,15 @@ data_to_boxplot <- function(
   options <- validate_args("data_to_boxplot", rlang::enquos(...))
 
   values <- tibble::as_tibble(transmute(data, value = {{ variable }}))
-  values$name <- if (missing(group_var)) {
+  values$name <- if (missing(group)) {
     0
   } else {
-    dplyr::pull(data, {{ group_var }})
+    dplyr::pull(data, {{ group }})
   }
-  values$series <- if (missing(group_var2)) {
+  values$series <- if (missing(series)) {
     NA
   } else {
-    dplyr::pull(data, {{ group_var2 }})
+    dplyr::pull(data, {{ series }})
   }
 
   groups <- values |>
@@ -74,7 +74,7 @@ data_to_boxplot <- function(
   }
 
   counts <- lengths(groups$out)
-  parents <- if (missing(group_var2)) {
+  parents <- if (missing(series)) {
     rep(":previous", nrow(groups))
   } else {
     groups$series
@@ -284,29 +284,27 @@ data_to_parallel_coordinates <- function(data, ...) {
 
 #' Convert an object to list with identical structure
 #'
-#' Each row becomes one list of values. `list_parse()` keeps column names and
-#' `list_parse2()` drops them. Both keep rows with missing values.
+#' Each row becomes one list of values, including rows with missing values.
 #'
 #' @importFrom tibble as_tibble
-#' @param df A data frame to parse to list
+#' @param data A data frame with one row per point.
+#' @param keep_names Keep column names in each row list.
 #' @examples
-#'
-#' x <- data.frame(a = 1:3, type = c("A", "C", "B"), stringsAsFactors = FALSE)
-#' list_parse(x)
-#' list_parse2(x)
+#' list_parse(head(cars))
+#' list_parse(head(cars), keep_names = FALSE)
 #' @export
-list_parse <- function(df) {
-  stopifnot(is.data.frame(df))
-
-  columns <- as_tibble(purrr::map_if(df, is.factor, as.character))
+list_parse <- function(data, keep_names = TRUE) {
+  stopifnot(
+    is.data.frame(data),
+    is.logical(keep_names),
+    length(keep_names) == 1L,
+    !is.na(keep_names)
+  )
+  columns <- purrr::map_if(as_tibble(data), is.factor, as.character)
+  if (!keep_names) {
+    names(columns) <- NULL
+  }
   .mapply(list, columns, NULL)
-}
-
-#' @rdname list_parse
-#' @export
-list_parse2 <- function(df) {
-  list_parse(df) |>
-    map(setNames, NULL)
 }
 
 #' String to 'id' format

@@ -4,12 +4,12 @@
 \alias{hc_add_series_list}
 \title{Shortcut for data series from a list of data series}
 \usage{
-hc_add_series_list(hc, x)
+hc_add_series_list(hc, series)
 }
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
-\item{x}{A \code{list} or a \code{data.frame} of series.}
+\item{series}{A \code{list} or a \code{data.frame} of series.}
 }
 \description{
 Shortcut for data series from a list of data series

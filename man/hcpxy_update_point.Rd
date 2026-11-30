@@ -4,14 +4,14 @@
 \alias{hcpxy_update_point}
 \title{Update options series in a higchartProxy object}
 \usage{
-hcpxy_update_point(proxy, id = NULL, id_point = NULL, ...)
+hcpxy_update_point(proxy, series_id = NULL, point_index = NULL, ...)
 }
 \arguments{
 \item{proxy}{A \code{higchartProxy} object.}
 
-\item{id}{A character indicating the \code{id} of the series' point to update.}
+\item{series_id}{ID of the series containing the point.}
 
-\item{id_point}{A vector value indicating the point's index to update, (0 based).}
+\item{point_index}{Zero-based indices of the points to update.}
 
 \item{...}{Arguments defined in \url{https://api.highcharts.com/class-reference/Highcharts.Point}.
 The arguments will be the same for each series. So if you want update data it

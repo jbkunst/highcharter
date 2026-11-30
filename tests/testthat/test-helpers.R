@@ -10,7 +10,7 @@ test_that("list.parse", {
     list(9, 10)
   )
 
-  expect_equal(list_parse2(head(cars)), result)
+  expect_equal(list_parse(head(cars), keep_names = FALSE), result)
 })
 
 test_that("color stops start at zero and span the gradient", {
