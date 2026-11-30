@@ -5,7 +5,7 @@ Add a map series
 ## Usage
 
 ``` r
-hc_add_series_map(hc, map, df, value, joinBy, ...)
+hc_add_series_map(hc, map, data, value, joinBy, ...)
 ```
 
 ## Arguments
@@ -18,7 +18,7 @@ hc_add_series_map(hc, map, df, value, joinBy, ...)
 
   A `list` object loaded from a geojson file.
 
-- df:
+- data:
 
   A `data.frame` object with data to chart. Code region and value are
   required.
@@ -29,7 +29,7 @@ hc_add_series_map(hc, map, df, value, joinBy, ...)
 
 - joinBy:
 
-  What property to join the `map` and `df`
+  What property to join the `map` and `data`
 
 - ...:
 

@@ -71,7 +71,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">hcpxy_update_point</span><span class="op">(</span><span class="va">proxy</span>, id <span class="op">=</span> <span class="cn">NULL</span>, id_point <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">hcpxy_update_point</span><span class="op">(</span><span class="va">proxy</span>, series_id <span class="op">=</span> <span class="cn">NULL</span>, point_index <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -82,12 +82,12 @@
 <dd><p>A <code>higchartProxy</code> object.</p></dd>
 
 
-<dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>A character indicating the <code>id</code> of the series' point to update.</p></dd>
+<dt id="arg-series-id">series_id<a class="anchor" aria-label="anchor" href="#arg-series-id"></a></dt>
+<dd><p>ID of the series containing the point.</p></dd>
 
 
-<dt id="arg-id-point">id_point<a class="anchor" aria-label="anchor" href="#arg-id-point"></a></dt>
-<dd><p>A vector value indicating the point's index to update, (0 based).</p></dd>
+<dt id="arg-point-index">point_index<a class="anchor" aria-label="anchor" href="#arg-point-index"></a></dt>
+<dd><p>Zero-based indices of the points to update.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

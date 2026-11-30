@@ -7,7 +7,7 @@ Add annotations to a chart
 ``` r
 hc_add_annotation(hc, ...)
 
-hc_add_annotations(hc, x)
+hc_add_annotations(hc, annotations)
 ```
 
 ## Arguments
@@ -23,6 +23,6 @@ hc_add_annotations(hc, x)
   [`data_to_annotation_labels()`](https://jkunst.com/highcharter/reference/data_to_annotation_labels.md)
   to create labels from rows.
 
-- x:
+- annotations:
 
   A list of annotations or a data frame with one annotation per row.

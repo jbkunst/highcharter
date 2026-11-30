@@ -116,8 +116,8 @@
 </tr><tr><td>11. Example data</td>
 <td>The map articles use the installed Robinson map and a World Bank income and population snapshot. The same daily ERA5 table powers the monthly demo and the Santiago radial. The showcase contains the HIMYM inputs, stars and WHO/UNICEF coverage, and the data helpers article annotates the Tour de France route.</td>
 </tr><tr><td>12. Package options</td>
-<td>Removed the verbose and debug switches and their R and browser traces. External map loading is selected per call with <code>hcmap(download_map_data = ...)</code>.</td>
-</tr></tbody></table><p>The package also dropped <code>assertthat</code>, the global-variable declarations and <code>hc_rm_series()</code>. Both list parsing formats remain available, and <code><a href="reference/list_parse.html">list_parse2()</a></code> delegates validation to <code><a href="reference/list_parse.html">list_parse()</a></code>. See the <a href="NEWS.html#breaking-changes">breaking changes</a> for the series migration.</p>
+<td>Removed the verbose and debug switches and their R and browser traces. External map loading is selected per call with <code>hcmap(map_source = ...)</code>.</td>
+</tr></tbody></table><p>The package also dropped <code>assertthat</code>, the global-variable declarations and <code>hc_rm_series()</code>. Both list parsing formats are available through <code>list_parse(keep_names = ...)</code>. See the <a href="NEWS.html#breaking-changes">breaking changes</a> for the series migration.</p>
 </div>
 <div class="section level2">
 <h2 id="widget-serialization-benchmark">Widget serialization benchmark<a class="anchor" aria-label="anchor" href="#widget-serialization-benchmark"></a></h2>
@@ -152,7 +152,7 @@
 <h2 id="decisions-to-retain">Decisions to retain<a class="anchor" aria-label="anchor" href="#decisions-to-retain"></a></h2>
 <ul><li>Keep the <code>lm</code> and <code>loess</code> series methods for adding fits and bands to an existing chart.</li>
 <li>Keep <code><a href="reference/hc_elementId.html">hc_elementId()</a></code>, <code><a href="reference/export_hc.html">export_hc()</a></code>, <code><a href="reference/create_axis.html">create_axis()</a></code>, <code><a href="reference/hc_size.html">hc_size()</a></code>, <code><a href="reference/hc_maps.html">hc_maps()</a></code>, <code><a href="reference/get_data_from_map.html">get_data_from_map()</a></code>, <code><a href="reference/hcaes_string.html">hcaes_string()</a></code>, <code>as_hcaes()</code>, <code>.merge_options()</code>, <code>.hc_axis_options()</code>, <code>hchart_pca()</code>, the generated setters and the Stock Tools constructors.</li>
-<li>Retain the deprecated <code><a href="reference/hc_yAxis_multiples.html">hc_yAxis_multiples()</a></code> alias for this release. The demo, color helpers and <code><a href="reference/tooltip_table.html">tooltip_table()</a></code> also have distinct uses.</li>
+<li>Use <code><a href="reference/hc_yAxis.html">hc_yAxis()</a></code> for one or several axes. The demo, color helpers and <code><a href="reference/tooltip_table.html">tooltip_table()</a></code> also have distinct uses.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="release-checks">Release checks<a class="anchor" aria-label="anchor" href="#release-checks"></a></h2>

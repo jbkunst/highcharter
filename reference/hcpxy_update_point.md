@@ -5,7 +5,7 @@ Update options series in a higchartProxy object
 ## Usage
 
 ``` r
-hcpxy_update_point(proxy, id = NULL, id_point = NULL, ...)
+hcpxy_update_point(proxy, series_id = NULL, point_index = NULL, ...)
 ```
 
 ## Arguments
@@ -14,13 +14,13 @@ hcpxy_update_point(proxy, id = NULL, id_point = NULL, ...)
 
   A `higchartProxy` object.
 
-- id:
+- series_id:
 
-  A character indicating the `id` of the series' point to update.
+  ID of the series containing the point.
 
-- id_point:
+- point_index:
 
-  A vector value indicating the point's index to update, (0 based).
+  Zero-based indices of the points to update.
 
 - ...:
 

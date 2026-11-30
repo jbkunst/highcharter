@@ -26,14 +26,11 @@ The function review on `feat/highcharts-bundle` is complete. The
 | 9\. Function review | Histograms use real bin limits and widths. Matrix heatmaps use a visible color axis and the bundle’s border default. Tibbles use the data-frame method. Simplified timestamps, RGBA colors, density series and map-name normalization. [`is.highchart()`](https://jkunst.com/highcharter/reference/is.highchart.md) recognizes the two widget classes. |
 | 10\. Final helper review | Models and forecasts use base R to generate linked series IDs without consuming random numbers. Color stops are built directly as position/color pairs. Data-frame series validate and add options in one place. GeoJSON and TopoJSON share a property extraction step using base R and `bind_rows()`. Kept `zoo` for calendar time series. |
 | 11\. Example data | The map articles use the installed Robinson map and a World Bank income and population snapshot. The same daily ERA5 table powers the monthly demo and the Santiago radial. The showcase contains the HIMYM inputs, stars and WHO/UNICEF coverage, and the data helpers article annotates the Tour de France route. |
-| 12\. Package options | Removed the verbose and debug switches and their R and browser traces. External map loading is selected per call with `hcmap(download_map_data = ...)`. |
+| 12\. Package options | Removed the verbose and debug switches and their R and browser traces. External map loading is selected per call with `hcmap(map_source = ...)`. |
 
 The package also dropped `assertthat`, the global-variable declarations
-and `hc_rm_series()`. Both list parsing formats remain available, and
-[`list_parse2()`](https://jkunst.com/highcharter/reference/list_parse.md)
-delegates validation to
-[`list_parse()`](https://jkunst.com/highcharter/reference/list_parse.md).
-See the [breaking
+and `hc_rm_series()`. Both list parsing formats are available through
+`list_parse(keep_names = ...)`. See the [breaking
 changes](https://jkunst.com/highcharter/NEWS.html#breaking-changes) for
 the series migration.
 
@@ -77,9 +74,9 @@ Linux.
   `as_hcaes()`, `.merge_options()`, `.hc_axis_options()`,
   `hchart_pca()`, the generated setters and the Stock Tools
   constructors.
-- Retain the deprecated
-  [`hc_yAxis_multiples()`](https://jkunst.com/highcharter/reference/hc_yAxis_multiples.md)
-  alias for this release. The demo, color helpers and
+- Use
+  [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md)
+  for one or several axes. The demo, color helpers and
   [`tooltip_table()`](https://jkunst.com/highcharter/reference/tooltip_table.md)
   also have distinct uses.
 

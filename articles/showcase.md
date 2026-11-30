@@ -151,7 +151,7 @@ tooltip_population <- hchart(
     useHTML = TRUE,
     headerFormat = "<b>{point.key}</b>",
     pointFormatter = tooltip_chart(
-      accesor = "ttdata",
+      data_field = "ttdata",
       hc_opts = list(
         series = list(list(name = "point.name")),
         tooltip = list(
@@ -183,7 +183,7 @@ tooltip_donut <- hchart(
     useHTML = TRUE,
     headerFormat = "<b>{point.key}</b>",
     pointFormatter = tooltip_chart(
-      accesor = "ttdata",
+      data_field = "ttdata",
       hc_opts = list(
         chart = list(type = "scatter"),
         series = list(list(name = "point.name")),

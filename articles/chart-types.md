@@ -770,7 +770,7 @@ chart <- highchart() |>
   ) |>
   hc_tooltip(enabled = FALSE) |>
   hc_yAxis(
-    stops = list_parse2(col_stops),
+    stops = list_parse(col_stops, keep_names = FALSE),
     lineWidth = 0,
     minorTickWidth = 0,
     tickAmount = 2,

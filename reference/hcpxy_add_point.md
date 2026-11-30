@@ -7,7 +7,7 @@ Add point to a series of a higchartProxy object
 ``` r
 hcpxy_add_point(
   proxy,
-  id = NULL,
+  series_id = NULL,
   point,
   redraw = TRUE,
   shift = FALSE,
@@ -21,9 +21,9 @@ hcpxy_add_point(
 
   A `higchartProxy` object.
 
-- id:
+- series_id:
 
-  A character vector indicating the `id` of the series to update.
+  ID of the series containing the point.
 
 - point:
 

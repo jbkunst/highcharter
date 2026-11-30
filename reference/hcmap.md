@@ -9,7 +9,7 @@ GeoJSON or TopoJSON list.
 ``` r
 hcmap(
   map = "custom/world",
-  download_map_data = TRUE,
+  map_source = c("r", "cdn"),
   data = NULL,
   value = NULL,
   joinBy = NULL,
@@ -27,10 +27,10 @@ hcmap(
   for installed identifiers. Country codes and their matching collection
   paths use the same local file.
 
-- download_map_data:
+- map_source:
 
-  For maps outside the package, download the map in R (`TRUE`, the
-  default) or attach the CDN script to the widget (`FALSE`).
+  For maps outside the package, download the map in R (`"r"`, the
+  default) or attach the CDN script to the widget (`"cdn"`).
 
 - data:
 
@@ -43,7 +43,7 @@ hcmap(
 
 - joinBy:
 
-  What property to join the `map` and `df`.
+  What property to join the `map` and `data`.
 
 - ...:
 

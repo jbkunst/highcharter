@@ -87,7 +87,7 @@
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li><p>With an empty mapping, <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hcpxy_set_data.html">hcpxy_set_data()</a></code> now pass a data frame’s <code>color</code> column directly to Highcharts as the point color, matching <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. In tooltips for these points, use <code>{point.color}</code> in place of <code>{point.colorv}</code>. With a mapping such as <code>hcaes(x, y)</code>, an unmapped <code>color</code> column remains available as <code>{point.colorv}</code>.</p></li>
 <li><p>Treemaps and sunbursts use one color from the chart theme per first-level group. Children inherit their parent’s color. <code><a href="../reference/data_to_hierarchical.html">data_to_hierarchical()</a></code> now omits the node’s <code>color</code> field by default. To fix colors explicitly, pass a vector to its <code>colors</code> argument. This replaces the <code>highcharter.color_palette</code> option.</p></li>
-<li><p>Removed the R options <code>highcharter.verbose</code>, <code>highcharter.debug</code> and <code>highcharter.download_map_data</code>. For indented widget JSON, use <code>options(htmlwidgets.TOJSON_ARGS = list(pretty = TRUE))</code>. For maps outside the package, <code><a href="../reference/hcmap.html">hcmap()</a></code> downloads in R by default. Pass <code>download_map_data = FALSE</code> to load the map in the browser.</p></li>
+<li><p>Removed the R options <code>highcharter.verbose</code>, <code>highcharter.debug</code> and <code>highcharter.download_map_data</code>. For indented widget JSON, use <code>options(htmlwidgets.TOJSON_ARGS = list(pretty = TRUE))</code>. For maps outside the package, <code><a href="../reference/hcmap.html">hcmap()</a></code> downloads in R by default. Pass <code>map_source = "cdn"</code> to load the map in the browser.</p></li>
 <li><p><code>world_income</code> replaces <code>gni2014</code> with Atlas-method GNI per capita (current US dollars) and population for 2024 and 2025.</p></li>
 <li><p>Removed the bundled geometries <code>usgeojson</code>, <code>worldgeojson</code> and <code>uscountygeojson</code>. Their <code><a href="../reference/hcmap.html">hcmap()</a></code> keys are <code>"us"</code>, <code>"custom/world-robinson-lowres"</code> and <code>"countries/us/us-all-all"</code>, respectively. The <code>unemployment</code> dataset was also removed.</p></li>
 <li><p><code>city_weather</code> supplies daily temperatures for four cities in 2025. Average <code>temp_mean</code> by city and month to migrate examples using <code>citytemp</code> or <code>citytemp_long</code>. For a daily range, select one city and use <code>temp_min</code> and <code>temp_max</code>. This replaces the <code>weather</code> sample from San Francisco in 2014. The historical <code>globaltemp</code> and <code>mountains_panorama</code> datasets have been retired. The showcase defines <code>favorite_bars</code> and <code>favorite_pies</code> locally, keeps the star sample with the article, and uses annual MCV1 coverage in place of the historical <code>vaccines</code> incidence table.</p></li>
@@ -100,7 +100,7 @@
 <li><p>Renamed <code>df_to_annotations_labels()</code> to <code><a href="../reference/data_to_annotation_labels.html">data_to_annotation_labels()</a></code>. Pass the table as <code>data</code> and use <code>xAxis</code> and <code>yAxis</code> to select the axes for the labels.</p></li>
 <li><p>Shiny event helpers now include the event scope in the input name. For an output named <code>sales</code>, migrate <code>input$sales_mouseOver</code> to <code>input$sales_point_mouseOver</code> or <code>input$sales_series_mouseOver</code>, according to the helper used. Read point clicks at <code>input$sales_point_click</code>; Shiny registers them automatically.</p></li>
 <li><p>Removed <code>hc_rm_series()</code>. Select the series to include when building a chart. In Shiny, use <code>hcpxy_remove_series(proxy, id = ...)</code> to remove a series by its ID after the chart is rendered.</p></li>
-<li><p><code><a href="../reference/hc_xAxis.html">hc_xAxis()</a></code>, <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> and <code><a href="../reference/hc_zAxis.html">hc_zAxis()</a></code> now accept one or several axis definitions. Replace <code>hc_xAxis_multiples()</code> and <code>hc_zAxis_multiples()</code> with the corresponding axis function. <code><a href="../reference/hc_yAxis_multiples.html">hc_yAxis_multiples()</a></code> remains a deprecated alias. Replace successive <code>hc_add_yAxis()</code> calls with a single <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> call. Use <code><a href="../reference/create_axis.html">create_axis()</a></code> to calculate relative panel heights.</p></li>
+<li><p><code><a href="../reference/hc_xAxis.html">hc_xAxis()</a></code>, <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> and <code><a href="../reference/hc_zAxis.html">hc_zAxis()</a></code> now accept one or several axis definitions. Replace the three <code>*_multiples()</code> helpers with the corresponding axis function. Replace successive <code>hc_add_yAxis()</code> calls with a single <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> call. Use <code><a href="../reference/create_axis.html">create_axis()</a></code> to calculate relative panel heights.</p></li>
 <li><p>Use <code><a href="../reference/highchart.html">highchart()</a></code> in place of <code>highchartzero()</code>. In Shiny, replace <code>highchartOutputZ()</code> and <code>renderHighchartZ()</code> with <code><a href="../reference/highchartOutput.html">highchartOutput()</a></code> and <code><a href="../reference/renderHighchart.html">renderHighchart()</a></code> together. The regular widget applies the package options and uses the knitr figure dimensions. Set <code>width = "100%"</code> to fill the available width in R Markdown.</p></li>
 <li><p>Use <code><a href="../reference/hcaes_string.html">hcaes_string()</a></code> in place of the removed alias <code>hcaes_()</code>.</p></li>
 <li><p><code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code> now draw a separate line for each ordinary <code>xts</code> column. One instrument with Open, High, Low and Close produces candlesticks by default. For mixed OHLC instruments, select the columns for one instrument per call.</p></li>
@@ -197,7 +197,38 @@
 <p>The first column includes calls exported by CRAN 0.9.5. Some of these were already deprecated in that version.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Previous call</th>
 <th>Current call</th>
-</tr></thead><tbody><tr><td>
+</tr></thead><tbody><tr><td><code>hc_add_theme(hc, hc_thm = t)</code></td>
+<td>
+<code>hc_add_theme(hc, theme = t)</code>. Use a preset name or an object from <code><a href="../reference/hc_theme.html">hc_theme()</a></code> here, in either widget constructor, or in <code><a href="../reference/hc_theme.html">hc_set_theme()</a></code>.</td>
+</tr><tr><td>
+<code>list_parse(df = d)</code>, <code>list_parse2(d)</code>
+</td>
+<td>
+<code>list_parse(data = d)</code> keeps column names. Use <code>list_parse(d, keep_names = FALSE)</code> for unnamed rows.</td>
+</tr><tr><td><code>hcpxy_add_point(p, id = s, point = pt)</code></td>
+<td><code>hcpxy_add_point(p, series_id = s, point = pt)</code></td>
+</tr><tr><td><code>hcpxy_update_point(p, id = s, id_point = i, ...)</code></td>
+<td>
+<code>hcpxy_update_point(p, series_id = s, point_index = i, ...)</code>. Indices start at zero.</td>
+</tr><tr><td><code>hcpxy_remove_point(p, id = s, i = i)</code></td>
+<td><code>hcpxy_remove_point(p, series_id = s, point_index = i)</code></td>
+</tr><tr><td><code>tooltip_chart(accesor = "detail")</code></td>
+<td>
+<code>tooltip_chart(data_field = "detail")</code>. Supply the point field containing the tooltip chart data.</td>
+</tr><tr><td><code>hc_add_series_map(hc, map, df = d, ...)</code></td>
+<td><code>hc_add_series_map(hc, map, data = d, ...)</code></td>
+</tr><tr><td>
+<code>hc_add_series_list(hc, x = s)</code>, <code>hc_add_annotations(hc, x = a)</code>
+</td>
+<td>
+<code>hc_add_series_list(hc, series = s)</code>, <code>hc_add_annotations(hc, annotations = a)</code>
+</td>
+</tr><tr><td><code>data_to_boxplot(d, v, group_var = g, group_var2 = s)</code></td>
+<td>
+<code>data_to_boxplot(d, v, group = g, series = s)</code>. Boxes are calculated per group within each series.</td>
+</tr><tr><td><code>hcmap(map, download_map_data = TRUE/FALSE)</code></td>
+<td>Use <code>map_source = "r"</code> (default) or <code>map_source = "cdn"</code>, respectively. Packaged maps load locally in either mode.</td>
+</tr><tr><td>
 <code>%&gt;%</code> from highcharter</td>
 <td>Use the base R pipe, or attach magrittr for existing scripts. In a package, add magrittr to <code>Imports</code> and change the namespace import to <code>importFrom(magrittr, "%&gt;%")</code>.</td>
 </tr><tr><td>
@@ -207,9 +238,9 @@
 </tr><tr><td><code>df_to_annotations_labels(df = notes)</code></td>
 <td><code>data_to_annotation_labels(data = notes)</code></td>
 </tr><tr><td>
-<code>hc_xAxis_multiples()</code>, <code><a href="../reference/hc_yAxis_multiples.html">hc_yAxis_multiples()</a></code>, <code>hc_zAxis_multiples()</code>
+<code>hc_xAxis_multiples()</code>, <code>hc_yAxis_multiples()</code>, <code>hc_zAxis_multiples()</code>
 </td>
-<td>Pass the same list of axes to <code><a href="../reference/hc_xAxis.html">hc_xAxis()</a></code>, <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> or <code><a href="../reference/hc_zAxis.html">hc_zAxis()</a></code>. The Y alias emits a deprecation warning.</td>
+<td>Pass the same list of axes to <code><a href="../reference/hc_xAxis.html">hc_xAxis()</a></code>, <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code> or <code><a href="../reference/hc_zAxis.html">hc_zAxis()</a></code>. For a regular grid of panels, use <code><a href="../reference/hc_gridAxis.html">hc_gridAxis()</a></code>.</td>
 </tr><tr><td><code>hc_add_dependency("modules/...")</code></td>
 <td>Omit the call for built-in modules. Use <code><a href="../reference/highchartstock.html">highchartstock()</a></code> for Stock Tools and technical indicators. Pass an explicit <code>"plugins/..."</code> path for packaged community plugins.</td>
 </tr><tr><td>Repeated <code>hc_add_yAxis()</code>
@@ -261,7 +292,7 @@
 <span><span class="fu"><a href="../reference/highchart.html">highchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>categories <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">iris</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_add_series_list.html">hc_add_series_list</a></span><span class="op">(</span><span class="va">boxes</span><span class="op">)</span></span></code></pre></div>
-<p>The reverse-dependency review found calls to the removed theme constructors in highdir, RKorAPClient and UnalR. Their integrations need the replacements above. AovBay also references the previously removed <code>hcboxplot()</code> helper. Its <code><a href="../reference/hc_yAxis_multiples.html">hc_yAxis_multiples()</a></code> call is covered by the deprecated alias.</p>
+<p>The reverse-dependency review found calls to the removed theme constructors in highdir, RKorAPClient and UnalR. Their integrations need the replacements above. AovBay also references the previously removed <code>hcboxplot()</code> helper. Its <code>hc_yAxis_multiples()</code> call should use <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code>.</p>
 </div>
 <div class="section level3">
 <h3 id="contributor-acknowledgements-development-version">Contributor acknowledgements<a class="anchor" aria-label="anchor" href="#contributor-acknowledgements-development-version"></a></h3>

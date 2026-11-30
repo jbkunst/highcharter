@@ -1,75 +1,122 @@
 # Convert an object to list with identical structure
 
-Each row becomes one list of values. `list_parse()` keeps column names
-and `list_parse2()` drops them. Both keep rows with missing values.
+Each row becomes one list of values, including rows with missing values.
 
 ## Usage
 
 ``` r
-list_parse(df)
-
-list_parse2(df)
+list_parse(data, keep_names = TRUE)
 ```
 
 ## Arguments
 
-- df:
+- data:
 
-  A data frame to parse to list
+  A data frame with one row per point.
+
+- keep_names:
+
+  Keep column names in each row list.
 
 ## Examples
 
 ``` r
-
-x <- data.frame(a = 1:3, type = c("A", "C", "B"), stringsAsFactors = FALSE)
-list_parse(x)
+list_parse(head(cars))
 #> [[1]]
-#> [[1]]$a
-#> [1] 1
+#> [[1]]$speed
+#> [1] 4
 #> 
-#> [[1]]$type
-#> [1] "A"
+#> [[1]]$dist
+#> [1] 2
 #> 
 #> 
 #> [[2]]
-#> [[2]]$a
-#> [1] 2
+#> [[2]]$speed
+#> [1] 4
 #> 
-#> [[2]]$type
-#> [1] "C"
+#> [[2]]$dist
+#> [1] 10
 #> 
 #> 
 #> [[3]]
-#> [[3]]$a
-#> [1] 3
+#> [[3]]$speed
+#> [1] 7
 #> 
-#> [[3]]$type
-#> [1] "B"
+#> [[3]]$dist
+#> [1] 4
 #> 
 #> 
-list_parse2(x)
+#> [[4]]
+#> [[4]]$speed
+#> [1] 7
+#> 
+#> [[4]]$dist
+#> [1] 22
+#> 
+#> 
+#> [[5]]
+#> [[5]]$speed
+#> [1] 8
+#> 
+#> [[5]]$dist
+#> [1] 16
+#> 
+#> 
+#> [[6]]
+#> [[6]]$speed
+#> [1] 9
+#> 
+#> [[6]]$dist
+#> [1] 10
+#> 
+#> 
+list_parse(head(cars), keep_names = FALSE)
 #> [[1]]
 #> [[1]][[1]]
-#> [1] 1
+#> [1] 4
 #> 
 #> [[1]][[2]]
-#> [1] "A"
+#> [1] 2
 #> 
 #> 
 #> [[2]]
 #> [[2]][[1]]
-#> [1] 2
+#> [1] 4
 #> 
 #> [[2]][[2]]
-#> [1] "C"
+#> [1] 10
 #> 
 #> 
 #> [[3]]
 #> [[3]][[1]]
-#> [1] 3
+#> [1] 7
 #> 
 #> [[3]][[2]]
-#> [1] "B"
+#> [1] 4
+#> 
+#> 
+#> [[4]]
+#> [[4]][[1]]
+#> [1] 7
+#> 
+#> [[4]][[2]]
+#> [1] 22
+#> 
+#> 
+#> [[5]]
+#> [[5]][[1]]
+#> [1] 8
+#> 
+#> [[5]][[2]]
+#> [1] 16
+#> 
+#> 
+#> [[6]]
+#> [[6]][[1]]
+#> [1] 9
+#> 
+#> [[6]][[2]]
+#> [1] 10
 #> 
 #> 
 ```

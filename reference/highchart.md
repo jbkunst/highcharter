@@ -26,7 +26,8 @@ highchart(
 
 - theme:
 
-  A `hc_theme` class object-
+  A preset name or an object created with
+  [`hc_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md).
 
 - type:
 

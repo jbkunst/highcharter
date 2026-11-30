@@ -61,8 +61,8 @@ Bundled Highcharts JS: 12.6.2.
   `options(htmlwidgets.TOJSON_ARGS = list(pretty = TRUE))`. For maps
   outside the package,
   [`hcmap()`](https://jkunst.com/highcharter/reference/hcmap.md)
-  downloads in R by default. Pass `download_map_data = FALSE` to load
-  the map in the browser.
+  downloads in R by default. Pass `map_source = "cdn"` to load the map
+  in the browser.
 
 - `world_income` replaces `gni2014` with Atlas-method GNI per capita
   (current US dollars) and population for 2024 and 2025.
@@ -150,12 +150,9 @@ Bundled Highcharts JS: 12.6.2.
   [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md)
   and
   [`hc_zAxis()`](https://jkunst.com/highcharter/reference/hc_zAxis.md)
-  now accept one or several axis definitions. Replace
-  `hc_xAxis_multiples()` and `hc_zAxis_multiples()` with the
-  corresponding axis function.
-  [`hc_yAxis_multiples()`](https://jkunst.com/highcharter/reference/hc_yAxis_multiples.md)
-  remains a deprecated alias. Replace successive `hc_add_yAxis()` calls
-  with a single
+  now accept one or several axis definitions. Replace the three
+  `*_multiples()` helpers with the corresponding axis function. Replace
+  successive `hc_add_yAxis()` calls with a single
   [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md)
   call. Use
   [`create_axis()`](https://jkunst.com/highcharter/reference/create_axis.md)
@@ -568,10 +565,20 @@ were already deprecated in that version.
 
 | Previous call | Current call |
 |----|----|
+| `hc_add_theme(hc, hc_thm = t)` | `hc_add_theme(hc, theme = t)`. Use a preset name or an object from [`hc_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md) here, in either widget constructor, or in [`hc_set_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md). |
+| `list_parse(df = d)`, `list_parse2(d)` | `list_parse(data = d)` keeps column names. Use `list_parse(d, keep_names = FALSE)` for unnamed rows. |
+| `hcpxy_add_point(p, id = s, point = pt)` | `hcpxy_add_point(p, series_id = s, point = pt)` |
+| `hcpxy_update_point(p, id = s, id_point = i, ...)` | `hcpxy_update_point(p, series_id = s, point_index = i, ...)`. Indices start at zero. |
+| `hcpxy_remove_point(p, id = s, i = i)` | `hcpxy_remove_point(p, series_id = s, point_index = i)` |
+| `tooltip_chart(accesor = "detail")` | `tooltip_chart(data_field = "detail")`. Supply the point field containing the tooltip chart data. |
+| `hc_add_series_map(hc, map, df = d, ...)` | `hc_add_series_map(hc, map, data = d, ...)` |
+| `hc_add_series_list(hc, x = s)`, `hc_add_annotations(hc, x = a)` | `hc_add_series_list(hc, series = s)`, `hc_add_annotations(hc, annotations = a)` |
+| `data_to_boxplot(d, v, group_var = g, group_var2 = s)` | `data_to_boxplot(d, v, group = g, series = s)`. Boxes are calculated per group within each series. |
+| `hcmap(map, download_map_data = TRUE/FALSE)` | Use `map_source = "r"` (default) or `map_source = "cdn"`, respectively. Packaged maps load locally in either mode. |
 | `%>%` from highcharter | Use the base R pipe, or attach magrittr for existing scripts. In a package, add magrittr to `Imports` and change the namespace import to `importFrom(magrittr, "%>%")`. |
 | `dt_tstp(x)`, `create_yaxis(...)` | Use `datetime_to_timestamp(x)` and `create_axis(...)`, respectively. |
 | `df_to_annotations_labels(df = notes)` | `data_to_annotation_labels(data = notes)` |
-| `hc_xAxis_multiples()`, [`hc_yAxis_multiples()`](https://jkunst.com/highcharter/reference/hc_yAxis_multiples.md), `hc_zAxis_multiples()` | Pass the same list of axes to [`hc_xAxis()`](https://jkunst.com/highcharter/reference/hc_xAxis.md), [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md) or [`hc_zAxis()`](https://jkunst.com/highcharter/reference/hc_zAxis.md). The Y alias emits a deprecation warning. |
+| `hc_xAxis_multiples()`, `hc_yAxis_multiples()`, `hc_zAxis_multiples()` | Pass the same list of axes to [`hc_xAxis()`](https://jkunst.com/highcharter/reference/hc_xAxis.md), [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md) or [`hc_zAxis()`](https://jkunst.com/highcharter/reference/hc_zAxis.md). For a regular grid of panels, use [`hc_gridAxis()`](https://jkunst.com/highcharter/reference/hc_gridAxis.md). |
 | `hc_add_dependency("modules/...")` | Omit the call for built-in modules. Use [`highchartstock()`](https://jkunst.com/highcharter/reference/highchartstock.md) for Stock Tools and technical indicators. Pass an explicit `"plugins/..."` path for packaged community plugins. |
 | Repeated `hc_add_yAxis()` | Collect the axes in order, then call `hc_yAxis(axes)`. |
 | `hc_theme_google()` and other preset constructors | Use `hc_theme("google")`, or `hc_set_theme("google")` for a session default. |
@@ -602,9 +609,8 @@ highchart() |>
 The reverse-dependency review found calls to the removed theme
 constructors in highdir, RKorAPClient and UnalR. Their integrations need
 the replacements above. AovBay also references the previously removed
-`hcboxplot()` helper. Its
-[`hc_yAxis_multiples()`](https://jkunst.com/highcharter/reference/hc_yAxis_multiples.md)
-call is covered by the deprecated alias.
+`hcboxplot()` helper. Its `hc_yAxis_multiples()` call should use
+[`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md).
 
 ### Contributor acknowledgements
 

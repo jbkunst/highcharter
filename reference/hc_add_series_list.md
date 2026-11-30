@@ -5,7 +5,7 @@ Shortcut for data series from a list of data series
 ## Usage
 
 ``` r
-hc_add_series_list(hc, x)
+hc_add_series_list(hc, series)
 ```
 
 ## Arguments
@@ -14,7 +14,7 @@ hc_add_series_list(hc, x)
 
   A `highchart` `htmlwidget` object.
 
-- x:
+- series:
 
   A `list` or a `data.frame` of series.
 

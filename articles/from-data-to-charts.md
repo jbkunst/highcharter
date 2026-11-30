@@ -781,7 +781,10 @@ country_chart <- function(stage) {
       id = "trade-parity",
       name = "Exports equal imports",
       showInLegend = FALSE,
-      data = list_parse2(data.frame(x = trade_limits, y = trade_limits)),
+      data = list_parse(
+        data.frame(x = trade_limits, y = trade_limits),
+        keep_names = FALSE
+      ),
       color = "#A6ADBA",
       opacity = if (trading) 1 else 0,
       lineWidth = 1,

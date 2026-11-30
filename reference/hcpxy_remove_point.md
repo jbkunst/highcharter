@@ -5,7 +5,7 @@ Remove point to a series of a higchartProxy object
 ## Usage
 
 ``` r
-hcpxy_remove_point(proxy, id = NULL, i = NULL, redraw = TRUE)
+hcpxy_remove_point(proxy, series_id = NULL, point_index = NULL, redraw = TRUE)
 ```
 
 ## Arguments
@@ -14,14 +14,13 @@ hcpxy_remove_point(proxy, id = NULL, i = NULL, redraw = TRUE)
 
   A `higchartProxy` object.
 
-- id:
+- series_id:
 
-  A character vector indicating the `id` of the series to update.
+  ID of the series containing the point.
 
-- i:
+- point_index:
 
-  The index of the point in the data array. Remember js is 0 based
-  index.
+  Zero-based index of the point to remove.
 
 - redraw:
 

@@ -339,7 +339,6 @@ Map R columns to point fields with hcaes(), then add series to a chart.
   : Reports whether x is a highchart object
 
 - [`list_parse()`](https://jkunst.com/highcharter/reference/list_parse.md)
-  [`list_parse2()`](https://jkunst.com/highcharter/reference/list_parse.md)
   : Convert an object to list with identical structure
 
 - [`hc_elementId()`](https://jkunst.com/highcharter/reference/hc_elementId.md)
@@ -443,11 +442,6 @@ hc_add_series().
 
 - [`hc_add_series_map()`](https://jkunst.com/highcharter/reference/hc_add_series_map.md)
   : Add a map series
-
-## Deprecated
-
-- [`hc_yAxis_multiples()`](https://jkunst.com/highcharter/reference/hc_yAxis_multiples.md)
-  : Compatibility alias for multiple y axes
 
 # Articles
 

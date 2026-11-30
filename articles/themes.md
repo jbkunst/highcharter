@@ -22,7 +22,7 @@ Sans.
 ``` r
 
 hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(hc_theme("carbon"))
+  hc_add_theme(theme = "carbon")
 ```
 
 **Preset for subsequent charts.** Set the theme before creating the
@@ -140,7 +140,7 @@ constructing it, or apply one to an existing widget.
 
 ``` r
 
-sales_chart() |> hc_add_theme(hc_theme("economist"))
+sales_chart() |> hc_add_theme(theme = "economist")
 ```
 
 ## Create a theme in R
@@ -286,7 +286,7 @@ typography:
 ```
 
 In a multi-user Shiny app, apply per-user choices with
-`hc_add_theme(hc_theme(input$preset))` inside
+`hc_add_theme(theme = input$preset)` inside
 [`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md).
 The setter changes an R process option shared by its sessions.
 
@@ -295,34 +295,34 @@ The setter changes an R process option shared by its sessions.
 Choose a preset below; every theme uses the same sales data. The chart
 is resized when its panel becomes visible.
 
-- [538](#tab-8785-1)
-- [alone](#tab-8785-2)
-- [bloom](#tab-8785-3)
-- [bslib](#tab-8785-4)
-- [carbon](#tab-8785-5)
-- [chalk](#tab-8785-6)
-- [cloudscape](#tab-8785-7)
-- [darkunica](#tab-8785-8)
-- [db](#tab-8785-9)
-- [economist](#tab-8785-10)
-- [elementary](#tab-8785-11)
-- [ffx](#tab-8785-12)
-- [flat](#tab-8785-13)
-- [flatdark](#tab-8785-14)
-- [ft](#tab-8785-15)
-- [ggplot2](#tab-8785-16)
-- [google](#tab-8785-17)
-- [gridlight](#tab-8785-18)
-- [handdrawn](#tab-8785-19)
-- [hcrt](#tab-8785-20)
-- [monokai](#tab-8785-21)
-- [null](#tab-8785-22)
-- [sandsignika](#tab-8785-23)
-- [smpl](#tab-8785-24)
-- [sparkline_vb](#tab-8785-25)
-- [sparkline](#tab-8785-26)
-- [superheroes](#tab-8785-27)
-- [tufte](#tab-8785-28)
+- [538](#tab-2347-1)
+- [alone](#tab-2347-2)
+- [bloom](#tab-2347-3)
+- [bslib](#tab-2347-4)
+- [carbon](#tab-2347-5)
+- [chalk](#tab-2347-6)
+- [cloudscape](#tab-2347-7)
+- [darkunica](#tab-2347-8)
+- [db](#tab-2347-9)
+- [economist](#tab-2347-10)
+- [elementary](#tab-2347-11)
+- [ffx](#tab-2347-12)
+- [flat](#tab-2347-13)
+- [flatdark](#tab-2347-14)
+- [ft](#tab-2347-15)
+- [ggplot2](#tab-2347-16)
+- [google](#tab-2347-17)
+- [gridlight](#tab-2347-18)
+- [handdrawn](#tab-2347-19)
+- [hcrt](#tab-2347-20)
+- [monokai](#tab-2347-21)
+- [null](#tab-2347-22)
+- [sandsignika](#tab-2347-23)
+- [smpl](#tab-2347-24)
+- [sparkline_vb](#tab-2347-25)
+- [sparkline](#tab-2347-26)
+- [superheroes](#tab-2347-27)
+- [tufte](#tab-2347-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to

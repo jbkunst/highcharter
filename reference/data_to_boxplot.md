@@ -8,8 +8,8 @@ Helper to transform data frame for boxplot highcharts format
 data_to_boxplot(
   data,
   variable,
-  group_var = NULL,
-  group_var2 = NULL,
+  group = NULL,
+  series = NULL,
   add_outliers = FALSE,
   ...
 )
@@ -25,11 +25,11 @@ data_to_boxplot(
 
   The variable to calculate the box plot data.
 
-- group_var:
+- group:
 
   A variable to split calculation
 
-- group_var2:
+- series:
 
   A second variable to create separate series.
 

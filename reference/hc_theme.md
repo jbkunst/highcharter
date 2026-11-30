@@ -55,7 +55,7 @@ hc_themes()
 #> [16] "ggplot2"      "google"       "gridlight"    "handdrawn"    "hcrt"        
 #> [21] "monokai"      "null"         "sandsignika"  "smpl"         "sparkline"   
 #> [26] "sparkline_vb" "superheroes"  "tufte"       
-highchart(theme = hc_theme("ft")) |> hc_add_series(data = c(3, 1, 4))
+highchart(theme = "ft") |> hc_add_series(data = c(3, 1, 4))
 
 {"x":{"hc_opts":{"chart":{"reflow":true},"title":{"text":null},"yAxis":{"title":{"text":null}},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0.0},"treemap":{"layoutAlgorithm":"squarified","levels":[{"level":1,"colorByPoint":true}]},"sunburst":{"levels":[{"level":1,"colorByPoint":true}]}},"series":[{"data":[3.0,1.0,4.0]}]},"theme":{"colors":["#0F5499","#EB5E8D","#70DCE6","#9DBF57","#208FCE","#7F062E","#C2B7AF","#CE3140"],"plotOptions":{"bar":{"colors":["#1E558C","#94D2E6","#1E8FCC","#B3325D","#FF75A3","#D9CCC3","#AECC70","#F34D5B"]},"column":{"colors":["#1E558C","#94D2E6","#1E8FCC","#B3325D","#FF75A3","#D9CCC3","#AECC70","#F34D5B"]}},"chart":{"backgroundColor":"#FFF1E5","style":{"fontFamily":"Arial, sans-serif"}},"title":{"align":"left","style":{"color":"#33302E","fontWeight":"bold"}},"subtitle":{"align":"left","style":{"color":"#33302E"}},"xAxis":{"lineColor":"#CCC1B7","tickLength":0,"labels":{"style":{"color":"#33302E"}}},"yAxis":{"gridLineColor":"#CCC1B7","labels":{"style":{"color":"#33302E"}}},"legend":{"align":"left","itemStyle":{"color":"#33302E"}}},"conf_opts":{"lang":{"locale":"en"}},"type":"chart"},"evals":[],"jsHooks":[]}team <- hc_theme("carbon", colors = c("#005F73", "#CA6702"),
   chart = list(style = list(fontFamily = "IBM Plex Sans")))

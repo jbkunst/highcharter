@@ -79,7 +79,7 @@ a GeoJSON or TopoJSON list.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">hcmap</span><span class="op">(</span></span>
 <span>  map <span class="op">=</span> <span class="st">"custom/world"</span>,</span>
-<span>  download_map_data <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  map_source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"r"</span>, <span class="st">"cdn"</span><span class="op">)</span>,</span>
 <span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  value <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  joinBy <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -98,9 +98,9 @@ See <code><a href="hc_maps.html">hc_maps()</a></code> for installed identifiers.
 collection paths use the same local file.</p></dd>
 
 
-<dt id="arg-download-map-data">download_map_data<a class="anchor" aria-label="anchor" href="#arg-download-map-data"></a></dt>
+<dt id="arg-map-source">map_source<a class="anchor" aria-label="anchor" href="#arg-map-source"></a></dt>
 <dd><p>For maps outside the package, download the map in R
-(<code>TRUE</code>, the default) or attach the CDN script to the widget (<code>FALSE</code>).</p></dd>
+(<code>"r"</code>, the default) or attach the CDN script to the widget (<code>"cdn"</code>).</p></dd>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
@@ -113,7 +113,7 @@ the joinBy and value are needed.</p></dd>
 
 
 <dt id="arg-joinby">joinBy<a class="anchor" aria-label="anchor" href="#arg-joinby"></a></dt>
-<dd><p>What property to join the <code>map</code> and <code>df</code>.</p></dd>
+<dd><p>What property to join the <code>map</code> and <code>data</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
