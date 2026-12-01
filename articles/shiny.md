@@ -21,6 +21,59 @@ tab](https://jkunst.com/highcharter/live/basic/index.md) · [View app.R
 on
 GitHub](https://github.com/jbkunst/highcharter/blob/main/pkgdown/shiny/basic/app.R)
 
+## Themes with bslib
+
+Use `hc_set_theme("bslib")` once at app startup to match charts to a
+Bootstrap 5.3 app. The preset reads the page’s colors and base font for
+titles, axes, legends and tooltips. The first series uses the primary
+color; use
+[`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md)
+to supply your own palette. A transparent chart background lets the
+surrounding page or card show through.
+
+``` r
+
+library(shiny)
+library(bslib)
+library(highcharter)
+
+hc_set_theme("bslib")
+
+ui <- page_fluid(
+  theme = bs_theme(version = 5),
+  input_dark_mode(),
+  highchartOutput("passengers")
+)
+
+server <- function(input, output, session) {
+  output$passengers <- renderHighchart({
+    hchart(AirPassengers) |>
+      hc_exporting(enabled = TRUE)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+Switching color mode updates the CSS colors without rebuilding the chart
+or sending a proxy update. By default, export menu buttons are
+transparent at rest. When the page supplies Bootstrap color variables,
+the icon and its hover/open background follow those variables even
+without the bslib preset. Without them, the button uses Highcharts
+colors. Explicit button styles in
+[`hc_navigation()`](https://jkunst.com/highcharter/reference/hc_navigation.md)
+or
+[`hc_exporting()`](https://jkunst.com/highcharter/reference/hc_exporting.md)
+override these defaults.
+
+[`hc_set_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md)
+changes an R process option shared by sessions. For a per-session
+preset, apply `hc_add_theme(hc_theme("bslib"))` inside
+[`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md)
+instead. See the [theme
+walkthrough](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme)
+for the Solar cycles app and custom colors and fonts.
+
 ## Proxies
 
 The [original proxy

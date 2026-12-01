@@ -195,8 +195,9 @@ request a family explicitly with `sass::font_google("Noto Sans KR")`.
 
 Switch the observatory between daylight and night. The sunspot series
 changes from copper to amber, and the axes, gridlines and tooltip follow
-the page. The chart uses the app’s serif typeface in both modes. [Open
-Solar cycles in a new
+the page. The chart uses the app’s serif typeface in both modes. The
+export menu button stays transparent at rest; its icon and hover/open
+background follow the page colors too. [Open Solar cycles in a new
 tab](https://jkunst.com/highcharter/live/theme/index.html).
 
 Set `hc_set_theme("bslib")` once at app startup. With Bootstrap 5.3, the
@@ -266,6 +267,7 @@ server <- function(input, output, session) {
       ) |>
       hc_yAxis(min = 0, title = list(text = "Mean sunspot number")) |>
       hc_legend(enabled = FALSE) |>
+      hc_exporting(enabled = TRUE) |>
       hc_tooltip(headerFormat = "<b>{point.x:.0f}</b><br/>", valueDecimals = 1)
   })
 }
@@ -295,34 +297,34 @@ The setter changes an R process option shared by its sessions.
 Choose a preset below; every theme uses the same sales data. The chart
 is resized when its panel becomes visible.
 
-- [538](#tab-2347-1)
-- [alone](#tab-2347-2)
-- [bloom](#tab-2347-3)
-- [bslib](#tab-2347-4)
-- [carbon](#tab-2347-5)
-- [chalk](#tab-2347-6)
-- [cloudscape](#tab-2347-7)
-- [darkunica](#tab-2347-8)
-- [db](#tab-2347-9)
-- [economist](#tab-2347-10)
-- [elementary](#tab-2347-11)
-- [ffx](#tab-2347-12)
-- [flat](#tab-2347-13)
-- [flatdark](#tab-2347-14)
-- [ft](#tab-2347-15)
-- [ggplot2](#tab-2347-16)
-- [google](#tab-2347-17)
-- [gridlight](#tab-2347-18)
-- [handdrawn](#tab-2347-19)
-- [hcrt](#tab-2347-20)
-- [monokai](#tab-2347-21)
-- [null](#tab-2347-22)
-- [sandsignika](#tab-2347-23)
-- [smpl](#tab-2347-24)
-- [sparkline_vb](#tab-2347-25)
-- [sparkline](#tab-2347-26)
-- [superheroes](#tab-2347-27)
-- [tufte](#tab-2347-28)
+- [538](#tab-3475-1)
+- [alone](#tab-3475-2)
+- [bloom](#tab-3475-3)
+- [bslib](#tab-3475-4)
+- [carbon](#tab-3475-5)
+- [chalk](#tab-3475-6)
+- [cloudscape](#tab-3475-7)
+- [darkunica](#tab-3475-8)
+- [db](#tab-3475-9)
+- [economist](#tab-3475-10)
+- [elementary](#tab-3475-11)
+- [ffx](#tab-3475-12)
+- [flat](#tab-3475-13)
+- [flatdark](#tab-3475-14)
+- [ft](#tab-3475-15)
+- [ggplot2](#tab-3475-16)
+- [google](#tab-3475-17)
+- [gridlight](#tab-3475-18)
+- [handdrawn](#tab-3475-19)
+- [hcrt](#tab-3475-20)
+- [monokai](#tab-3475-21)
+- [null](#tab-3475-22)
+- [sandsignika](#tab-3475-23)
+- [smpl](#tab-3475-24)
+- [sparkline_vb](#tab-3475-25)
+- [sparkline](#tab-3475-26)
+- [superheroes](#tab-3475-27)
+- [tufte](#tab-3475-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to

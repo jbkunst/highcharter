@@ -161,7 +161,24 @@
 
   function renderValue(el, x, instance, defaults) {
     ResetHighchartsOptions(defaults);
-    Highcharts.setOptions({ exporting: { buttons: { contextButton: { symbol: 'menuball' } } } });
+    // SVG colors follow Bootstrap's live CSS variables without redrawing.
+    // Apply these before themes and chart options so explicit styles still win.
+    Highcharts.setOptions({
+      navigation: {
+        buttonOptions: {
+          symbolStroke: 'var(--bs-body-color, #666666)',
+          symbolFill: 'var(--bs-body-color, #666666)',
+          theme: {
+            fill: 'transparent',
+            states: {
+              hover: { fill: 'var(--bs-secondary-bg, #e6e6e6)' },
+              select: { fill: 'var(--bs-tertiary-bg, #e6e6e6)' }
+            }
+          }
+        }
+      },
+      exporting: { buttons: { contextButton: { symbol: 'menuball' } } }
+    });
     if (x.theme) Highcharts.setOptions(x.theme);
     setBackground(el, x);
     if (x.conf_opts) Highcharts.setOptions(x.conf_opts);

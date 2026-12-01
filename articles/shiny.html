@@ -124,6 +124,49 @@ update the chart.</p>
 </p>
 </div>
 <div class="section level2">
+<h2 id="themes-with-bslib">Themes with bslib<a class="anchor" aria-label="anchor" href="#themes-with-bslib"></a>
+</h2>
+<p>Use <code>hc_set_theme("bslib")</code> once at app startup to match
+charts to a Bootstrap 5.3 app. The preset reads the page’s colors and
+base font for titles, axes, legends and tooltips. The first series uses
+the primary color; use <code><a href="../reference/hc_colors.html">hc_colors()</a></code> to supply your own
+palette. A transparent chart background lets the surrounding page or
+card show through.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/bslib/" class="external-link">bslib</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jkunst.com/highcharter/">highcharter</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/hc_theme.html">hc_set_theme</a></span><span class="op">(</span><span class="st">"bslib"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/page.html" class="external-link">page_fluid</a></span><span class="op">(</span></span>
+<span>  theme <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bs_theme</a></span><span class="op">(</span>version <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rstudio.github.io/bslib/reference/input_dark_mode.html" class="external-link">input_dark_mode</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/highchartOutput.html">highchartOutput</a></span><span class="op">(</span><span class="st">"passengers"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">passengers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/renderHighchart.html">renderHighchart</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span><span class="va">AirPassengers</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_exporting.html">hc_exporting</a></span><span class="op">(</span>enabled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+<p>Switching color mode updates the CSS colors without rebuilding the
+chart or sending a proxy update. By default, export menu buttons are
+transparent at rest. When the page supplies Bootstrap color variables,
+the icon and its hover/open background follow those variables even
+without the bslib preset. Without them, the button uses Highcharts
+colors. Explicit button styles in <code><a href="../reference/hc_navigation.html">hc_navigation()</a></code> or
+<code><a href="../reference/hc_exporting.html">hc_exporting()</a></code> override these defaults.</p>
+<p><code><a href="../reference/hc_theme.html">hc_set_theme()</a></code> changes an R process option shared by
+sessions. For a per-session preset, apply
+<code>hc_add_theme(hc_theme("bslib"))</code> inside
+<code><a href="../reference/renderHighchart.html">renderHighchart()</a></code> instead. See the <a href="themes.html#inherit-a-shiny-apps-theme">theme walkthrough</a> for
+the Solar cycles app and custom colors and fonts.</p>
+</div>
+<div class="section level2">
 <h2 id="proxies">Proxies<a class="anchor" aria-label="anchor" href="#proxies"></a>
 </h2>
 <p>The <a href="https://github.com/jbkunst/highcharter-shiny/tree/master/02-proxy-functions" class="external-link">original
@@ -206,7 +249,7 @@ fixed for comparison.</p>
 </p>
 <p>To run an example from a local checkout, load the package and open
 the app directory:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pkgload</span><span class="fu">::</span><span class="fu"><a href="https://pkgload.r-lib.org/reference/load_all.html" class="external-link">load_all</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="st">"pkgdown/shiny/events"</span><span class="op">)</span></span></code></pre></div>
 <p>The <a href="https://github.com/jbkunst/highcharter-shiny" class="external-link">original
