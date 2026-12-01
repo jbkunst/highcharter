@@ -2,6 +2,11 @@
 
 Bundled Highcharts JS: 12.6.2.
 
+* Export menu buttons now have a transparent background at rest. On pages
+  with Bootstrap 5 variables, including bslib Shiny apps, their icons and
+  hover/open backgrounds follow the page's light or dark mode. Explicit
+  Highcharts button styles still take precedence.
+
 * `hc_connect()` links tooltips, crosshairs, X zoom and legend visibility
   across widgets in HTML documents, including separate Quarto chunks.
 

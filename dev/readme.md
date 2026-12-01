@@ -534,6 +534,20 @@ On a bundle upgrade, recheck
 the five global language reads and the shared Stock button defaults handled
 in `highcharter-widget.js`.
 
+## Review export menu colors
+
+With the development package loaded or installed, run
+`Rscript tests/browser/export-menu.R dev/highcharts-bundle/preview/export-menu`.
+Serve that directory over HTTP (bslib's color switch loads a JavaScript module):
+`python -m http.server 8768 --bind 127.0.0.1 --directory dev/highcharts-bundle/preview/export-menu`.
+Open `http://127.0.0.1:8768/plain.html` and `http://127.0.0.1:8768/bslib.html`
+in Chromium. Check the transparent resting
+button on gray and Bootstrap backgrounds, hover and open feedback, keyboard
+focus and menu navigation. Switch the bslib page between light and dark mode
+without rebuilding the charts. The plain page also checks theme and per-chart
+button overrides. Defaults live in `highcharter-widget.js` before theme and
+chart options; Bootstrap CSS variables resolve directly in the SVG attributes.
+
 ## Generate the Highcharts R API
 
 Documentation is generated with the stable CRAN release of roxygen2 (currently

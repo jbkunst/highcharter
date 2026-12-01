@@ -185,6 +185,8 @@ a family explicitly with `sass::font_google("Noto Sans KR")`.
 Switch the observatory between daylight and night. The sunspot series changes
 from copper to amber, and the axes, gridlines and tooltip follow the page.
 The chart uses the app's serif typeface in both modes.
+The export menu button stays transparent at rest; its icon and hover/open
+background follow the page colors too.
 [Open Solar cycles in a new tab](https://jkunst.com/highcharter/live/theme/index.html){target="_blank" rel="noopener"}.
 
 ```{asis, echo=identical(Sys.getenv("IN_PKGDOWN"), "true")}

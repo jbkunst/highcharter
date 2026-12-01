@@ -57,6 +57,7 @@ server <- function(input, output, session) {
       ) |>
       hc_yAxis(min = 0, title = list(text = "Mean sunspot number")) |>
       hc_legend(enabled = FALSE) |>
+      hc_exporting(enabled = TRUE) |>
       hc_tooltip(headerFormat = "<b>{point.x:.0f}</b><br/>", valueDecimals = 1)
   })
 }

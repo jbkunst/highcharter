@@ -58,6 +58,49 @@ and `renderHighchart()` reads `input$duration` to update the chart.
 demo("basic", "the Old Faithful explorer")
 ```
 
+## Themes with bslib
+
+Use `hc_set_theme("bslib")` once at app startup to match charts to a
+Bootstrap 5.3 app. The preset reads the page's colors and base font for
+titles, axes, legends and tooltips. The first series uses the primary color;
+use `hc_colors()` to supply your own palette. A transparent chart
+background lets the surrounding page or card show through.
+
+```{r bslib-theme, eval=FALSE}
+library(shiny)
+library(bslib)
+library(highcharter)
+
+hc_set_theme("bslib")
+
+ui <- page_fluid(
+  theme = bs_theme(version = 5),
+  input_dark_mode(),
+  highchartOutput("passengers")
+)
+
+server <- function(input, output, session) {
+  output$passengers <- renderHighchart({
+    hchart(AirPassengers) |>
+      hc_exporting(enabled = TRUE)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+Switching color mode updates the CSS colors without rebuilding the chart or
+sending a proxy update. By default, export menu buttons are transparent at
+rest. When the page supplies Bootstrap color variables, the icon and its
+hover/open background follow those variables even without the bslib preset.
+Without them, the button uses Highcharts colors. Explicit button styles in
+`hc_navigation()` or `hc_exporting()` override these defaults.
+
+`hc_set_theme()` changes an R process option shared by sessions. For a
+per-session preset, apply `hc_add_theme(hc_theme("bslib"))` inside
+`renderHighchart()` instead. See the [theme walkthrough](themes.html#inherit-a-shiny-apps-theme)
+for the Solar cycles app and custom colors and fonts.
+
 ## Proxies
 
 The [original proxy playground](https://github.com/jbkunst/highcharter-shiny/tree/master/02-proxy-functions)
