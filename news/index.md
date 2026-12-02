@@ -612,8 +612,8 @@ highchart() |>
 ```
 
 The reverse-dependency review found calls to the removed theme
-constructors in highdir, RKorAPClient and UnalR. Their integrations need
-the replacements above. AovBay also references the previously removed
+constructors in highdir and UnalR. Their integrations need the
+replacements above. AovBay also references the previously removed
 `hcboxplot()` helper. Its `hc_yAxis_multiples()` call should use
 [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md).
 
