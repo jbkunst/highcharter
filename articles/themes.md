@@ -297,34 +297,34 @@ The setter changes an R process option shared by its sessions.
 Choose a preset below; every theme uses the same sales data. The chart
 is resized when its panel becomes visible.
 
-- [538](#tab-9219-1)
-- [alone](#tab-9219-2)
-- [bloom](#tab-9219-3)
-- [bslib](#tab-9219-4)
-- [carbon](#tab-9219-5)
-- [chalk](#tab-9219-6)
-- [cloudscape](#tab-9219-7)
-- [darkunica](#tab-9219-8)
-- [db](#tab-9219-9)
-- [economist](#tab-9219-10)
-- [elementary](#tab-9219-11)
-- [ffx](#tab-9219-12)
-- [flat](#tab-9219-13)
-- [flatdark](#tab-9219-14)
-- [ft](#tab-9219-15)
-- [ggplot2](#tab-9219-16)
-- [google](#tab-9219-17)
-- [gridlight](#tab-9219-18)
-- [handdrawn](#tab-9219-19)
-- [hcrt](#tab-9219-20)
-- [monokai](#tab-9219-21)
-- [null](#tab-9219-22)
-- [sandsignika](#tab-9219-23)
-- [smpl](#tab-9219-24)
-- [sparkline_vb](#tab-9219-25)
-- [sparkline](#tab-9219-26)
-- [superheroes](#tab-9219-27)
-- [tufte](#tab-9219-28)
+- [538](#tab-7784-1)
+- [alone](#tab-7784-2)
+- [bloom](#tab-7784-3)
+- [bslib](#tab-7784-4)
+- [carbon](#tab-7784-5)
+- [chalk](#tab-7784-6)
+- [cloudscape](#tab-7784-7)
+- [darkunica](#tab-7784-8)
+- [db](#tab-7784-9)
+- [economist](#tab-7784-10)
+- [elementary](#tab-7784-11)
+- [ffx](#tab-7784-12)
+- [flat](#tab-7784-13)
+- [flatdark](#tab-7784-14)
+- [ft](#tab-7784-15)
+- [ggplot2](#tab-7784-16)
+- [google](#tab-7784-17)
+- [gridlight](#tab-7784-18)
+- [handdrawn](#tab-7784-19)
+- [hcrt](#tab-7784-20)
+- [monokai](#tab-7784-21)
+- [null](#tab-7784-22)
+- [sandsignika](#tab-7784-23)
+- [smpl](#tab-7784-24)
+- [sparkline_vb](#tab-7784-25)
+- [sparkline](#tab-7784-26)
+- [superheroes](#tab-7784-27)
+- [tufte](#tab-7784-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
@@ -343,7 +343,7 @@ colors](https://ft-interactive.github.io/g-chartcolour/) · [The
 Economist on chart
 colors](https://education.economist.com/blog/interviews/tips-for-visualising-data-like-the-economist)
 · [IBM Carbon
-palettes](https://carbondesignsystem.com/data-visualization/color-palettes/).
+palettes](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes).
 
 For a Carbon map of changes around zero, use a symmetric range and set
 the neutral color at the midpoint. Reversing the signs would reverse the
