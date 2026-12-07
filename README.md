@@ -38,26 +38,26 @@ annotations, exporting and accessibility features.
 
 ## Where to start
 
-- [Get started](articles/highcharter.html):
+- [Get started](https://jkunst.com/highcharter/articles/highcharter.html):
   explore what's possible with Charts, Stock and Maps.
-- [First steps](articles/first-steps.html):
+- [First steps](https://jkunst.com/highcharter/articles/first-steps.html):
   build and customize your first chart from a data frame.
-- [`hchart()` guide](articles/hchart.html):
+- [`hchart()` guide](https://jkunst.com/highcharter/articles/hchart.html):
   chart time series, forecasts and other R objects.
-- [Showcase](articles/showcase.html):
+- [Showcase](https://jkunst.com/highcharter/articles/showcase.html):
   discover ideas for customization and chart design.
-- [Chart types](articles/chart-types.html):
+- [Chart types](https://jkunst.com/highcharter/articles/chart-types.html):
   find a chart type and its R example.
-- [Maps](articles/maps.html) and
-  [Stock charts and Stock Tools](articles/stock.html):
+- [Maps](https://jkunst.com/highcharter/articles/maps.html) and
+  [Stock charts and Stock Tools](https://jkunst.com/highcharter/articles/stock.html):
   explore places and financial time series.
-- [Shiny](articles/shiny.html) and
-  [accessibility](articles/accessibility.html):
+- [Shiny](https://jkunst.com/highcharter/articles/shiny.html) and
+  [accessibility](https://jkunst.com/highcharter/articles/accessibility.html):
   build interactive experiences for your audience.
-- [Function reference](reference/index.html):
+- [Function reference](https://jkunst.com/highcharter/reference/index.html):
   look up helpers and chart options.
-- [Highcharts API in R](articles/highcharts-api.html)
-  and [JavaScript-to-R guide](articles/highchartsjs-api-basics.html):
+- [Highcharts API in R](https://jkunst.com/highcharter/articles/highcharts-api.html)
+  and [JavaScript-to-R guide](https://jkunst.com/highcharter/articles/highchartsjs-api-basics.html):
   learn how Highcharts options translate to R code.
 
 ## Licensing
@@ -70,7 +70,6 @@ Highcharts must be covered by the applicable Highsoft terms for
 
 [Source code](https://github.com/jbkunst/highcharter) ·
 [Report an issue](https://github.com/jbkunst/highcharter/issues) ·
-[Contribute](CONTRIBUTING.md) ·
-[Authors and citation](authors.html)
+[Authors and citation](https://jkunst.com/highcharter/authors.html)
 
 </div>

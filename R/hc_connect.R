@@ -43,7 +43,9 @@
 #'     dataLabels = list(enabled = TRUE)
 #'   )) |>
 #'   hc_caption(text = "Legends and tooltips are linked in both directions.")
-#' htmltools::browsable(htmltools::tagList(trends, sales))
+#' if (interactive()) {
+#'   htmltools::browsable(htmltools::tagList(trends, sales))
+#' }
 #' @export
 hc_connect <- function(hc, group, sync = c("hover", "zoom")) {
   stopifnot(is.highchart(hc))

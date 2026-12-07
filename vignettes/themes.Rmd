@@ -253,7 +253,7 @@ Carbon uses IBM's categorical sequence and blue sequential scale for maps
 and heatmaps. The editorial presets are highcharter adaptations.
 [FT chart colors](https://ft-interactive.github.io/g-chartcolour/) ·
 [The Economist on chart colors](https://education.economist.com/blog/interviews/tips-for-visualising-data-like-the-economist) ·
-[IBM Carbon palettes](https://carbondesignsystem.com/data-visualization/color-palettes/).
+[IBM Carbon palettes](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes).
 
 For a Carbon map of changes around zero, use a symmetric range and set the
 neutral color at the midpoint. Reversing the signs would reverse the

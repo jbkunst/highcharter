@@ -54,7 +54,9 @@ sales <- base |>
     dataLabels = list(enabled = TRUE)
   )) |>
   hc_caption(text = "Legends and tooltips are linked in both directions.")
-htmltools::browsable(htmltools::tagList(trends, sales))
+if (interactive()) {
+  htmltools::browsable(htmltools::tagList(trends, sales))
+}
 }
 \seealso{
 \href{https://jkunst.com/highcharter/articles/connected-charts.html}{Connected charts}
