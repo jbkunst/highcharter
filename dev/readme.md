@@ -26,9 +26,13 @@ To compare R and native Highcharts layouts locally, run `pkgload::load_all(".")`
 in an interactive R session, then source either `inst/examples/hchart/networks.R`
 for the Les Misérables network (needs igraph), or
 `inst/examples/hchart/dendrograms.R` for the article's nine bird families (needs ape).
-Each script opens its two variants independently and uses packaged data.
-The hchart article reads both comparison scripts directly, so the published
-dendrogram and network comparisons use the same recipes as local review.
+Each script opens a preview of its two variants and uses packaged data.
+The hchart article reads labeled chunks from both comparison scripts with
+`knitr::read_chunk()`, so the published comparisons use the same data and chart
+definitions as local review. Show each chart below its focused R example;
+keep preview markup and the branch-switch button out of the displayed code.
+Both previews stack their charts vertically. The scripts inherit the current
+theme; the article sets the site theme once in its hidden setup chunk.
 Showcase reads every complete example from its own script. The tooltip pair
 and icon pair each share one script, including their common data or helper;
 the article displays their chart objects in separate sections and shows the

@@ -678,8 +678,7 @@ See [Icons and pictograms](showcase.html#icons-and-pictograms) for image markers
 icons in tooltips and symbols that represent individual items.
 
 The [Maps](maps.html) and [Stock](stock.html) articles cover geographic
-and financial series. The [bundle gallery](../bundle-gallery.html) has an
-example for every registered series type.
+and financial series.
 
 ```{r show-layout, ref.label="gallery-layout", eval=FALSE, summary="Show the gallery layout code"}
 ```

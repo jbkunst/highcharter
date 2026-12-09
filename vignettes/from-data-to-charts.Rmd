@@ -22,9 +22,11 @@ executor <- paste(
 ```
 
 The homepage connects four views of the same economies: income and longevity,
-regional exports, a world map and regional shares. This article contains the
-original R code for their data, colors, captions and four states. On the homepage, click a continent in the scatter legend to toggle its bubbles, export history and pie slice. Press Play below a chart to explore its four stages, or select a stage directly.
-Starting another chart pauses the previous one.
+regional exports, a world map and regional shares. Recreate these views in R,
+from data preparation to animated transitions. On the homepage, click a
+continent in the scatter legend to toggle its bubbles, export history and pie
+slice. Press Play below a chart to explore its four stages, or select a stage
+directly. Starting another chart pauses the previous one.
 
 ```{r home-libraries}
 library(highcharter)

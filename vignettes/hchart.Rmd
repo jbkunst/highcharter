@@ -18,6 +18,18 @@ vignette: >
 ```{r, include=FALSE}
 highcharter::hc_set_theme("hcrt", tooltip = list(valueDecimals = 2))
 options(download.file.method = "libcurl")
+knitr::read_chunk(system.file(
+  "examples",
+  "hchart",
+  "dendrograms.R",
+  package = "highcharter"
+))
+knitr::read_chunk(system.file(
+  "examples",
+  "hchart",
+  "networks.R",
+  package = "highcharter"
+))
 ```
 
 `hchart()` chooses a chart based on the class of its input. Find your object
@@ -399,12 +411,32 @@ The tree is ultrametric, so all tips are the same distance from the root.
 In its dendrogram, the height of each join gives the distance between tips
 on opposite branches of that join. Hover over a join to see how many families
 it contains. Both `hchart(fit)` and `hchart(as.dendrogram(fit))` use this layout.
-The left panel preserves merge heights. The right uses
-`hchart(fit, type = "treegraph")` for Highcharts' native layout by tree depth;
-its spacing does not represent merge heights. Change branches cycles the left
-panel through rectangular, curved and triangular links.
+Prepare the bird-family tree once, then compare the two layouts below.
 
-```{r cluster-dendrogram, eval=requireNamespace("ape", quietly=TRUE), code=readLines(system.file("examples", "hchart", "dendrograms.R", package="highcharter"), encoding="UTF-8")}
+```{r cluster-dendrogram-data, eval=requireNamespace("ape", quietly=TRUE), ref.label="dendrogram-data"}
+```
+
+The first chart preserves merge heights. **Change branches** cycles through
+rectangular, curved and triangular links.
+
+```{r cluster-dendrogram, eval=requireNamespace("ape", quietly=TRUE), ref.label="dendrogram-heights"}
+```
+
+```{r cluster-dendrogram-preview, include=FALSE, eval=requireNamespace("ape", quietly=TRUE), ref.label=c("dendrogram-tree", "dendrogram-preview")}
+```
+
+```{r cluster-dendrogram-heights-output, echo=FALSE, eval=requireNamespace("ape", quietly=TRUE)}
+dendrogram_heights
+```
+
+The native `treegraph` layout spaces nodes by tree depth, so its spacing does
+not represent merge heights.
+
+```{r cluster-treegraph, eval=requireNamespace("ape", quietly=TRUE), ref.label="dendrogram-tree"}
+```
+
+```{r cluster-treegraph-output, echo=FALSE, eval=requireNamespace("ape", quietly=TRUE)}
+tree
 ```
 
 ### Phylogenies
@@ -421,15 +453,32 @@ hchart(birds)
 
 Compare the same 77 characters and 254 co-appearance links from Les Misérables,
 compiled by Donald Knuth for the [Stanford GraphBase](https://www-cs.stanford.edu/~knuth/sgb.html).
-The left chart uses `hchart(characters, layout = layout_with_kk)` to calculate
-fixed positions in igraph. The right uses `type = "networkgraph"` with a live
-Highcharts simulation: drag a character to explore its connections.
 Colors identify detected communities, point size reflects the number of
 connections, and link width reflects co-appearance counts.
 
-```{r networks, eval=requireNamespace("igraph", quietly=TRUE), code=readLines(system.file("examples", "hchart", "networks.R", package="highcharter"), encoding="UTF-8")}
+```{r network-packages, eval=requireNamespace("igraph", quietly=TRUE)}
+library(igraph)
 ```
 
-This is the same installed `examples/hchart/networks.R` recipe used for local
-review. The separate `examples/hchart/dendrograms.R` script compares the
-cluster-tree layouts using the bird families above.
+```{r networks-data, eval=requireNamespace("igraph", quietly=TRUE), ref.label="network-data"}
+```
+
+The first chart uses `layout_with_kk` to calculate fixed positions in igraph.
+Only well-connected characters are labeled; every character has a hover tooltip.
+
+```{r networks, eval=requireNamespace("igraph", quietly=TRUE), ref.label="network-fixed"}
+```
+
+```{r networks-fixed-output, echo=FALSE, eval=requireNamespace("igraph", quietly=TRUE)}
+fixed
+```
+
+With `type = "networkgraph"`, Highcharts runs a live simulation. Drag a character
+to explore its connections; hover over a link to see its co-appearance count.
+
+```{r networks-native, eval=requireNamespace("igraph", quietly=TRUE), ref.label="network-native"}
+```
+
+```{r networks-native-output, echo=FALSE, eval=requireNamespace("igraph", quietly=TRUE)}
+native
+```

@@ -219,8 +219,7 @@ The setter changes an R process option shared by its sessions.
 
 ## The collection
 
-Choose a preset below; every theme uses the same sales data. The chart is
-resized when its panel becomes visible.
+Choose a preset below; every theme uses the same sales data.
 
 ```{r gallery, echo=FALSE}
 panels <- lapply(hc_themes(), function(name) {
