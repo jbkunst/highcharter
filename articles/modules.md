@@ -152,10 +152,8 @@ hchart(
 
 ## Pattern fills
 
-Pattern fill is an official Highcharts module, already included in the
-shared bundle. It belongs here as a bundled extension: there is no need
-to add a module dependency. Community plugins such as Motion and
-Regression remain optional. See
+Use pattern fills to distinguish series by texture. No additional module
+dependency is needed. See
 <https://www.highcharts.com/blog/tutorials/pattern-fills/>.
 
 Example taken from
@@ -218,12 +216,9 @@ for a release plan with progress bars.
 ## Motion
 
 Motion is a [community plugin by Lars
-Cabrera](https://github.com/larsac07/Motion-Highcharts-Plugin), not an
-official Highcharts module. Its JavaScript ships separately in the R
-package;
+Cabrera](https://github.com/larsac07/Motion-Highcharts-Plugin). Use
 [`hc_motion()`](https://jkunst.com/highcharter/reference/hc_motion.md)
-attaches it to this chart. It is not part of the shared Highcharts
-bundle.
+to add playback controls to a chart.
 
 Watch life expectancy change across continents from 1952 to 2007. Each
 point carries a sequence of population-weighted means from the local

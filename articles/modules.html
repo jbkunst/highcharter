@@ -250,10 +250,8 @@ this plugin: <a href="https://github.com/streamlinesocial/highcharts-regression#
 <div class="section level2">
 <h2 id="pattern-fills">Pattern fills<a class="anchor" aria-label="anchor" href="#pattern-fills"></a>
 </h2>
-<p>Pattern fill is an official Highcharts module, already included in
-the shared bundle. It belongs here as a bundled extension: there is no
-need to add a module dependency. Community plugins such as Motion and
-Regression remain optional. See <a href="https://www.highcharts.com/blog/tutorials/pattern-fills/" class="external-link uri">https://www.highcharts.com/blog/tutorials/pattern-fills/</a>.</p>
+<p>Use pattern fills to distinguish series by texture. No additional
+module dependency is needed. See <a href="https://www.highcharts.com/blog/tutorials/pattern-fills/" class="external-link uri">https://www.highcharts.com/blog/tutorials/pattern-fills/</a>.</p>
 <p>Example taken from <a href="https://jsfiddle.net/gh/get/library/pure/highcharts/highcharts/tree/master/samples/highcharts/series/pattern-fill-area" class="external-link uri">https://jsfiddle.net/gh/get/library/pure/highcharts/highcharts/tree/master/samples/highcharts/series/pattern-fill-area</a>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># base chart without series</span></span>
@@ -313,10 +311,8 @@ Gantt example</a> for a release plan with progress bars.</p>
 <h2 id="motion">Motion<a class="anchor" aria-label="anchor" href="#motion"></a>
 </h2>
 <p>Motion is a <a href="https://github.com/larsac07/Motion-Highcharts-Plugin" class="external-link">community
-plugin by Lars Cabrera</a>, not an official Highcharts module. Its
-JavaScript ships separately in the R package; <code><a href="../reference/hc_motion.html">hc_motion()</a></code>
-attaches it to this chart. It is not part of the shared Highcharts
-bundle.</p>
+plugin by Lars Cabrera</a>. Use <code><a href="../reference/hc_motion.html">hc_motion()</a></code> to add playback
+controls to a chart.</p>
 <p>Watch life expectancy change across continents from 1952 to 2007.
 Each point carries a sequence of population-weighted means from the
 local Gapminder data. The fixed value scale makes the changes

@@ -110,8 +110,8 @@
 <p><code>highchart(type = "stock")</code> adds the Stock navigator and
 range selector. Use <code><a href="../reference/highchartstock.html">highchartstock()</a></code> when readers also need
 drawing tools and technical indicators. The introductory examples use
-the xts package’s sample OHLC matrix; the closing dashboard restores the
-SPY example with a local historical snapshot.</p>
+the xts package’s sample OHLC matrix; the closing dashboard combines SPY
+prices and indicators from a historical snapshot.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">sample_matrix</span>, package <span class="op">=</span> <span class="st">"xts"</span><span class="op">)</span></span>
 <span><span class="va">prices</span> <span class="op">&lt;-</span> <span class="fu">xts</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/xts/man/as.xts.html" class="external-link">as.xts</a></span><span class="op">(</span><span class="va">sample_matrix</span><span class="op">)</span></span>
@@ -286,12 +286,11 @@ original weekly overview as the main series changes. <a href="../live/stock/inde
 <div class="section level2">
 <h2 id="price-moving-averages-volume-and-momentum">Price, moving averages, volume and momentum<a class="anchor" aria-label="anchor" href="#price-moving-averages-volume-and-momentum"></a>
 </h2>
-<p>The earlier advanced example combined SPY prices, two moving
-averages, trading volume and RSI, including its 30/70 guide levels. This
-version uses a local snapshot of 2025 daily prices from Yahoo Finance,
-so rendering does not depend on a live quote request.
-<code>adjustOHLC()</code> adjusts the price fields using the downloaded
-adjusted close; volume remains the reported daily volume.</p>
+<p>Compare SPY prices with two moving averages, trading volume and RSI,
+including its 30/70 guide levels. The data are a snapshot of 2025 daily
+prices from Yahoo Finance. <code>adjustOHLC()</code> adjusts the price
+fields using the adjusted close; volume remains the reported daily
+volume.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">snapshot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span></span>
 <span>  <span class="st">"extdata"</span>,</span>

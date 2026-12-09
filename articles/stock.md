@@ -5,7 +5,7 @@ Use
 [`highchartstock()`](https://jkunst.com/highcharter/reference/highchartstock.md)
 when readers also need drawing tools and technical indicators. The
 introductory examples use the xts package’s sample OHLC matrix; the
-closing dashboard restores the SPY example with a local historical
+closing dashboard combines SPY prices and indicators from a historical
 snapshot.
 
 ``` r
@@ -186,12 +186,10 @@ shinyApp(ui, server)
 
 ## Price, moving averages, volume and momentum
 
-The earlier advanced example combined SPY prices, two moving averages,
-trading volume and RSI, including its 30/70 guide levels. This version
-uses a local snapshot of 2025 daily prices from Yahoo Finance, so
-rendering does not depend on a live quote request. `adjustOHLC()`
-adjusts the price fields using the downloaded adjusted close; volume
-remains the reported daily volume.
+Compare SPY prices with two moving averages, trading volume and RSI,
+including its 30/70 guide levels. The data are a snapshot of 2025 daily
+prices from Yahoo Finance. `adjustOHLC()` adjusts the price fields using
+the adjusted close; volume remains the reported daily volume.
 
 ``` r
 

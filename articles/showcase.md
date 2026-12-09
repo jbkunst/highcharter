@@ -771,16 +771,14 @@ chart
 ### Icons as markers
 
 The [fontawesome package](https://rstudio.github.io/fontawesome/)
-provides SVG icons that can be used in markers and tooltips. These are
-the original R and Python examples, with the same data and colors.
-Embedding the SVG directly keeps the icons sharp and avoids an
-intermediate PNG file.
+provides SVG icons that can be used in markers and tooltips. Embedding
+the SVG directly keeps the icons sharp and avoids an intermediate PNG
+file.
 
 ### Count with pictograms
 
 This example, inspired by [waffle](https://github.com/hrbrmstr/waffle),
-uses the original food categories, counts and colors. Each symbol
-represents one unit.
+compares food categories. Each symbol represents one unit.
 
 Show R code
 

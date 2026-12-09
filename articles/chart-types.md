@@ -812,9 +812,7 @@ individual items.
 
 The [Maps](https://jkunst.com/highcharter/articles/maps.md) and
 [Stock](https://jkunst.com/highcharter/articles/stock.md) articles cover
-geographic and financial series. The [bundle
-gallery](https://jkunst.com/highcharter/bundle-gallery.md) has an
-example for every registered series type.
+geographic and financial series.
 
 Show the gallery layout code
 
