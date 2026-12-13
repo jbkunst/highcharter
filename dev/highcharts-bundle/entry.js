@@ -4,6 +4,7 @@ import 'highcharts/es-modules/masters/highcharts-more.src.js';
 import 'highcharts/es-modules/masters/modules/stock.src.js';
 import 'highcharts/es-modules/masters/modules/map.src.js';
 import 'highcharts/es-modules/masters/modules/data.src.js';
+import 'highcharts/es-modules/masters/modules/data-sorting.src.js';
 import 'highcharts/es-modules/masters/modules/exporting.src.js';
 import 'highcharts/es-modules/masters/modules/offline-exporting.src.js';
 import 'highcharts/es-modules/masters/modules/full-screen.src.js';

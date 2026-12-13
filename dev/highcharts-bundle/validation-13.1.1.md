@@ -1,0 +1,59 @@
+# Highcharts 13.1.1 validation
+
+Validated on December 13, 2026, with R 4.6.2 on Windows 11 and Chrome
+158.0.8127.108. The R package version is 13.1.0. `npm view highcharts
+dist-tags version --json` returned `latest: 13.1.1`, matching the
+[official download page](https://www.highcharts.com/download/).
+
+The original working tree was clean at `eec8e8a3`. The update preserves the
+R API and the separate Highcharts licensing notices. NEWS records the
+changes from 12.6.2 and migration details. The review covered the official
+[13.0.0](https://changelog.highcharts.com/highcharts/13.0.0/),
+[13.0.1](https://changelog.highcharts.com/highcharts/13.0.1/),
+[13.0.2](https://changelog.highcharts.com/highcharts/13.0.2/),
+[13.1.0](https://changelog.highcharts.com/highcharts/13.1.0/) and
+[13.1.1](https://changelog.highcharts.com/highcharts/13.1.1/) release notes,
+including the Stock upgrade notes. The standalone navigator option rename
+does not affect the package's embedded Stock navigator.
+
+## Completed
+
+| Check | Result |
+| --- | --- |
+| Repository update command | `npm.cmd --prefix dev/highcharts-bundle run update -- 13.1.1` rebuilt the base bundle, Stock Tools addon, toolbar assets and widget YAML dependencies. |
+| Reproducible build | `npm ci` followed by `npm run build`; a further build produced identical SHA-256 hashes for both JS bundles. npm reported zero vulnerabilities. |
+| Missing-module regression | Before adding `data-sorting`, the highest value did not sort first. The same browser test now passes on base-only and mixed Stock Tools pages, including `setData()`. |
+| Package check | `R CMD check --no-manual` on the built source archive: **Status: OK**, zero errors, warnings or notes. Examples, spelling and vignette rebuild passed. testthat: **1120 passed, 0 failed, 0 warnings, 0 skipped**. |
+| Browser regression suite | `Rscript tests/browser/highcharts-bundle.R dev/highcharts-bundle/preview/v13` passed on both pages without uncaught JavaScript errors. |
+| Stock Tools | Toolbar and indicator popup open; SMA computes values; ordinary Stock widgets stay separate; self-contained HTML includes its icons. |
+| Gauges and polar charts | Render and resize; relative and pixel solid-gauge radii behave as documented. The packaged solid-gauge example renders with an inner/outer radius ratio of 0.6. |
+| HTML labels and linked widgets | Multiline labels render and hide/show; shared HTML tooltips, crosshairs, zoom/reset and legend visibility propagate within `hc_connect()` groups only. |
+| Accessibility | Accessibility objects and ARIA markup present; actual Chrome Tab/Right events focus a chart and advance to the next point. |
+| Export | SVG content and CSV data verified; PNG files downloaded, checked for valid signatures and visually inspected. Stock Tools SVG and HTML-label SVG content also verified. Export-menu color checks pass on plain pages and Bootstrap light/dark modes. |
+| Existing browser fixtures | `stock-tools.R`, `stock-tools-inline.R`, `language.R` and `export-menu.R` assertions passed. Tooltip-chart assertions passed with the pre-existing audio exception described below. |
+| Bundle gallery and sizing | All **71** expected series types registered and instantiated. `tests/browser/sizing.R` passed browser/Viewer sizing, hidden panes, container resizing and mixed widgets. |
+| Formatting | `air format .`, `air format --check .`, `Rscript dev/format-vignettes.R` and its `--check` mode passed; all 178 R chunks in 20 vignettes checked. `git diff --check` passed. |
+
+The first package-check attempt stopped for missing suggested packages
+`C50`, `CausalImpact`, `covr` and `igraphdata`. These and their dependencies
+were installed in the ignored preview library before the successful check.
+The source archive was built from current Git-tracked files plus non-ignored
+new files in a temporary directory: Windows `R CMD build` otherwise copies
+the large local `revdep` artifacts before applying `.Rbuildignore`.
+No local artifacts were removed.
+
+## Remaining coverage and known issue
+
+* PDF manual generation was not run: `pdflatex` is unavailable, hence
+  `--no-manual`. No CRAN submission or new tag was made.
+* Screen-reader listening, Firefox/Safari, physical touch devices, client-side
+  PDF export and remote export-server operation were not tested. PNG, SVG
+  and CSV coverage does not imply those paths passed.
+* `tests/browser/tooltip-charts.R` creates and destroys miniature charts
+  rapidly. Its assertions pass, but Chrome reports six unhandled
+  `InvalidStateError: AudioContext is closed` rejections from sonification.
+  Replacing only the base JS with the committed 12.6.2 bundle reproduces the
+  same six errors; this is pre-existing and remains outside this upgrade.
+
+Generated HTML, screenshots, downloaded PNGs, the source archive and full R
+check logs remain under the ignored `dev/highcharts-bundle/preview/` directory.

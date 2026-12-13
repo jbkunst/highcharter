@@ -6,7 +6,7 @@ const bundleDir = dirname(fileURLToPath(import.meta.url));
 const version = process.argv[2];
 
 if (!version || !/^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.+-]+)?$/.test(version)) {
-  throw new Error('Usage: npm run update -- 12.6.2');
+  throw new Error('Usage: npm run update -- 13.1.1');
 }
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';

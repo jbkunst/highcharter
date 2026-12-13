@@ -220,8 +220,8 @@ bylines from articles; retain the author credit on guest contributions.
 The Catarina wind example lives only in Maps and reads its standalone recipe
 from `inst/examples/maps/catarina-wind.R`. It replaces the simulated wind field.
 Its `mapline` layer preserves the colored wind arrows and automatic color axis.
-The bundled Highcharts 12.6.2 flowmap does not automatically apply color-axis
-colors to its arrows; keep the mapline recipe until upstream supports this.
+The recipe uses mapline because Highcharts 12.6.2 flowmap did not automatically
+apply color-axis colors to its arrows when this example was introduced.
 The shared initializer redirects its former Showcase fragment to Maps.
 The local Motion plugin styles its playback controls from the chart's first
 theme color and font family. Preserve its upstream license notice when editing
@@ -438,7 +438,7 @@ Bundled Highcharts JS: 12.6.0.
 Run this from the repository root with Node.js and npm installed:
 
 ```sh
-npm --prefix dev/highcharts-bundle run update -- 12.6.2
+npm --prefix dev/highcharts-bundle run update -- 13.1.1
 ```
 
 Pass the exact release you want. The command pins Highcharts in the npm manifests,
@@ -446,6 +446,14 @@ builds the base and Stock Tools bundles, copies Stock Tools CSS and icons, and u
 the Highcharts versions in all widget YAML files. To reproduce the committed version,
 run `npm ci` and `npm run build` from `dev/highcharts-bundle`. Review the diff and run
 the [widget gallery](highcharts-bundle/README.md) against the updated package.
+
+On Windows PowerShell, use `npm.cmd` if the execution policy blocks `npm.ps1`.
+The shared bundle includes v13's separate `data-sorting` module before Stock
+Tools loads; keep it available to both ordinary widgets and the addon.
+Review upstream upgrade notes for each major or minor version in the update.
+For v13, check gauges and polar panes, percentage strings for solid-gauge
+radii, `useHTML` wrappers, and custom JavaScript stack-label formatters.
+The R option helpers keep their existing signatures.
 
 [Motion](https://github.com/larsac07/Motion-Highcharts-Plugin),
 [grouped categories](https://github.com/blacklabel/grouped_categories),
