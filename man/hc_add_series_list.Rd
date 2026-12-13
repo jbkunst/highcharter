@@ -4,12 +4,12 @@
 \alias{hc_add_series_list}
 \title{Shortcut for data series from a list of data series}
 \usage{
-hc_add_series_list(hc, x)
+hc_add_series_list(hc, series)
 }
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
-\item{x}{A \code{list} or a \code{data.frame} of series.}
+\item{series}{A \code{list} or a \code{data.frame} of series.}
 }
 \description{
 Shortcut for data series from a list of data series
@@ -20,7 +20,7 @@ ds <- lapply(seq(5), function(x) {
   list(data = cumsum(rnorm(100, 2, 5)), name = x)
 })
 
-highchart() \%>\%
-  hc_plotOptions(series = list(marker = list(enabled = FALSE))) \%>\%
+highchart() |>
+  hc_plotOptions(series = list(marker = list(enabled = FALSE))) |>
   hc_add_series_list(ds)
 }

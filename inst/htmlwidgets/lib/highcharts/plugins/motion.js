@@ -24,7 +24,7 @@
         this.dataSeries = [];
         this.dataLength = 0;
         motion.options.series = H.splat(motion.options.series);
-        Highcharts.each(this.chart.series, function (series, index) {
+        this.chart.series.forEach(function (series, index) {
             if (motion.options.series.indexOf(index) >= 0) {
                 motion.dataSeries[index] = series;
                 for (var i = 0; i < series.data.length; i++) {
@@ -39,6 +39,11 @@
         this.playControls = H.createElement('div', {
             id: 'play-controls'
         }, null, this.chart.renderTo, null);
+        // Match the chart theme rather than the surrounding page's defaults.
+        H.css(this.playControls, {
+            color: this.chart.options.colors[0],
+            fontFamily: this.chart.options.chart.style.fontFamily
+        });
 
         // Play/pause HTML-button
         this.playPauseBtn = H.createElement('button', {
@@ -58,6 +63,7 @@
         // Important: max must be set before value in order to allow for
         // higher numbers than 100.
         this.playRange.value = H.pick(this.options.startIndex, this.dataLength - 1);
+        H.css(this.playRange, { accentColor: this.chart.options.colors[0] });
 
         // Play-range HTML-output
         this.playOutput = H.createElement('label', {

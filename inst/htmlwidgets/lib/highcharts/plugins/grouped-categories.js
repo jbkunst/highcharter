@@ -1,3 +1,11 @@
+/**
+ * Grouped Categories v1.3.4 (2026-03-10)
+ *
+ * (c) 2012-2026 Black Label
+ *
+ * License: Creative Commons Attribution (CC)
+ */
+
 /* global Highcharts module */
 (function (factory) {
 	if (typeof module === 'object' && module.exports) {
@@ -7,13 +15,6 @@
 	}
 }(function (HC) {
 	'use strict';
-	/**
-	 * Grouped Categories v1.2.0 (2021-05-10)
-	 *
-	 * (c) 2012-2021 Black Label
-	 *
-	 * License: Creative Commons Attribution (CC)
-	 */
 
 	/* jshint expr:true, boss:true */
 	var UNDEFINED = void 0,
@@ -93,7 +94,7 @@
 
 		while (len--) {
 			cat = cats[len];
-			
+
 			if (cat.categories) {
 				if (parent) {
 					cat.parent = parent;
@@ -143,13 +144,46 @@
 		}
 	}
 
+	// Create local function `fontMetrics` to provide compatibility with HC 11 (#200)
+	function fontMetrics(fontSize, elem) {
+		if ((HC.SVGRenderer.styledMode || !/px/.test(fontSize)) &&
+			(HC.win.getComputedStyle) // old IE doesn't support it
+		) {
+			fontSize = elem && HC.SVGElement.prototype.getStyle.call(elem, 'font-size');
+		} else {
+			fontSize = fontSize ||
+				// When the elem is a DOM element (#5932)
+				(elem && elem.style && elem.style.fontSize) ||
+				// Fall back on the renderer style default
+				(HC.SVGRenderer.style && HC.SVGRenderer.style.fontSize);
+		}
+		// Handle different units
+		if (/px/.test(fontSize)) {
+			fontSize = HC.pInt(fontSize);
+		} else {
+			fontSize = 12;
+		}
+		// Empirical values found by comparing font size and bounding box
+		// height. Applies to the default font family.
+		// https://jsfiddle.net/highcharts/7xvn7/
+		var lineHeight = (fontSize < 24 ?
+				fontSize + 3 :
+				Math.round(fontSize * 1.2)),
+			baseline = Math.round(lineHeight * 0.8);
+		return {
+			h: lineHeight,
+			b: baseline,
+			f: fontSize
+		};
+	}
+
 	//
 	// Axis prototype
 	//
 
-	axisProto.init = function (chart, options) {
+	axisProto.init = function (chart, options, coll) {
 		// default behaviour
-		protoAxisInit.call(this, chart, options);
+		protoAxisInit.call(this, chart, options, coll);
 
 		if (typeof options === 'object' && options.categories) {
 			this.setupGroups(options);
@@ -185,7 +219,7 @@
 		for (var i = 0; i <= stats.depth; i++) {
 			var hasOptions = userAttr && userAttr[i - 1],
 				mergedCSS = hasOptions && userAttr[i - 1].style ? merge(css, userAttr[i - 1].style) : css;
-			this.groupFontHeights[i] = Math.round(this.chart.renderer.fontMetrics(mergedCSS ? mergedCSS.fontSize : 0).b * 0.3);
+			this.groupFontHeights[i] = Math.round(fontMetrics(mergedCSS ? mergedCSS.fontSize : 0).b * 0.3);
 		}
 	};
 
@@ -318,17 +352,17 @@
 		}
 		walk(this.categoriesTree, 'categories', function (group) {
 			var tick = group.tick;
-			
+
 			if (!tick) {
 				return false;
 			}
 			tick.label.destroy();
-			
+
 			each(tick, function (v, i) {
 				delete tick[i];
 			});
 			delete group.tick;
-			
+
 			return true;
 		});
 		this.labelsGrid = null;
@@ -376,13 +410,16 @@
 			),
 			category,
 			formatter;
-		
+
+		// Initialize topLabelSize on the axis
+		axis.topLabelSize = 0;
+
 		protoTickAddLabel.call(tick);
-		
+
 		if (!axis.categories || !(category = axis.categories[tick.pos])) {
 			return false;
 		}
-		
+
 		// set label text - but applied after formatter #46
 		if (tick.label) {
 			formatter = function (ctx) {
@@ -408,7 +445,7 @@
 			// update with new text length, since textSetter removes the size caches when text changes. #137
 			tick.label.textPxLength = tick.label.getBBox().width;
 		}
-		
+
 		// create elements for parent categories
 		if (axis.isGrouped && axis.options.labels.enabled) {
 			tick.addGroupedLabels(category);
@@ -494,7 +531,7 @@
 	tickProto.render = function (index, old, opacity) {
 		protoTickRender.call(this, index, old, opacity);
 
-		var treeCat = this.axis.categories[this.pos];
+		var treeCat = this.axis.categories && this.axis.categories[this.pos];
 
 		if (!this.axis.isGrouped || !treeCat || this.pos > this.axis.max) {
 			return;
@@ -513,7 +550,7 @@
 			tickWidth = axis.tickWidth,
 			xy = tickPosition(tick, tickPos),
 			start = horiz ? xy.y : xy.x,
-			baseLine = axis.chart.renderer.fontMetrics(axis.options.labels.style ? axis.options.labels.style.fontSize : 0).b,
+			baseLine = fontMetrics(axis.options.labels.style ? axis.options.labels.style.fontSize : 0).b,
 			depth = 1,
 			reverseCrisp = ((horiz && xy.x === axis.pos + axis.len) || (!horiz && xy.y === axis.pos)) ? -1 : 0, // adjust grid lines for edges
 			gridAttrs,
@@ -553,18 +590,18 @@
 
 		while (group.parent) {
 			group = group.parent;
-			
+
 			var fix = fixOffset(treeCat),
 				userX = group.labelOffsets.x,
 				userY = group.labelOffsets.y;
-			
+
 			minPos = tickPosition(tick, mathMax(group.startAt - 1, min - 1));
 			maxPos = tickPosition(tick, mathMin(group.startAt + group.leaves - 1 - fix, max));
 			bBox = group.label.getBBox(true);
 			lvlSize = axis.groupSize(depth);
 			// check if on the edge to adjust
 			reverseCrisp = ((horiz && maxPos.x === axis.pos + axis.len) || (!horiz && maxPos.y === axis.pos)) ? -1 : 0;
-			
+
 			attrs = horiz ? {
 				x: (minPos.x + maxPos.x) / 2 + userX,
 				y: size + axis.groupFontHeights[depth] + lvlSize / 2 + userY / 2
@@ -572,7 +609,7 @@
 				x: size + lvlSize / 2 + userX,
 				y: (minPos.y + maxPos.y - bBox.height) / 2 + baseLine + userY
 			};
-			
+
 			if (!isNaN(attrs.x) && !isNaN(attrs.y)) {
 				group.label.attr(attrs);
 
@@ -605,21 +642,28 @@
 	tickProto.getLabelSize = function () {
 		if (this.axis.isGrouped === true) {
 			// #72, getBBox might need recalculating when chart is tall
-			var size = protoTickGetLabelSize.call(this) + 10,
-				topLabelSize = this.axis.labelsSizes[0];
-			if (topLabelSize < size) {
+			var size = protoTickGetLabelSize.call(this) + 10;
+			if (this.axis.topLabelSize < size) {
+				this.axis.topLabelSize = this.axis.labelsSizes[0];
 				this.axis.labelsSizes[0] = size;
 			}
 			return sum(this.axis.labelsSizes);
 		}
 		return protoTickGetLabelSize.call(this);
 	};
-	
+
 	// Since datasorting is not supported by the plugin,
 	// override replaceMovedLabel method, #146.
 	HC.wrap(HC.Tick.prototype, 'replaceMovedLabel', function (proceed) {
 		if (!this.axis.isGrouped) {
 			proceed.apply(this, Array.prototype.slice.call(arguments, 1));
+		} else {
+			// Get rid of unnecessary duplicated label, #222
+			var movedLabel = this.movedLabel;
+			if (movedLabel) {
+				movedLabel.destroy();
+				delete this.movedLabel;
+			}
 		}
 	});
 

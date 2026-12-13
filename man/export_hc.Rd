@@ -9,7 +9,8 @@ export_hc(hc, filename = NULL, as = "is", name = NULL)
 \arguments{
 \item{hc}{A \code{Highcharts object}.}
 
-\item{filename}{String of the exported file.}
+\item{filename}{Output path. A \code{.js} extension is appended unless the path
+already ends in \code{.js}, \code{.mjs} or \code{.cjs}.}
 
 \item{as}{String to define how to save the configuration options.
 One of 'is', 'container', 'variable'.}
@@ -28,7 +29,7 @@ fn <- "function(){
   alert('Category: ' + this.category);
 }"
 
-hc <- highcharts_demo() \%>\%
+hc <- highcharts_demo() |>
   hc_plotOptions(
     series = list(
       cursor = "pointer",
@@ -39,10 +40,10 @@ hc <- highcharts_demo() \%>\%
       )
     )
   )
-\dontrun{
-export_hc(hc, filename = "~/hc_is.js", as = "is")
-export_hc(hc, filename = "~/hc_vr.js", as = "variable", name = "objectname")
-export_hc(hc, filename = "~/hc_ct.js", as = "container", name = "#selectorid")
-}
+hc
+
+export_hc(hc, tempfile(fileext = ".js"), as = "is")
+export_hc(hc, tempfile(fileext = ".js"), as = "variable", name = "chartOptions")
+export_hc(hc, tempfile(fileext = ".js"), as = "container", name = "#chart")
 
 }

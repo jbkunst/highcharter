@@ -9,35 +9,47 @@ hc_scrollbar(hc, ...)
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
-\item{...}{Arguments defined in \url{https://api.highcharts.com/highstock/scrollbar}.}
+\item{...}{Options defined in \url{https://api.highcharts.com/highstock/scrollbar}.}
 }
 \description{
-The scrollbar is a means of panning over the X axis of a stock chart.
-Scrollbars can  also be applied to other types of axes.
-Another approach to scrollable charts is the chart.scrollablePlotArea option that
-is especially suitable for simpler cartesian charts on mobile.
-In styled mode, all the presentational options for the
-scrollbar are replaced by the classes .highcharts-scrollbar-thumb,
-.highcharts-scrollbar-arrow, .highcharts-scrollbar-button,
-.highcharts-scrollbar-rifles and .highcharts-scrollbar-track.
+The scrollbar is a means of panning over the X axis of
+a stock chart. Scrollbars can also be applied to other types of axes.
+}
+\details{
+Another approach to scrollable charts is the chart.scrollablePlotArea
+option that is especially suitable for simpler cartesian charts on
+mobile.
+
+In styled mode, all the presentational options for the scrollbar are
+replaced by the classes \code{.highcharts-scrollbar-thumb},
+\code{.highcharts-scrollbar-arrow}, \code{.highcharts-scrollbar-button},
+\code{.highcharts-scrollbar-rifles} and \code{.highcharts-scrollbar-track}.
 }
 \examples{
+# Daily SPY closing prices included with the package; no download needed.
+prices <- read.csv(system.file(
+  "extdata",
+  "spy-2025.csv",
+  package = "highcharter"
+))
+close <- xts::xts(prices$SPY.Close, order.by = as.Date(prices$date))
 
-highchart(type = "stock") \%>\%
-  hc_add_series(AirPassengers) \%>\%
-  hc_rangeSelector(selected = 4) \%>\%
+highchart(type = "stock") |>
+  hc_add_series(close, name = "SPY") |>
+  hc_title(text = "SPY daily closing prices in 2025") |>
+  hc_yAxis(title = list(text = "Price (USD)")) |>
+  hc_tooltip(valueDecimals = 2, valuePrefix = "$") |>
+  hc_rangeSelector(selected = 0) |>
   hc_scrollbar(
-    barBackgroundColor = "gray",
+    height = 20,
+    minWidth = 24,
+    barBackgroundColor = "#31688E",
     barBorderRadius = 7,
     barBorderWidth = 0,
-    buttonBackgroundColor = "gray",
+    buttonBackgroundColor = "#E5F0F5",
     buttonBorderWidth = 0,
-    buttonArrowColor = "yellow",
-    buttonBorderRadius = 7,
-    rifleColor = "yellow",
-    trackBackgroundColor = "white",
-    trackBorderWidth = 1,
-    trackBorderColor = "silver",
-    trackBorderRadius = 7
+    buttonArrowColor = "#31688E",
+    trackBackgroundColor = "#F5FAFC",
+    trackBorderColor = "#D5E3E8"
   )
 }

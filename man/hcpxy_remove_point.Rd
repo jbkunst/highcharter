@@ -4,14 +4,14 @@
 \alias{hcpxy_remove_point}
 \title{Remove point to a series of a higchartProxy object}
 \usage{
-hcpxy_remove_point(proxy, id = NULL, i = NULL, redraw = TRUE)
+hcpxy_remove_point(proxy, series_id = NULL, point_index = NULL, redraw = TRUE)
 }
 \arguments{
 \item{proxy}{A \code{higchartProxy} object.}
 
-\item{id}{A character vector indicating the \code{id} of the series to update.}
+\item{series_id}{ID of the series containing the point.}
 
-\item{i}{The index of the point in the data array. Remember js is 0 based index.}
+\item{point_index}{Zero-based index of the point to remove.}
 
 \item{redraw}{Whether to redraw the chart after the point is added. When
 adding more than one point, it is highly recommended that the redraw option

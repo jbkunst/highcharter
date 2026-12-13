@@ -2,24 +2,26 @@
 % Please edit documentation in R/highcharts-api.R
 \name{hc_mapNavigation}
 \alias{hc_mapNavigation}
-\title{Mapnavigation options for highcharter objects}
+\title{mapNavigation options for highcharter objects}
 \usage{
 hc_mapNavigation(hc, ...)
 }
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
-\item{...}{Arguments defined in \url{https://api.highcharts.com/highmaps/mapNavigation}.}
+\item{...}{Options defined in \url{https://api.highcharts.com/highmaps/mapNavigation}.}
 }
 \description{
-Mapnavigation options for highcharter objects
+The \code{mapNavigation} option handles buttons for navigation in
+addition to \code{mousewheel} and \code{doubleclick} handlers for map zooming.
 }
 \examples{
-
-hcmap(download_map_data = TRUE) \%>\%
+# Explore a packaged map with buttons, without intercepting page scrolling.
+hcmap("jp", showInLegend = FALSE) |>
+  hc_title(text = "Explore Japan's prefectures") |>
   hc_mapNavigation(
     enabled = TRUE,
-    enableMouseWheelZoom = TRUE,
-    enableDoubleClickZoom = TRUE
+    enableMouseWheelZoom = FALSE,
+    buttonOptions = list(verticalAlign = "bottom")
   )
 }

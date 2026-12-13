@@ -26,13 +26,13 @@ div:has(#play-controls) {
 }
 
 #play-pause-button {
-    color: #666666;
+    color: inherit;
     width: 30px;
     height: 30px;
     text-align: center;
     font-size: 15px;
     cursor: pointer;
-    border: 1px solid silver;
+    border: 1px solid currentColor;
     border-radius: 3px;
     background: #f8f8f8;
 }
@@ -43,6 +43,6 @@ div:has(#play-controls) {
 }
 
 #play-output {
-    color: #666666;
-    font-family: Arial, Helvetica, sans-serif;
+    color: inherit;
+    font-family: inherit;
 }

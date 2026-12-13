@@ -9,84 +9,37 @@ hc_pane(hc, ...)
 \arguments{
 \item{hc}{A \code{highchart} \code{htmlwidget} object.}
 
-\item{...}{Arguments defined in \url{https://api.highcharts.com/highcharts/pane}.}
+\item{...}{Options defined in \url{https://api.highcharts.com/highcharts/pane}.}
 }
 \description{
-The pane serves as a container for axes and backgrounds for circular
-gauges and polar charts.
+The pane serves as a container for axes and backgrounds for
+circular gauges and polar charts.
+}
+\details{
+When used in \code{Highcharts.setOptions} for theming, the pane must be a
+single object, otherwise arrays are supported.
 }
 \examples{
-
-highchart() \%>\%
-  hc_chart(
-    type = "gauge",
-    plotBackgroundColor = NULL,
-    plotBackgroundImage = NULL,
-    plotBorderWidth = 0,
-    plotShadow = FALSE
-  ) \%>\%
-  hc_title(
-    text = "Speedometer"
-  ) \%>\%
+# A half-circle leaves room below the dial for the value and units.
+highchart() |>
+  hc_chart(type = "gauge") |>
+  hc_title(text = "Storage used") |>
   hc_pane(
-    startAngle = -150,
-    endAngle = 150,
-    background = list(list(
-      backgroundColor = list(
-        linearGradient = list(x1 = 0, y1 = 0, x2 = 0, y2 = 1),
-        stops = list(
-          list(0, "#FFF"),
-          list(1, "#333")
-        )
-      ),
-      borderWidth = 0,
-      outerRadius = "109\%"
-    ), list(
-      backgroundColor = list(
-        linearGradient = list(x1 = 0, y1 = 0, x2 = 0, y2 = 1),
-        stops = list(
-          list(0, "#333"),
-          list(1, "#FFF")
-        )
-      ),
-      borderWidth = 1,
-      outerRadius = "107\%"
-    ), list(
-      # default background
-    ), list(
-      backgroundColor = "#DDD",
-      borderWidth = 0,
-      outerRadius = "105\%",
-      innerRadius = "103\%"
-    ))
-  ) \%>\%
-  hc_add_series(
-    data = list(80), name = "speed", tooltip = list(valueSuffix = " km/h")
-  ) \%>\%
+    startAngle = -90,
+    endAngle = 90,
+    center = c("50\%", "75\%"),
+    size = "110\%"
+  ) |>
   hc_yAxis(
     min = 0,
-    max = 200,
-    minorTickInterval = "auto",
-    minorTickWidth = 1,
-    minorTickLength = 10,
-    minorTickPosition = "inside",
-    minorTickColor = "#666",
-    tickPixelInterval = 30,
-    tickWidth = 2,
-    tickPosition = "inside",
-    tickLength = 10,
-    tickColor = "#666",
-    labels = list(
-      step = 2,
-      rotation = "auto"
-    ),
-    title = list(
-      text = "km/h"
-    ),
+    max = 100,
+    tickInterval = 25,
+    title = list(text = "\% used"),
     plotBands = list(
-      list(from = 0, to = 120, color = "#55BF3B"),
-      list(from = 120, to = 160, color = "#DDDF0D"),
-      list(from = 160, to = 200, color = "#DF5353")
+      list(from = 0, to = 70, color = "#009E73"),
+      list(from = 70, to = 90, color = "#E69F00"),
+      list(from = 90, to = 100, color = "#D55E00")
     )
-  )
+  ) |>
+  hc_add_series(name = "Storage", data = 72, tooltip = list(valueSuffix = "\%"))
 }
