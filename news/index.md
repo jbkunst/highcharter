@@ -1,33 +1,13 @@
 # Changelog
 
-## highcharter (development version)
+## highcharter 13.1.0
 
-Bundled Highcharts JS: 12.6.2.
-
-- Export menu buttons now have a transparent background at rest. On
-  pages with Bootstrap 5 variables, including bslib Shiny apps, their
-  icons and hover/open backgrounds follow the page’s light or dark mode.
-  Explicit Highcharts button styles still take precedence.
-
-- [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
-  links tooltips, crosshairs, X zoom and legend visibility across
-  widgets in HTML documents, including separate Quarto chunks.
-
-- Cluster dendrograms use a native treegraph with rectangular branches
-  at the observed merge heights. Set `link$type` to change the branch
-  shape.
-
-### New features
-
-- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
-  accepts `type = "treegraph"` for cluster trees to use a native layout
-  by tree depth, and `type = "networkgraph"` for igraph networks to
-  arrange nodes in the browser. Existing layouts remain the defaults.
+Bundled Highcharts JS: 13.1.1.
 
 ### Upgrading from CRAN 0.9.5
 
 - CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to
-  Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 12.6.2.
+  Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 13.1.1.
 - highcharter now requires R 4.1 or later. New code can use the base R
   pipe `|>`. Packages that import `%>%` from highcharter should import
   it from magrittr instead.
@@ -43,6 +23,16 @@ Bundled Highcharts JS: 12.6.2.
   helpers.
 
 ### Breaking changes
+
+- Highcharts v13 changes the default appearance and automatic sizing of
+  gauges and polar panes, and the spacing of data labels. Solid-gauge
+  numeric `radius` and `innerRadius` values now mean pixels.
+
+- Highcharts now wraps `useHTML` content in a `div` instead of a `span`.
+  Existing R functions and `useHTML = TRUE` options are unchanged.
+
+- Highcharts removed `StackItemObject.isNegative` in v13.1. See the
+  migration guide below for custom JavaScript formatters and styling.
 
 - With an empty mapping,
   [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) and
@@ -201,6 +191,15 @@ Bundled Highcharts JS: 12.6.2.
 
 ### New features
 
+- [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
+  links tooltips, crosshairs, X zoom and legend visibility across
+  widgets in HTML documents, including separate Quarto chunks.
+
+- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
+  accepts `type = "treegraph"` for cluster trees to use a native layout
+  by tree depth, and `type = "networkgraph"` for igraph networks to
+  arrange nodes in the browser. Existing layouts remain the defaults.
+
 - [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) draws
   the counterfactual prediction, pointwise effect and cumulative effect
   from a `CausalImpact` fit with posterior intervals and a marker at the
@@ -309,6 +308,21 @@ Bundled Highcharts JS: 12.6.2.
   ends (`x` and `x2`).
 
 ### Changes
+
+- Updated the shared Charts, Stock, Maps and Gantt bundle from
+  Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators,
+  toolbar and assets. The separate data-sorting module introduced in v13
+  is included in the shared bundle, so `dataSorting` remains available
+  to all widgets.
+
+- Export menu buttons now have a transparent background at rest. On
+  pages with Bootstrap 5 variables, including bslib Shiny apps, their
+  icons and hover/open backgrounds follow the page’s light or dark mode.
+  Explicit Highcharts button styles still take precedence.
+
+- Cluster dendrograms use a native treegraph with rectangular branches
+  at the observed merge heights. Set `link$type` to change the branch
+  shape.
 
 - Data-frame charts and empirical distributions use the Highcharts
   legend default. A single standalone line, column or scatter series now
@@ -564,6 +578,24 @@ Bundled Highcharts JS: 12.6.2.
   requires tidyr.
 
 ### Migration guide
+
+#### Highcharts JS 13
+
+For solid gauges, use percentage strings such as `radius = "100%"` and
+`innerRadius = "60%"` to preserve relative sizes. Set `pane.innerSize`
+explicitly when the arc must match an existing pane background. To
+retain the previous gauge design, see Highcharts’ [v12 pane
+compatibility
+example](https://www.highcharts.com/samples/highcharts/pane/v12-design-compatibility).
+
+Update CSS targeting the old `useHTML` wrapper from `span` to `div`. Use
+`dataLabels.distance` for spacing between labels and points. In custom
+stack-label formatters, replace `this.isNegative` with `this.total < 0`.
+See the upstream [v13.0
+notes](https://changelog.highcharts.com/highcharts/13.0.0/) and [v13.1
+notes](https://changelog.highcharts.com/highcharts/13.1.0/).
+
+#### R calls
 
 The first column includes calls exported by CRAN 0.9.5. Some of these
 were already deprecated in that version.

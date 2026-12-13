@@ -762,6 +762,7 @@ chart <- highchart() |>
   hc_pane(
     startAngle = -90,
     endAngle = 90,
+    innerSize = "60%",
     background = list(
       outerRadius = '100%',
       innerRadius = '60%',
