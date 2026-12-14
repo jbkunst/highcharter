@@ -18,12 +18,12 @@ Source:
 [`DESCRIPTION`](https://github.com/jbkunst/highcharter/blob/main/DESCRIPTION)
 
 Kunst J (2026). *highcharter: A Wrapper for the 'Highcharts' Library*. R
-package version 13.1.0, <https://jkunst.com/highcharter/>.
+package version 0.13.1.0, <https://jkunst.com/highcharter/>.
 
     @Manual{,
       title = {highcharter: A Wrapper for the 'Highcharts' Library},
       author = {Joshua Kunst},
       year = {2026},
-      note = {R package version 13.1.0},
+      note = {R package version 0.13.1.0},
       url = {https://jkunst.com/highcharter/},
     }
