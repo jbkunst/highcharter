@@ -2,8 +2,10 @@
 
 Follow the [mAI principles](https://github.com/jbkunst/mai-principles).
 
-Read the [development guide](dev/readme.md) when working on maintenance scripts,
-examples or the website. It describes each `dev/` directory and the build steps.
+Before making any changes, read the [development guide](dev/readme.md) and
+follow the sections relevant to the task. This is required for package and
+Highcharts updates as well as maintenance scripts, examples and the website.
+The guide covers versioning, NEWS, each `dev/` directory and the build steps.
 
 - Start with the smallest end-to-end example. Reuse the R helpers, htmlwidgets and the bundled Highcharts modules before introducing another dependency.
 - When an `hchart()` method draws multiple lines that can be compared at the
@@ -40,6 +42,20 @@ commercial and personal/educational terms in the README and package help.
 Preserve upstream copyright and license notices when rebuilding the bundles.
 
 ## Highcharts updates
+
+Keep the R package and JavaScript library versions distinct:
+
+- **highcharter (R): `0.MAJOR.MINOR.REVISION`. Always retain the leading `0`**
+  in `DESCRIPTION` and the `NEWS.md` release heading. For example, `0.13.1.0`.
+- **Highcharts JS: `MAJOR.MINOR.PATCH`, without highcharter's leading `0`.**
+  Record its exact version in the npm manifests, widget dependencies and the
+  `Bundled Highcharts JS` line in NEWS. For example, `13.1.1`.
+- Take `MAJOR.MINOR` from Highcharts JS. The R revision is independent of the
+  JavaScript patch; start it at zero when adopting a new `MAJOR.MINOR` line.
+- In NEWS for `0.13.1.0`, clarify that the existing highcharter migration
+  guide from the `0.12.6.x` line remains valid. Describe Highcharts JS 13
+  adjustments as compatibility notes; this bundle update introduces no
+  additional R API migration.
 
 Follow the [package versioning rule and NEWS format](dev/readme.md#package-versioning) when preparing a highcharter release.
 Use the [bundle update instructions](dev/readme.md#update-highcharts) when adopting a Highcharts release.
