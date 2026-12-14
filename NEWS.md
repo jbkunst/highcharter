@@ -20,6 +20,13 @@ for adjustments to the JavaScript library.
   [Highcharts JS 13 compatibility notes](#highcharts-js-13) for custom
   JavaScript formatters and styling.
 
+## New features
+
+* The opt-in `datawrapper` theme adds an editorial style with inside-left
+  y-axis labels, a quiet horizontal grid and the bundled Roboto font. Its
+  colors are inspired by a reference chart, not an official Datawrapper
+  palette. Chart-specific scales, stacking and labels remain explicit options.
+
 ## Changes
 
 ### Highcharts JS

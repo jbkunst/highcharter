@@ -203,9 +203,11 @@ read those variables without rerunning `renderHighchart()` or replacing the
 charts: their data, zoom and legend state remain in place. `bs_theme()` supplies
 the values, whether you configure them in R or through `_brand.yml`.
 
-Switch app themes below to see the same charts inherit different colors and
-typefaces. The [Shiny walkthrough](shiny.html#themes-with-bslib) explains the
-demo's controls and connected views.
+Compare monthly temperatures from `city_weather`, then switch
+app themes to see the same charts inherit different colors and typefaces.
+The [Shiny walkthrough](shiny.html#themes-with-bslib) explains the demo's
+controls and connected views. Its [value box recipe](shiny.html#value-boxes-with-sparklines)
+shows how to recreate the summary and sparkline.
 [Open App themes in a new tab](https://jkunst.com/highcharter/live/theme/index.html){target="_blank" rel="noopener"}.
 
 ```{asis, echo=identical(Sys.getenv("IN_PKGDOWN"), "true")}
@@ -261,10 +263,23 @@ precedence over the compact preset.
 
 ## The collection
 
-Choose a preset below; every theme uses the same sales data.
+Choose a preset below; every theme uses the same sales data. The main presets
+come first, followed by the other adaptations and compact themes. The three
+presets taken from Highcharts close the collection.
 
 ```{r gallery, echo=FALSE}
-panels <- lapply(hc_themes(), function(name) {
+featured <- c(
+  "carbon",
+  "smpl",
+  "hcrt",
+  "tufte",
+  "datawrapper",
+  "economist",
+  "ft"
+)
+upstream <- c("darkunica", "gridlight", "sandsignika")
+collection <- c(featured, setdiff(hc_themes(), c(featured, upstream)), upstream)
+panels <- lapply(collection, function(name) {
   chart <- if (name %in% c("sparkline", "sparkline_vb")) {
     highchart(height = 85) |>
       hc_add_series(
@@ -290,6 +305,12 @@ The FT adaptation uses its web paper color and categorical line palette.
 Its separate bar palette applies to bars and columns with `colorByPoint = TRUE`.
 For several bar series, pass `hc_theme("ft")$plotOptions$bar$colors` to
 `hc_colors()`. The Economist adaptation uses dark and light blue as its first two series.
+It explicitly uses Arial; this is a historical approximation. The Economist's
+current typography is a custom [A2-TYPE design](https://a2-type.co.uk/custom),
+which is not bundled here. To try an offline condensed alternative with the
+existing assets, use
+`hc_theme("economist", chart = list(style = list(fontFamily = "Roboto Condensed")))`.
+This changes the text's proportions; it does not reproduce the proprietary face.
 Carbon uses IBM's categorical sequence and blue sequential scale for maps
 and heatmaps. The editorial presets are highcharter adaptations.
 [FT chart colors](https://ft-interactive.github.io/g-chartcolour/) ·
@@ -331,11 +352,80 @@ single-series sparkline examples. The white area in `sparkline_vb` is shown
 on a teal value-box background. The chalkboard, paper and sand textures
 are embedded in the widgets and work offline.
 
+## An editorial Datawrapper-inspired preset
+
+`hc_add_theme("datawrapper")` uses a white background, the packaged Latin
+Roboto font, a thin x-axis baseline and a quiet horizontal grid. The y-axis
+numbers sit inside the left of the panel, just above their own gridline
+(`align = "left"`, `x = 4`, `y = -4`, `reserveSpace = FALSE`). This also
+applies to a single chart at desktop widths.
+
+The petrol blue, red and orange are inspired by the reference
+[area chart](https://www.datawrapper.de/docs/how-to-create-an-area-chart).
+They are not an official universal Datawrapper palette. The preset leaves
+scales, stacking, missing observations, legends and annotations to the chart.
+
+The runnable recipe is installed at `examples/themes/datawrapper.R`.
+These views use the same real data, series color, range and dimensions to
+compare `smpl` with `datawrapper`:
+
+```{r datawrapper-source, include=FALSE}
+knitr::read_chunk(system.file(
+  "examples",
+  "themes",
+  "datawrapper.R",
+  package = "highcharter",
+  mustWork = TRUE
+))
+```
+
+```{r datawrapper-line}
+```
+
+```{r datawrapper-line-preview, echo=FALSE}
+bslib::navset_pill(
+  bslib::nav_panel("smpl", datawrapper_before),
+  bslib::nav_panel("datawrapper", datawrapper_line)
+)
+```
+
+The stacked-area example uses the three distinct occupant groups in
+`datasets::Seatbelts`, restricted to 1979–1984. A zero baseline, opaque fills
+and thin white separators belong to this example. Dark direct labels work
+on all three fills at wider sizes; a narrow chart uses the legend instead.
+The small amount of left x-axis padding keeps the filled areas clear of the
+inside y-axis labels without changing the ticks or the observations.
+
+```{r datawrapper-area}
+```
+
+```{r datawrapper-area-preview, echo=FALSE}
+datawrapper_area
+```
+
+### Right-hand axes and horizontal bars
+
+The inside-left placement is intended for a vertical left y-axis. For a
+right-hand axis or an inverted bar chart, clear its three position options
+and reserve space for the usual outward labels. Explicit chart options
+override the preset:
+
+```{r datawrapper-axis-override, eval=FALSE}
+datawrapper_line |>
+  hc_yAxis(
+    opposite = TRUE,
+    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
+  )
+```
+
+For a bar chart use the same `labels` override without `opposite = TRUE`.
+Highcharts then chooses the alignment and distance for the horizontal axis.
+
 ## Migrate an existing script
 
 Replace `hc_theme_ft()` with `hc_theme("ft")`. A previous call to
 `options(highcharter.theme = hc_theme_ft())` becomes `hc_set_theme("ft")`.
-The collection contains 28 presets, including `db` (Dotabuff), `ffx`
+The collection contains `r length(hc_themes())` presets, including `db` (Dotabuff), `ffx`
 (Firefox), `elementary` (elementary OS) and `google` (Google Books Ngram
 Viewer). To reproduce the former `tufte2` style on a column chart, add an
 x-axis baseline and draw white gridlines over the columns.

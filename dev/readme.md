@@ -518,6 +518,17 @@ Run `testthat::test_local(filter = "themes")` and render `vignettes/themes.Rmd`
 to compare charts. After installing the package, render
 `Rscript tests/browser/themes.R /tmp/themes.html` and open the result to check
 axis placement for a preset, an explicit override and a neighboring chart.
+The same page renders the `datawrapper` recipe from
+`inst/examples/themes/datawrapper.R` at 760 and 360 pixels and writes a separate
+`datawrapper-preview.html` beside the test page. Check the top tick, the first
+data segment, source captions and tooltips at both widths. The line comparison
+keeps the same data, color, scale and size. The area example reserves a small
+strip before the first observation so the inside labels remain on white.
+The theme itself does not set data padding or stacking. Right axes and inverted
+bars use the documented label override instead of a global callback. A passing
+page sets both `data-status` and `data-datawrapper-test` to `passed`.
+The preset reuses the existing Roboto Latin files and license; no new font
+assets or monospace companion are needed.
 For the Bootstrap integration, use the Shiny example in the vignette and
 switch between its four app themes.
 
@@ -531,22 +542,27 @@ shiny::runApp("inst/examples/theme", launch.browser = TRUE)
 ```
 
 Choose Solarized, Dark, Modern or Editorial to change the app's colors and font.
-The slider, checkbox, primary action button, Scenario value box and first line
-use the same accent; the reference series keeps its existing palette color. Controls
-sit in the sidebar. Two equal-width value boxes sit above the daily line chart
-and series-total bars, forming a two-by-two layout. Each value box has an area
-sparkline at the bottom containing only its corresponding series ID.
-Both totals cover the same 80 days, starting with a 25% growth scenario.
-The areas show daily values without axes and share hover and X zoom with the
-daily chart through `hc_connect()`. All four views share matching legend IDs.
-Scenario uses its value box's text color for contrast; Reference uses the
-existing second palette color. Both tooltips reuse `sparkline_vb`, with their
-outlines following the respective box backgrounds. Dark uses a muted orange
-primary. Keep the sparkline preset explanation immediately after the Shiny
-theme section in the Themes article.
-Apply the slider's growth scenario with the button; Shiny proxies update only
-the scenario series, with animation controlled by the checkbox, and the value
-box shows its total across all 80 days. The first three app themes use
+The demo summarizes the packaged `city_weather` ERA5 data into twelve monthly
+averages per city, starting with Santiago and Tokyo. Two equal-width value
+boxes with monthly sparklines sit above one comparison line chart. The boxes'
+annual means are calculated from the original daily values, so months retain
+their correct weights. Keep the app to monthly detail.
+
+Each city selector updates only its matching line and sparkline through Shiny
+proxies, with a 400 ms transition. Keep the observers separate: redrawing an
+unchanged series after updating the other can interrupt its animation. Chart
+redraws use the same duration so axis changes animate too.
+The three charts share hover and legend state through `hc_connect()`, using
+stable `primary` and `comparison` IDs. Both sparklines use a common temperature
+range. The primary sparkline inherits its box's contrasting text color; the
+comparison uses the second palette color. Both borrow the `sparkline_vb`
+tooltip with outlines matching their backgrounds. Set `pointPlacement = "on"`
+on the area series to remove categorical end padding and fill the box's width.
+The Shiny article has a
+separate Value boxes with sparklines recipe explaining this design. Keep the
+sparkline preset explanation immediately after the Shiny section in Themes.
+
+Dark uses a muted orange primary. The first three app themes use
 sans-serif fonts: system fonts for Solarized and
 Dark, and the packaged Raleway font for Modern. Editorial combines a white
 background and neutral colors with the packaged Cardo font. Both Latin font
@@ -554,7 +570,7 @@ subsets and their licenses are reused, so all four work without downloading font
 
 Theme changes call `session$setCurrentTheme()` only. Keep them out of the chart
 render expressions: Bootstrap's CSS variables update the existing widgets,
-preserving their data, zoom and legend state. A `bs_theme(brand = TRUE)` object
+preserving their data and legend state. A `bs_theme(brand = TRUE)` object
 can supply the same values from `_brand.yml`. The Themes and Shiny articles
 and the Shiny gallery use this installed app; do not keep a separate sandbox copy.
 

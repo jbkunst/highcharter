@@ -1,0 +1,75 @@
+# Editorial adaptation, not an official Datawrapper theme or universal palette.
+# Colors follow the reference chart: https://www.datawrapper.de/docs/how-to-create-an-area-chart
+# Reuses highcharter's bundled Latin Roboto font for offline charts.
+colors: ['#4D869B', '#D35353', '#FAA73D', '#737B85', '#9C9C9C', '#C7C7C7']
+chart:
+  backgroundColor: '#FFFFFF'
+  borderWidth: 0
+  plotBorderWidth: 0
+  style:
+    fontFamily: Roboto
+    color: '#1A1A1A'
+title:
+  align: left
+  margin: 22
+  style:
+    fontSize: 20px
+    fontWeight: '700'
+    color: '#1A1A1A'
+subtitle:
+  align: left
+  style:
+    fontSize: 13px
+    fontWeight: normal
+    color: '#555555'
+caption:
+  align: left
+  style:
+    fontSize: 11px
+    color: '#666666'
+xAxis:
+  gridLineWidth: 0
+  lineWidth: 1
+  lineColor: '#737373'
+  tickWidth: 0
+  tickLength: 0
+  labels:
+    style:
+      color: '#626262'
+      fontSize: 11px
+      fontWeight: normal
+yAxis:
+  lineWidth: 0
+  tickWidth: 0
+  tickLength: 0
+  gridLineWidth: 1
+  gridLineColor: '#E8E8E8'
+  labels:
+    align: left
+    x: 4
+    'y': -4
+    reserveSpace: false
+    style:
+      color: '#707070'
+      fontSize: 11px
+      fontWeight: normal
+legend:
+  align: left
+  itemStyle:
+    color: '#333333'
+    fontWeight: normal
+tooltip:
+  backgroundColor: '#FFFFFF'
+  borderColor: '#D6D6D6'
+  borderRadius: 3
+  shadow: false
+  style:
+    color: '#1A1A1A'
+plotOptions:
+  line:
+    lineWidth: 2
+    marker:
+      enabled: false
+  area:
+    marker:
+      enabled: false

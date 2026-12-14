@@ -11,6 +11,7 @@ test_that("the packaged presets produce themes for widgets", {
       "chalk",
       "cloudscape",
       "darkunica",
+      "datawrapper",
       "db",
       "economist",
       "elementary",
@@ -57,6 +58,26 @@ test_that("the packaged presets produce themes for widgets", {
     hc_theme("flat")$xAxis$gridLineDashStyle
   )
   expect_s3_class(hc_theme("sparkline")$tooltip$positioner, "JS_EVAL")
+})
+
+test_that("the datawrapper preset is opt-in and reuses the packaged Roboto font", {
+  previous <- getOption("highcharter.theme")
+  chart <- highchart() |>
+    hc_yAxis(min = -20, labels = list(align = "right", x = -12, y = 3)) |>
+    hc_add_theme("datawrapper")
+  expect_identical(getOption("highcharter.theme"), previous)
+  expect_identical(chart$x$hc_opts$yAxis$min, -20)
+  expect_identical(chart$x$hc_opts$yAxis$labels$x, -12)
+  expect_identical(chart$x$theme$yAxis$labels$y, -4L)
+  expect_null(chart$x$theme$yAxis$min)
+  expect_null(chart$x$theme$plotOptions$area$stacking)
+  expect_null(chart$x$theme$plotOptions$series$connectNulls)
+  expect_null(chart$x$theme$legend$enabled)
+  expect_true(any(vapply(
+    chart$dependencies,
+    function(dependency) dependency$name == "highcharter-font-roboto",
+    logical(1)
+  )))
 })
 
 test_that("textured presets embed the original files in the widget", {

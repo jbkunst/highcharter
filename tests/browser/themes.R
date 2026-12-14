@@ -2,6 +2,8 @@
 library(highcharter)
 library(htmltools)
 
+destination <- commandArgs(trailingOnly = TRUE)[[1]]
+
 hc_set_theme("bloom")
 series <- list(list(data = c(1, 3, 2)))
 charts <- tagList(
@@ -32,6 +34,65 @@ charts <- tagList(
     )
   })
 )
+
+# Read the same real-data recipe used by the Themes article.
+examples <- new.env(parent = globalenv())
+sys.source(
+  system.file("examples", "themes", "datawrapper.R", package = "highcharter"),
+  envir = examples
+)
+right_axis <- examples$datawrapper_line |>
+  hc_yAxis(
+    opposite = TRUE,
+    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
+  )
+occupants <- aggregate(casualties ~ occupants, examples$seatbelts, sum)
+inverted_bars <- hchart(occupants, "bar", hcaes(occupants, casualties)) |>
+  hc_add_theme("datawrapper") |>
+  hc_title(text = "Road casualties by seat") |>
+  hc_subtitle(text = "People killed or seriously injured · 1979–1984 total") |>
+  hc_xAxis(title = list(text = "")) |>
+  hc_yAxis(
+    title = list(text = ""),
+    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
+  ) |>
+  hc_size(height = 360) |>
+  hc_legend(enabled = FALSE)
+
+variants <- c(
+  examples$datawrapper_examples,
+  list(right = right_axis, bars = inverted_bars)
+)
+previews <- list()
+axis_cases <- list()
+for (width in c(760, 360)) {
+  for (name in names(variants)) {
+    chart <- variants[[name]]
+    chart$elementId <- paste0("dw-", name, "-", width)
+    panel <- tags$section(
+      style = paste0("width:", width, "px; max-width:100%; margin-bottom:24px"),
+      tags$h2(paste(name, "—", width, "px")),
+      chart
+    )
+    if (name %in% c("right", "bars")) {
+      axis_cases <- tagList(axis_cases, panel)
+    } else {
+      previews <- tagList(previews, panel)
+    }
+  }
+}
+explicit <- highchart(theme = "datawrapper", elementId = "dw-explicit") |>
+  hc_add_series(data = c(-5, 6, 2)) |>
+  hc_xAxis(gridLineWidth = 1) |>
+  hc_yAxis(
+    min = -10,
+    max = 10,
+    gridLineColor = "#AABBCC",
+    labels = list(align = "right", x = -12, y = 3, reserveSpace = TRUE)
+  )
+neighbor <- highchart(theme = "smpl", elementId = "dw-neighbor") |>
+  hc_add_series(data = c(1, 3, 2))
+
 checks <- tags$script(HTML(
   "
 window.addEventListener('load', function() {
@@ -54,4 +115,138 @@ window.addEventListener('load', function() {
 });
 "
 ))
-save_html(tagList(charts, checks), commandArgs(trailingOnly = TRUE)[[1]])
+
+datawrapper_checks <- tags$script(HTML(
+  "
+window.addEventListener('load', async function() {
+  try {
+    await document.fonts.ready;
+    const chart = id => HighcharterWidget.getChart(id);
+    const assert = (condition, message) => {
+      if (!condition) throw new Error(message);
+    };
+    for (const width of [760, 360]) {
+      for (const name of ['datawrapper', 'area']) {
+        const c = chart('dw-' + name + '-' + width);
+        const axis = c.yAxis[0];
+        assert(c.chartWidth === width, name + ': incorrect preview width');
+        assert(axis.options.labels.x === 4 && axis.options.labels.y === -4,
+          name + ': incorrect inside label offsets');
+        for (const position of axis.tickPositions) {
+          const tick = axis.ticks[position];
+          if (!tick.label || !tick.gridLine) continue;
+          const label = tick.label.element.getBoundingClientRect();
+          const grid = tick.gridLine.element.getBoundingClientRect();
+          const box = c.renderTo.getBoundingClientRect();
+          assert(label.top >= box.top && label.right <= box.right,
+            name + ': clipped axis label');
+          const subtitle = c.subtitle.element.getBoundingClientRect();
+          assert(label.top >= subtitle.bottom + 2,
+            name + ': the top tick must leave room below the subtitle');
+          assert(label.bottom <= grid.top && grid.top - label.bottom < 9,
+            name + ': the number must sit just above its own gridline');
+          if (name === 'area') {
+            const firstX = box.left + c.plotLeft + c.series[0].points[0].plotX;
+            assert(label.right + 4 < firstX,
+              'The filled area must not cover the inside axis labels');
+          } else {
+            assert(!c.series[0].points.some(point => {
+              const x = box.left + c.plotLeft + point.plotX;
+              const y = box.top + c.plotTop + point.plotY;
+              return x >= label.left - 2 && x <= label.right + 2 &&
+                y >= label.top - 2 && y <= label.bottom + 2;
+            }), 'The line must remain clear of the inside labels');
+          }
+        }
+        assert(c.xAxis[0].options.gridLineWidth === 0,
+          name + ': vertical grid should be absent');
+        assert(getComputedStyle(c.container).fontFamily.includes('Roboto'),
+          name + ': Roboto was not applied');
+        for (const index of [0, c.series[0].points.length - 1]) {
+          const points = c.series.map(series => series.points[index]);
+          c.tooltip.refresh(name === 'area' ? points : points[0]);
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const tooltip = c.tooltip.label.element.getBoundingClientRect();
+          const box = c.renderTo.getBoundingClientRect();
+          assert(tooltip.left >= box.left && tooltip.right <= box.right &&
+            tooltip.top >= box.top && tooltip.bottom <= box.bottom,
+            name + ': tooltip was clipped at an edge');
+          if (name === 'area') {
+            const table = c.tooltip.label.text.element;
+            assert(table.querySelectorAll('tr').length === 3,
+              'The shared tooltip must show all three occupant groups');
+          }
+          c.tooltip.hide(0);
+        }
+      }
+      const before = chart('dw-smpl-' + width);
+      const after = chart('dw-datawrapper-' + width);
+      assert(before.yAxis[0].min === after.yAxis[0].min &&
+        before.yAxis[0].max === after.yAxis[0].max &&
+        before.xAxis[0].min === after.xAxis[0].min &&
+        before.xAxis[0].max === after.xAxis[0].max &&
+        before.series[0].color === after.series[0].color,
+        'Line comparison must keep its range and series color');
+      assert(JSON.stringify(before.series[0].options.data) ===
+        JSON.stringify(after.series[0].options.data), 'Comparison data changed');
+      const right = chart('dw-right-' + width).yAxis[0];
+      const bars = chart('dw-bars-' + width).yAxis[0];
+      assert(right.side === 1 && right.labelAlign === 'left',
+        'Right-axis override should restore outward labels');
+      assert(bars.horiz && bars.labelAlign === 'center',
+        'Inverted bars should restore horizontal-axis labels');
+      for (const axis of [right, bars]) {
+        const box = axis.chart.renderTo.getBoundingClientRect();
+        for (const tick of Object.values(axis.ticks)) {
+          if (!tick.label) continue;
+          const label = tick.label.element.getBoundingClientRect();
+          assert(label.left >= box.left && label.right <= box.right &&
+            label.top >= box.top && label.bottom <= box.bottom,
+            'An outward axis label was clipped');
+        }
+      }
+      const area = chart('dw-area-' + width);
+      assert(area.legend.options.enabled === (width === 360),
+        'Only the narrow area example needs a legend');
+      if (width === 760) {
+        assert(area.series.every(series => series.labelBySeries),
+          'All three areas should have direct labels on the wide chart');
+      }
+    }
+    const explicit = chart('dw-explicit');
+    assert(explicit.yAxis[0].min === -10 &&
+      explicit.yAxis[0].options.labels.x === -12 &&
+      explicit.yAxis[0].options.gridLineColor === '#AABBCC' &&
+      explicit.xAxis[0].options.gridLineWidth === 1,
+      'Explicit chart options must override the preset');
+    assert(chart('dw-neighbor').xAxis[0].options.gridLineWidth === 1,
+      'The preset must not leak into the next chart');
+    document.body.dataset.datawrapperTest = 'passed';
+  } catch (error) {
+    document.body.dataset.datawrapperTest = 'failed';
+    document.body.dataset.datawrapperError = error.message;
+    throw error;
+  }
+});
+"
+))
+style <- tags$style(
+  "body { margin: 0; font-family: sans-serif; } h2 { margin: 12px; }"
+)
+save_html(
+  tagList(
+    style,
+    previews,
+    axis_cases,
+    explicit,
+    neighbor,
+    charts,
+    checks,
+    datawrapper_checks
+  ),
+  destination
+)
+save_html(
+  tagList(style, previews),
+  file.path(dirname(destination), "datawrapper-preview.html")
+)

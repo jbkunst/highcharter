@@ -34,82 +34,61 @@ app_themes <- list(
   )
 )
 
-baseline <- data.frame(day = 1:80)
-baseline$value <- round(
-  30 + 6 * sin(baseline$day / 6) + baseline$day * 0.12,
-  1
+# Summarize the packaged weather data once; every chart shows twelve months.
+weather <- aggregate(
+  temp_mean ~ city + month,
+  transform(city_weather, month = as.integer(format(date, "%m")) - 1L),
+  mean
 )
-# Simulated measurements vary slightly around the smooth baseline.
-set.seed(42)
-observations <- transform(
-  baseline,
-  value = round(value + rnorm(nrow(baseline), sd = 0.8), 1)
-)
-scenario_data <- function(growth) {
-  transform(baseline, value = round(value * (1 + growth / 100), 1))
+annual_means <- tapply(city_weather$temp_mean, city_weather$city, mean)
+cities <- sort(unique(weather$city))
+initial_cities <- c(primary = "Santiago", comparison = "Tokyo")
+city_data <- function(city) {
+  weather[weather$city == city, ]
 }
-totals_data <- function(data) {
-  data.frame(day = "All 80 days", value = sum(data$value))
-}
-initial_growth <- 25
-max_growth <- 50
-# Both sparklines keep the same scale as Scenario growth changes.
-sparkline_max <- max(observations$value, scenario_data(max_growth)$value)
+temperature_range <- range(weather$temp_mean)
 
-activity_chart <- function(scenario, reference, title, units, type = "line") {
+temperature_chart <- function(primary, comparison) {
   hchart(
-    scenario,
-    type = type,
-    mapping = hcaes(x = day, y = value),
-    id = "scenario",
-    name = "Scenario"
+    city_data(primary),
+    type = "line",
+    mapping = hcaes(x = month, y = temp_mean),
+    id = "primary",
+    name = primary
   ) |>
     hc_add_series(
-      reference,
-      type = type,
-      mapping = hcaes(x = day, y = value),
-      id = "reference",
-      name = "Reference"
+      city_data(comparison),
+      type = "line",
+      mapping = hcaes(x = month, y = temp_mean),
+      id = "comparison",
+      name = comparison
     ) |>
     hc_add_theme("bslib") |>
-    hc_chart(
-      animation = FALSE,
-      zooming = list(type = if (type == "line") "x" else NULL),
-      marginLeft = 65,
-      marginRight = 20
-    ) |>
+    hc_chart(animation = list(duration = 400)) |>
     hc_plotOptions(series = list(animation = FALSE)) |>
-    hc_title(text = title) |>
+    hc_title(text = "Monthly temperatures, 2025") |>
     hc_xAxis(
-      title = list(text = if (type == "line") "Day" else NULL),
-      crosshair = type == "line"
+      categories = month.abb,
+      title = list(text = NULL),
+      crosshair = TRUE
     ) |>
-    hc_yAxis(title = list(text = units)) |>
+    hc_yAxis(title = list(text = ""), labels = list(format = "{value} °C")) |>
     hc_tooltip(
       shared = TRUE,
       table = TRUE,
-      headerFormat = if (type == "line") {
-        "<small>Day {point.key}</small><table>"
-      } else {
-        "<small>{point.key}</small><table>"
-      },
-      # The table helper uses bold values; keep this demo's text regular.
+      headerFormat = "<small>{point.key}</small><table>",
       pointFormat = paste0(
         '<tr><td style="color: {series.color}; padding-right: 1rem">',
         '{series.name}</td><td style="text-align: right">',
-        "{point.y:.1f}</td></tr>"
+        "{point.y:.1f} °C</td></tr>"
       )
     ) |>
-    hc_connect(
-      "app-theme",
-      sync = if (type == "line") c("hover", "zoom", "legend") else "legend"
-    )
+    hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
 sparkline_chart <- function(
-  data,
+  city,
   id,
-  name,
   color = "currentColor",
   background = "var(--bs-body-bg)"
 ) {
@@ -118,32 +97,41 @@ sparkline_chart <- function(
     tooltip = hc_theme("sparkline_vb")$tooltip
   )
   hchart(
-    data,
+    city_data(city),
     type = "area",
-    mapping = hcaes(x = day, y = value),
+    mapping = hcaes(x = month, y = temp_mean),
     id = id,
-    name = name
+    name = city
   ) |>
     hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
     hc_colors(color) |>
-    hc_chart(backgroundColor = "transparent", zooming = list(type = "x")) |>
-    hc_xAxis(visible = FALSE) |>
-    hc_yAxis(visible = FALSE, min = 0, max = sparkline_max) |>
+    hc_chart(
+      backgroundColor = "transparent",
+      animation = list(duration = 400)
+    ) |>
+    hc_xAxis(categories = month.abb, visible = FALSE) |>
+    hc_yAxis(
+      visible = FALSE,
+      min = temperature_range[1],
+      max = temperature_range[2]
+    ) |>
     hc_plotOptions(
       area = list(
         marker = list(enabled = FALSE),
+        pointPlacement = "on",
         lineWidth = 1.5,
-        fillOpacity = 0.25
+        fillOpacity = 0.25,
+        threshold = NULL
       )
     ) |>
     hc_tooltip(
-      pointFormat = "Day {point.x}: {point.y:,.1f}",
+      pointFormat = "{point.category}: {point.y:.1f} °C",
       style = list(
         color = "currentColor",
         textOutline = paste("5px", background)
       )
     ) |>
-    hc_connect("app-theme", sync = c("hover", "zoom", "legend"))
+    hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
 ui <- page_sidebar(
@@ -166,20 +154,21 @@ ui <- page_sidebar(
       selectize = FALSE,
       width = "100%"
     ),
-    sliderInput(
-      "growth",
-      "Scenario growth",
-      min = 0,
-      max = max_growth,
-      value = initial_growth,
-      step = 1,
-      post = "%"
+    selectInput(
+      "city",
+      "City",
+      cities,
+      selected = initial_cities[["primary"]],
+      selectize = FALSE,
+      width = "100%"
     ),
-    checkboxInput("animate", "Animate updates", TRUE),
-    actionButton("apply", "Apply scenario", class = "btn-primary"),
-    p(
-      class = "small text-body-secondary",
-      "The controls, Scenario value box and series share the app's primary color."
+    selectInput(
+      "comparison",
+      "Compare with",
+      cities,
+      selected = initial_cities[["comparison"]],
+      selectize = FALSE,
+      width = "100%"
     )
   ),
   htmltools::htmlDependency(
@@ -198,132 +187,117 @@ ui <- page_sidebar(
   ),
   layout_columns(
     value_box(
-      title = span(class = "fw-normal", "Scenario total"),
+      title = span(
+        class = "fw-normal",
+        textOutput("primary_city", inline = TRUE)
+      ),
       value = span(
         class = "fw-normal",
-        textOutput("scenario_total", inline = TRUE)
+        textOutput("primary_mean", inline = TRUE)
       ),
-      p(class = "fw-normal", "Across all 80 days"),
-      showcase = highchartOutput("scenario_sparkline", height = "70px"),
+      p(class = "fw-normal", "Mean temperature in 2025"),
+      showcase = highchartOutput("primary_sparkline", height = "70px"),
       showcase_layout = showcase_bottom(height = "70px", max_height = "70px"),
       theme = "primary",
       height = "210px",
       fill = FALSE,
-      id = "scenario_box"
+      id = "primary_box"
     ),
     value_box(
-      title = span(class = "fw-normal", "Reference total"),
-      value = span(
-        id = "reference_total",
+      title = span(
         class = "fw-normal",
-        format(
-          sum(observations$value),
-          big.mark = ",",
-          nsmall = 1,
-          trim = TRUE
-        )
+        textOutput("comparison_city", inline = TRUE)
       ),
-      p(class = "fw-normal", "Baseline across all 80 days"),
-      showcase = highchartOutput("reference_sparkline", height = "70px"),
+      value = span(
+        class = "fw-normal",
+        textOutput("comparison_mean", inline = TRUE)
+      ),
+      p(class = "fw-normal", "Mean temperature in 2025"),
+      showcase = highchartOutput("comparison_sparkline", height = "70px"),
       showcase_layout = showcase_bottom(height = "70px", max_height = "70px"),
       height = "210px",
       fill = FALSE,
-      id = "reference_box"
+      id = "comparison_box"
     ),
     col_widths = c(6, 6),
     class = "mb-4"
   ),
-  layout_columns(
-    card(highchartOutput("daily", height = "350px")),
-    card(highchartOutput("total", height = "350px")),
-    col_widths = c(6, 6)
+  card(highchartOutput("monthly", height = "350px")),
+  p(
+    class = "small text-body-secondary mt-3",
+    "Source: ",
+    a(
+      href = "https://open-meteo.com/en/docs/historical-weather-api",
+      "Open-Meteo"
+    ),
+    " / ERA5, 2025."
   )
 )
 
 server <- function(input, output, session) {
-  # Only Bootstrap CSS changes. No renderHighchart() depends on the theme.
-  # A theme built with bs_theme(brand = TRUE) can be supplied here too.
+  # Bootstrap CSS updates the existing charts when only the app theme changes.
   observeEvent(
     input$theme,
     session$setCurrentTheme(app_themes[[input$theme]]),
     ignoreInit = TRUE
   )
 
-  output$daily <- renderHighchart({
-    activity_chart(
-      scenario_data(initial_growth),
-      observations,
-      "Daily activity",
-      "Activity"
+  output$monthly <- renderHighchart({
+    temperature_chart(
+      initial_cities[["primary"]],
+      initial_cities[["comparison"]]
     )
   })
-  output$total <- renderHighchart({
-    activity_chart(
-      totals_data(scenario_data(initial_growth)),
-      totals_data(observations),
-      "Total by series",
-      "Total activity",
-      type = "bar"
-    )
-  })
-  output$scenario_sparkline <- renderHighchart({
+  output$primary_sparkline <- renderHighchart({
     sparkline_chart(
-      scenario_data(initial_growth),
-      id = "scenario",
-      name = "Scenario",
-      # Inherit the value box's contrasting text on its primary background.
+      initial_cities[["primary"]],
+      id = "primary",
       background = "var(--bs-primary)"
     )
   })
-  output$reference_sparkline <- renderHighchart({
+  output$comparison_sparkline <- renderHighchart({
     sparkline_chart(
-      observations,
-      id = "reference",
-      name = "Reference",
+      initial_cities[["comparison"]],
+      id = "comparison",
       color = hc_theme("bslib")$colors[[2L]]
     )
   })
 
-  applied_growth <- reactiveVal(initial_growth)
-  observeEvent(input$apply, {
-    scenario <- scenario_data(input$growth)
-    animation <- if (isTRUE(input$animate)) list(duration = 400) else FALSE
-    highchartProxy("daily", session) |>
-      hcpxy_set_data(
-        "line",
-        scenario,
-        hcaes(x = day, y = value),
-        id = "scenario",
-        redraw = TRUE,
-        animation = animation
-      )
-    highchartProxy("total", session) |>
-      hcpxy_set_data(
-        "bar",
-        totals_data(scenario),
-        hcaes(x = day, y = value),
-        id = "scenario",
-        redraw = TRUE,
-        animation = animation
-      )
-    highchartProxy("scenario_sparkline", session) |>
-      hcpxy_set_data(
-        "area",
-        scenario,
-        hcaes(x = day, y = value),
-        id = "scenario",
-        redraw = TRUE,
-        animation = animation
-      )
-    applied_growth(input$growth)
+  update_city <- function(id, city) {
+    # Update only this city so another series redraw cannot cut its animation.
+    views <- c(monthly = "line")
+    views[paste0(id, "_sparkline")] <- "area"
+    for (view in names(views)) {
+      highchartProxy(view, session) |>
+        hcpxy_update_series(id = id, name = city) |>
+        hcpxy_set_data(
+          views[[view]],
+          city_data(city),
+          hcaes(x = month, y = temp_mean),
+          id = id,
+          redraw = TRUE,
+          animation = list(duration = 400)
+        )
+    }
+  }
+  observeEvent(
+    input$city,
+    update_city("primary", input$city),
+    ignoreInit = TRUE
+  )
+  observeEvent(
+    input$comparison,
+    update_city("comparison", input$comparison),
+    ignoreInit = TRUE
+  )
+
+  output$primary_city <- renderText(input$city)
+  output$comparison_city <- renderText(input$comparison)
+  output$primary_mean <- renderText({
+    sprintf("%.1f °C", annual_means[[input$city]])
   })
-  output$scenario_total <- renderText({
-    format(
-      sum(scenario_data(applied_growth())$value),
-      big.mark = ",",
-      nsmall = 1,
-      trim = TRUE
-    )
+  output$comparison_mean <- renderText({
+    sprintf("%.1f °C", annual_means[[input$comparison]])
   })
 }
 
