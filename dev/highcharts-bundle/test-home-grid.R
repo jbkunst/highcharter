@@ -189,8 +189,11 @@ tryCatch(
           "tracking:scatter.series.filter(s=>s.type==='bubble').every(s=>",
           "s.options.enableMouseTracking===(s.name==='South America')),",
           "caption:scatter.options.caption.text,",
-          "labels:scatter.series.flatMap(s=>s.points).filter(p=>",
-          "p.options.dataLabels?.enabled).map(p=>p.name)})"
+          "tooltips:scatter.series.flatMap(s=>s.points).filter(p=>",
+          "['Chile','Uruguay'].includes(p.name)).map(p=>{",
+          "scatter.tooltip.refresh(p);return {name:p.name,",
+          "visible:!scatter.tooltip.isHidden&&",
+          "scatter.tooltip.label.element.textContent.includes(p.name)}})})"
         ))
         stopifnot(
           regional$center[1] < -40,
@@ -198,7 +201,11 @@ tryCatch(
           regional$zoom > initial$worldZoom + 0.5,
           isTRUE(regional$tracking),
           grepl("South America", regional$caption),
-          setequal(unlist(regional$labels), c("Chile", "Uruguay"))
+          setequal(
+            vapply(regional$tooltips, `[[`, character(1), "name"),
+            c("Chile", "Uruguay")
+          ),
+          all(vapply(regional$tooltips, `[[`, logical(1), "visible"))
         )
         table <- js(paste0(
           "(()=>{const history=charts.find(c=>c.renderTo.dataset.family==='history');",
@@ -236,7 +243,8 @@ tryCatch(
         "series:c.series.map(s=>({id:s.options.id,",
         "data:s.options.data.map(p=>[p.id,p.x,p.y,p.value,p.z,p.name,p.dataLabels?.format])}))}))),",
         "folded:folds.length>=6&&folds.every(d=>!d.open),",
-        "code:folds[0].textContent.includes('api.worldbank.org'),",
+        "code:folds[0].textContent.includes('prepare_home_data')&&",
+        "folds[0].textContent.includes('wdi-home.csv.gz'),",
         "visible:charts.every(c=>!c.container.closest('details')&&",
         "c.container.getBoundingClientRect().width>0),",
         "overflow:document.documentElement.scrollWidth>innerWidth}})()"

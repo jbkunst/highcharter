@@ -297,10 +297,11 @@ The adapter writes `home-gallery.html` and `home-data.csv` directly to the chose
 Sources and coverage stay in the data README; the grid has no source footer.
 After serving the generated site, run
 `Rscript dev/highcharts-bundle/test-home-grid.R http://127.0.0.1:8765`
-to check cold initial scatter rendering, the South America focus and shared
-HTML-table tooltips in both the homepage iframe and standalone gallery, at
-desktop and mobile widths. It also compares the article's initial chart data
-with the homepage and exercises the native data-code folding with the keyboard.
+to check cold initial scatter rendering, the South America focus, country names
+in scatter tooltips and shared HTML-table tooltips in both the homepage iframe
+and standalone gallery, at desktop and mobile widths. It also compares the
+article's initial chart data with the homepage, verifies that the packaged WDI
+data recipe is shown, and exercises the native data-code folding with the keyboard.
 This optional development check uses chromote.
 The older standalone HTML prototypes
 remain visual references in `dev/sandbox/transitions/`.

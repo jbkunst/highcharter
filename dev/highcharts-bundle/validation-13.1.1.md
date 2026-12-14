@@ -1,8 +1,8 @@
 # Highcharts 13.1.1 validation
 
 Validated on December 13, 2026, with R 4.6.2 on Windows 11 and Chrome
-158.0.8127.108. These checks ran with R package version 13.1.0; the version
-was subsequently corrected to 0.13.1.0 in metadata and documentation only.
+158.0.8127.108. The initial local checks ran with R package version 13.1.0;
+the version was subsequently corrected to 0.13.1.0 in metadata and documentation only.
 The tested R implementation and JavaScript bundles are unchanged.
 `npm view highcharts dist-tags version --json` returned `latest: 13.1.1`, matching the
 [official download page](https://www.highcharts.com/download/).
@@ -43,6 +43,43 @@ The source archive was built from current Git-tracked files plus non-ignored
 new files in a temporary directory: Windows `R CMD build` otherwise copies
 the large local `revdep` artifacts before applying `.Rbuildignore`.
 No local artifacts were removed.
+
+## Published site and CI review
+
+The [pkgdown workflow](https://github.com/jbkunst/highcharter/actions/runs/49183319424)
+successfully built webR, generated the site and deployed commit `7412a5b6`.
+The published homepage and NEWS show highcharter **0.13.1.0**, and the browser
+reports Highcharts **13.1.1**. `pkgdown::check_pkgdown()` found no problems.
+
+* The homepage and standalone grid passed `test-home-grid.R` at 1280 and
+  390 pixels: 179 initially visible scatter points, four stages, South America
+  focus, country tooltips, percent stacks, shared HTML tables, full iframe
+  height, matching article data and keyboard-operated code disclosures.
+  Two stale expectations were corrected to follow the canonical article:
+  country names appear in tooltips, and the recipe reads the packaged WDI
+  extract instead of calling the World Bank API.
+* NEWS links to the existing migration guide and the Highcharts 13 compatibility
+  notes resolve. The licensing section follows Where to start on the homepage.
+  Homepage and NEWS screenshots were reviewed.
+* Published Stock, accessibility, connected-charts and chart-types articles
+  rendered 6, 3, 4 and 57 charts respectively, without uncaught JavaScript
+  exceptions, failed HTTP responses or horizontal page overflow. Stock Tools
+  opened its indicator popup, calculated SMA values and generated SVG.
+* The published Stock Shiny app loaded Highcharts 13.1.1 through webR. Explore
+  April changed 53 weekly closes to 21 daily closes through the proxy while
+  preserving the chart and navigator; All restored the weekly series.
+
+The [R check workflow](https://github.com/jbkunst/highcharter/actions/runs/49183319410)
+also passed for **0.13.1.0** on Linux with R 4.1.3 using
+`--no-manual --as-cran`: no errors or warnings, **2 NOTEs**. The notes concern
+unavailable suggested packages (`xgboost`, `CausalImpact`) and installed size
+(9.7 MB). testthat reported **1114 passed, 1 skipped**; the skipped test needs
+`xgboost`. This is separate from the complete local check above.
+
+The site build retains the documented Pandoc warnings for iframe content in
+the text export. Shinylive also warns that the deliberately pinned 0.10.12
+assets fall outside its current default 0.11 series; the asset pin matches
+the workflow's webR 0.6.0 image.
 
 ## Remaining coverage and known issue
 
