@@ -76,13 +76,19 @@ preset, apply `hc_add_theme(hc_theme("bslib"))` inside
 [`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md)
 instead, as in the App themes demo below.
 
-Switch between four app themes while the charts keep their data, zoom
-and legend state. Scenario and Reference each have an area sparkline
-below their total, containing only that series.
+Compare temperatures in Santiago and Tokyo, or choose Berlin and
+Nairobi, using the packaged `city_weather` data. Each value box shows a
+city’s mean temperature in 2025, with twelve monthly averages in a
+sparkline below. A single line chart compares the same monthly values.
+Selecting a city animates its existing line and matching sparkline
+through Shiny proxies.
+
+Switch between four app themes while the charts keep their data and
+legend state.
 [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
-shares the day and X zoom with Daily activity; each legend item controls
-its matching series in the charts and value boxes. The colors and fonts
-come from
+shares the hovered month between the line chart and sparklines; each
+legend item controls its matching city in all three views. The colors
+and fonts come from
 [`bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html),
 which can also read `_brand.yml`. The [Themes
 article](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme)
@@ -92,6 +98,113 @@ shows this same app and its complete source.
 tab](https://jkunst.com/highcharter/live/theme/index.md) · [View app.R
 on
 GitHub](https://github.com/jbkunst/highcharter/blob/main/inst/examples/theme/app.R)
+
+## Value boxes with sparklines
+
+The value boxes above combine a summary with the monthly pattern behind
+it. Use bslib’s
+[`value_box()`](https://rstudio.github.io/bslib/reference/value_box.html)
+with
+[`highchartOutput()`](https://jkunst.com/highcharter/reference/highchartOutput.md)
+as its `showcase`.
+[`showcase_bottom()`](https://rstudio.github.io/bslib/reference/showcase.html)
+reserves a strip at the bottom for the chart; matching its height to the
+output keeps the sparkline below the text.
+
+This complete app recreates the primary-colored box for Santiago:
+
+``` r
+
+library(shiny)
+library(bslib)
+library(highcharter)
+
+temperatures <- subset(city_weather, city == "Santiago")
+monthly <- aggregate(
+  temp_mean ~ month,
+  transform(temperatures, month = as.integer(format(date, "%m")) - 1L),
+  mean
+)
+compact_theme <- hc_theme(
+  "sparkline",
+  tooltip = hc_theme("sparkline_vb")$tooltip
+)
+
+ui <- page_fluid(
+  theme = bs_theme(version = 5, primary = "#365CF5"),
+  value_box(
+    title = span(class = "fw-normal", "Santiago"),
+    value = span(
+      class = "fw-normal",
+      sprintf("%.1f °C", mean(temperatures$temp_mean))
+    ),
+    p(class = "fw-normal", "Mean temperature in 2025"),
+    showcase = highchartOutput("temperature", height = "70px"),
+    showcase_layout = showcase_bottom(height = "70px", max_height = "70px"),
+    theme = "primary",
+    height = "210px",
+    fill = FALSE
+  )
+)
+
+server <- function(input, output, session) {
+  output$temperature <- renderHighchart({
+    hchart(
+      monthly,
+      type = "area",
+      mapping = hcaes(x = month, y = temp_mean),
+      name = "Santiago"
+    ) |>
+      hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
+      hc_colors("currentColor") |>
+      hc_chart(backgroundColor = "transparent") |>
+      hc_xAxis(categories = month.abb, visible = FALSE) |>
+      hc_yAxis(visible = FALSE) |>
+      hc_plotOptions(
+        area = list(
+          marker = list(enabled = FALSE),
+          pointPlacement = "on",
+          lineWidth = 1.5,
+          fillOpacity = 0.25,
+          threshold = NULL
+        )
+      ) |>
+      hc_tooltip(
+        pointFormat = "{point.category}: {point.y:.1f} °C",
+        style = list(
+          color = "currentColor",
+          textOutline = "5px var(--bs-primary)"
+        )
+      )
+  })
+}
+
+shinyApp(ui, server)
+```
+
+`theme = "primary"` gives the box the app’s primary background and a
+contrasting text color. `currentColor` makes the sparkline and its
+tooltip inherit that text color. The transparent chart background and
+faint area fill let the box’s color show through. With
+`threshold = NULL`, the area fills toward the bottom of the chart,
+including for temperatures below zero. `pointPlacement = "on"` removes
+the half-category padding at each end, so the sparkline reaches both
+side edges while the text keeps its own padding.
+
+The compact preset removes titles, axes and the legend. Borrowing the
+`sparkline_vb` tooltip keeps it inside the small chart and outlines its
+text; match that outline to the box background. For a neutral box like
+the second one above, use `var(--bs-body-bg)` for the outline and a
+palette color for the series.
+
+For several comparable boxes, set the same `min` and `max` in
+[`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md). To
+connect a box to a larger chart, give its series the same `id` and add
+`hc_connect("weather", sync = c("hover", "legend"))` to both widgets.
+Use `textOutput(..., inline = TRUE)` and
+[`renderText()`](https://rdrr.io/pkg/shiny/man/renderPrint.html) for a
+summary that updates when the selected city changes, as in the complete
+dashboard above.
 
 ## Proxies
 

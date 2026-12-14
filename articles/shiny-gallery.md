@@ -43,5 +43,5 @@ Zoom from weekly SPY closes to daily prices for the selected dates.
 
 ## App themes
 
-Switch app themes without rebuilding connected charts, and compare daily
-activity with series totals.
+Compare monthly city temperatures and value boxes while switching app
+themes.

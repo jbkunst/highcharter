@@ -167,14 +167,19 @@ sessions. For a per-session preset, apply
 <code>hc_add_theme(hc_theme("bslib"))</code> inside
 <code><a href="../reference/renderHighchart.html">renderHighchart()</a></code> instead, as in the App themes demo
 below.</p>
-<p>Switch between four app themes while the charts keep their data, zoom
-and legend state. Scenario and Reference each have an area sparkline
-below their total, containing only that series.
-<code><a href="../reference/hc_connect.html">hc_connect()</a></code> shares the day and X zoom with Daily activity;
-each legend item controls its matching series in the charts and value
-boxes. The colors and fonts come from <code><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bs_theme()</a></code>, which can
-also read <code>_brand.yml</code>. The <a href="themes.html#inherit-a-shiny-apps-theme">Themes article</a> shows
-this same app and its complete source.</p>
+<p>Compare temperatures in Santiago and Tokyo, or choose Berlin and
+Nairobi, using the packaged <code>city_weather</code> data. Each value
+box shows a city’s mean temperature in 2025, with twelve monthly
+averages in a sparkline below. A single line chart compares the same
+monthly values. Selecting a city animates its existing line and matching
+sparkline through Shiny proxies.</p>
+<p>Switch between four app themes while the charts keep their data and
+legend state. <code><a href="../reference/hc_connect.html">hc_connect()</a></code> shares the hovered month between
+the line chart and sparklines; each legend item controls its matching
+city in all three views. The colors and fonts come from
+<code><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bs_theme()</a></code>, which can also read <code>_brand.yml</code>.
+The <a href="themes.html#inherit-a-shiny-apps-theme">Themes article</a>
+shows this same app and its complete source.</p>
 <div class="shiny-app-frame">
 <iframe title="App themes and connected charts demo" src="../live/theme/index.html" class="shiny-app-theme" loading="lazy" width="100%" height="900" style="border:0"></iframe>
 </div>
@@ -183,6 +188,105 @@ this same app and its complete source.</p>
  · 
 <a href="https://github.com/jbkunst/highcharter/blob/main/inst/examples/theme/app.R" class="external-link">View app.R on GitHub</a>
 </p>
+</div>
+<div class="section level2">
+<h2 id="value-boxes-with-sparklines">Value boxes with sparklines<a class="anchor" aria-label="anchor" href="#value-boxes-with-sparklines"></a>
+</h2>
+<p>The value boxes above combine a summary with the monthly pattern
+behind it. Use bslib’s <a href="https://rstudio.github.io/bslib/reference/value_box.html" class="external-link"><code>value_box()</code></a>
+with <code><a href="../reference/highchartOutput.html">highchartOutput()</a></code> as its <code>showcase</code>.
+<code><a href="https://rstudio.github.io/bslib/reference/showcase.html" class="external-link">showcase_bottom()</a></code> reserves a strip at the bottom for the
+chart; matching its height to the output keeps the sparkline below the
+text.</p>
+<p>This complete app recreates the primary-colored box for Santiago:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/bslib/" class="external-link">bslib</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jkunst.com/highcharter/">highcharter</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">temperatures</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">city_weather</span>, <span class="va">city</span> <span class="op">==</span> <span class="st">"Santiago"</span><span class="op">)</span></span>
+<span><span class="va">monthly</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span></span>
+<span>  <span class="va">temp_mean</span> <span class="op">~</span> <span class="va">month</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">temperatures</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">date</span>, <span class="st">"%m"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span><span class="op">)</span>,</span>
+<span>  <span class="va">mean</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">compact_theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span></span>
+<span>  <span class="st">"sparkline"</span>,</span>
+<span>  tooltip <span class="op">=</span> <span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"sparkline_vb"</span><span class="op">)</span><span class="op">$</span><span class="va">tooltip</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/page.html" class="external-link">page_fluid</a></span><span class="op">(</span></span>
+<span>  theme <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bs_theme</a></span><span class="op">(</span>version <span class="op">=</span> <span class="fl">5</span>, primary <span class="op">=</span> <span class="st">"#365CF5"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rstudio.github.io/bslib/reference/value_box.html" class="external-link">value_box</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">span</a></span><span class="op">(</span>class <span class="op">=</span> <span class="st">"fw-normal"</span>, <span class="st">"Santiago"</span><span class="op">)</span>,</span>
+<span>    value <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">span</a></span><span class="op">(</span></span>
+<span>      class <span class="op">=</span> <span class="st">"fw-normal"</span>,</span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.1f °C"</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">temperatures</span><span class="op">$</span><span class="va">temp_mean</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">p</a></span><span class="op">(</span>class <span class="op">=</span> <span class="st">"fw-normal"</span>, <span class="st">"Mean temperature in 2025"</span><span class="op">)</span>,</span>
+<span>    showcase <span class="op">=</span> <span class="fu"><a href="../reference/highchartOutput.html">highchartOutput</a></span><span class="op">(</span><span class="st">"temperature"</span>, height <span class="op">=</span> <span class="st">"70px"</span><span class="op">)</span>,</span>
+<span>    showcase_layout <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/showcase.html" class="external-link">showcase_bottom</a></span><span class="op">(</span>height <span class="op">=</span> <span class="st">"70px"</span>, max_height <span class="op">=</span> <span class="st">"70px"</span><span class="op">)</span>,</span>
+<span>    theme <span class="op">=</span> <span class="st">"primary"</span>,</span>
+<span>    height <span class="op">=</span> <span class="st">"210px"</span>,</span>
+<span>    fill <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">temperature</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/renderHighchart.html">renderHighchart</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
+<span>      <span class="va">monthly</span>,</span>
+<span>      type <span class="op">=</span> <span class="st">"area"</span>,</span>
+<span>      mapping <span class="op">=</span> <span class="fu"><a href="../reference/hcaes.html">hcaes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">month</span>, y <span class="op">=</span> <span class="va">temp_mean</span><span class="op">)</span>,</span>
+<span>      name <span class="op">=</span> <span class="st">"Santiago"</span></span>
+<span>    <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_add_theme.html">hc_add_theme</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme_merge.html">hc_theme_merge</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"bslib"</span><span class="op">)</span>, <span class="va">compact_theme</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_colors.html">hc_colors</a></span><span class="op">(</span><span class="st">"currentColor"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_chart.html">hc_chart</a></span><span class="op">(</span>backgroundColor <span class="op">=</span> <span class="st">"transparent"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>categories <span class="op">=</span> <span class="va">month.abb</span>, visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_yAxis.html">hc_yAxis</a></span><span class="op">(</span>visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_plotOptions.html">hc_plotOptions</a></span><span class="op">(</span></span>
+<span>        area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>          marker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>enabled <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>          pointPlacement <span class="op">=</span> <span class="st">"on"</span>,</span>
+<span>          lineWidth <span class="op">=</span> <span class="fl">1.5</span>,</span>
+<span>          fillOpacity <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>          threshold <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>        <span class="op">)</span></span>
+<span>      <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_tooltip.html">hc_tooltip</a></span><span class="op">(</span></span>
+<span>        pointFormat <span class="op">=</span> <span class="st">"{point.category}: {point.y:.1f} °C"</span>,</span>
+<span>        style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>          color <span class="op">=</span> <span class="st">"currentColor"</span>,</span>
+<span>          textOutline <span class="op">=</span> <span class="st">"5px var(--bs-primary)"</span></span>
+<span>        <span class="op">)</span></span>
+<span>      <span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+<p><code>theme = "primary"</code> gives the box the app’s primary
+background and a contrasting text color. <code>currentColor</code> makes
+the sparkline and its tooltip inherit that text color. The transparent
+chart background and faint area fill let the box’s color show through.
+With <code>threshold = NULL</code>, the area fills toward the bottom of
+the chart, including for temperatures below zero.
+<code>pointPlacement = "on"</code> removes the half-category padding at
+each end, so the sparkline reaches both side edges while the text keeps
+its own padding.</p>
+<p>The compact preset removes titles, axes and the legend. Borrowing the
+<code>sparkline_vb</code> tooltip keeps it inside the small chart and
+outlines its text; match that outline to the box background. For a
+neutral box like the second one above, use
+<code>var(--bs-body-bg)</code> for the outline and a palette color for
+the series.</p>
+<p>For several comparable boxes, set the same <code>min</code> and
+<code>max</code> in <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code>. To connect a box to a
+larger chart, give its series the same <code>id</code> and add
+<code>hc_connect("weather", sync = c("hover", "legend"))</code> to both
+widgets. Use <code>textOutput(..., inline = TRUE)</code> and
+<code><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderText()</a></code> for a summary that updates when the selected
+city changes, as in the complete dashboard above.</p>
 </div>
 <div class="section level2">
 <h2 id="proxies">Proxies<a class="anchor" aria-label="anchor" href="#proxies"></a>
@@ -267,7 +371,7 @@ fixed for comparison.</p>
 </p>
 <p>To run an example from a local checkout, load the package and open
 the app directory:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pkgload</span><span class="fu">::</span><span class="fu"><a href="https://pkgload.r-lib.org/reference/load_all.html" class="external-link">load_all</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="st">"pkgdown/shiny/events"</span><span class="op">)</span></span></code></pre></div>
 <p>The <a href="https://github.com/jbkunst/highcharter-shiny" class="external-link">original
