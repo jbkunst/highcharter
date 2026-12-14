@@ -23,7 +23,6 @@
     <li><h6 class="dropdown-header" data-toc-skip>Get started</h6></li>
     <li><a class="dropdown-item" href="../articles/first-steps.html">First steps</a></li>
     <li><a class="dropdown-item" href="../articles/hchart.html">hchart Function</a></li>
-    <li><a class="dropdown-item" href="../articles/data-helpers.html">Prepare chart data with data helpers</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Explore charts</h6></li>
     <li><a class="dropdown-item" href="../articles/chart-types.html">Chart types</a></li>
@@ -38,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/accessibility.html">Accessible charts</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Extensions and examples</h6></li>
+    <li><a class="dropdown-item" href="../articles/data-helpers.html">Prepare chart data with data helpers</a></li>
     <li><a class="dropdown-item" href="../articles/from-data-to-charts.html">From data to charts</a></li>
     <li><a class="dropdown-item" href="../articles/multiple-axes.html">Multiple axes</a></li>
     <li><a class="dropdown-item" href="../articles/connected-charts.html">Connected charts</a></li>
@@ -78,10 +78,15 @@
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-0-13-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-13-1-0"></a></h3>
-<ul><li><p>Highcharts v13 changes the default appearance and automatic sizing of gauges and polar panes, and the spacing of data labels. Solid-gauge numeric <code>radius</code> and <code>innerRadius</code> values now mean pixels.</p></li>
-<li><p>Highcharts now wraps <code>useHTML</code> content in a <code>div</code> instead of a <code>span</code>. Existing R functions and <code>useHTML = TRUE</code> options are unchanged.</p></li>
-<li><p>Highcharts removed <code>StackItemObject.isNegative</code> in v13.1. See the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for custom JavaScript formatters and styling.</p></li>
-<li><p>With an empty mapping, <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hcpxy_set_data.html">hcpxy_set_data()</a></code> now pass a data frame’s <code>color</code> column directly to Highcharts as the point color, matching <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. In tooltips for these points, use <code>{point.color}</code> in place of <code>{point.colorv}</code>. With a mapping such as <code>hcaes(x, y)</code>, an unmapped <code>color</code> column remains available as <code>{point.colorv}</code>.</p></li>
+<div class="section level4">
+<h4 id="highcharts-js-0-13-1-0">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0"></a></h4>
+<ul><li>Highcharts v13 changes the default appearance and automatic sizing of gauges and polar panes, and the spacing of data labels. Solid-gauge numeric <code>radius</code> and <code>innerRadius</code> values now mean pixels.</li>
+<li>Highcharts now wraps <code>useHTML</code> content in a <code>div</code> instead of a <code>span</code>. Existing R functions and <code>useHTML = TRUE</code> options are unchanged.</li>
+<li>Highcharts removed <code>StackItemObject.isNegative</code> in v13.1. See the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for custom JavaScript formatters and styling.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="highcharter-r-package-0-13-1-0">highcharter (R package)<a class="anchor" aria-label="anchor" href="#highcharter-r-package-0-13-1-0"></a></h4>
+<ul><li><p>With an empty mapping, <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hcpxy_set_data.html">hcpxy_set_data()</a></code> now pass a data frame’s <code>color</code> column directly to Highcharts as the point color, matching <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. In tooltips for these points, use <code>{point.color}</code> in place of <code>{point.colorv}</code>. With a mapping such as <code>hcaes(x, y)</code>, an unmapped <code>color</code> column remains available as <code>{point.colorv}</code>.</p></li>
 <li><p>Treemaps and sunbursts use one color from the chart theme per first-level group. Children inherit their parent’s color. <code><a href="../reference/data_to_hierarchical.html">data_to_hierarchical()</a></code> now omits the node’s <code>color</code> field by default. To fix colors explicitly, pass a vector to its <code>colors</code> argument. This replaces the <code>highcharter.color_palette</code> option.</p></li>
 <li><p>Removed the R options <code>highcharter.verbose</code>, <code>highcharter.debug</code> and <code>highcharter.download_map_data</code>. For indented widget JSON, use <code>options(htmlwidgets.TOJSON_ARGS = list(pretty = TRUE))</code>. For maps outside the package, <code><a href="../reference/hcmap.html">hcmap()</a></code> downloads in R by default. Pass <code>map_source = "cdn"</code> to load the map in the browser.</p></li>
 <li><p><code>world_income</code> replaces <code>gni2014</code> with Atlas-method GNI per capita (current US dollars) and population for 2024 and 2025.</p></li>
@@ -103,6 +108,7 @@
 <li><p>The <code>fast</code> argument for data-frame series has been removed. Omit it in <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. Their point data stay editable as R lists until the widget is serialized.</p></li>
 <li><p>This release replaces the per-preset constructors with one public constructor. The collection keeps <code>tufte</code> as its single Tufte preset. The theme vignette shows how to recreate the former <code>tufte2</code> bar style. This release refreshes <code>ft</code> and <code>economist</code> and adds <code>carbon</code>, <code>cloudscape</code> and <code>bslib</code>. Cloudscape uses the AWS chart palette and Open Sans, with circular markers and gridlines on both axes. The bslib preset inherits Bootstrap colors and the base font.</p></li>
 </ul></div>
+</div>
 <div class="section level3">
 <h3 id="new-features-0-13-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-1-0"></a></h3>
 <ul><li><p><code><a href="../reference/hc_connect.html">hc_connect()</a></code> links tooltips, crosshairs, X zoom and legend visibility across widgets in HTML documents, including separate Quarto chunks.</p></li>

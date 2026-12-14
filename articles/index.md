@@ -18,12 +18,6 @@
   Use hchart() to plot R objects, from data frames and time series to
   fitted models, trees and networks.
 
-- [Prepare chart data with data
-  helpers](https://jkunst.com/highcharter/articles/data-helpers.md):
-
-  Turn observations into series, links, hierarchy nodes or annotation
-  labels.
-
 ### Explore charts
 
 - [Chart types](https://jkunst.com/highcharter/articles/chart-types.md):
@@ -63,6 +57,12 @@
   charts](https://jkunst.com/highcharter/articles/accessibility.md):
 
 ### Extensions and examples
+
+- [Prepare chart data with data
+  helpers](https://jkunst.com/highcharter/articles/data-helpers.md):
+
+  Turn observations into series, links, hierarchy nodes or annotation
+  labels.
 
 - [From data to
   charts](https://jkunst.com/highcharter/articles/from-data-to-charts.md):
