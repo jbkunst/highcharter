@@ -404,13 +404,15 @@ the affected examples in a fresh R session with those packages absent.
 
 ## Package versioning
 
-Starting with the next release, use `MAJOR.MINOR.REVISION` in `DESCRIPTION`.
-Take `MAJOR.MINOR` from the Highcharts JS version bundled in the package.
+Use `0.MAJOR.MINOR.REVISION` for highcharter in `DESCRIPTION`. Keep the
+leading `0` for the R package. Take `MAJOR.MINOR` from the bundled Highcharts
+JS version, which retains its own `MAJOR.MINOR.PATCH` numbering without that
+leading `0`.
 The first highcharter release on a line uses revision zero. Increment the
 revision for each subsequent highcharter release on that line. For example,
-the first release under this convention on the `12.6` line is `12.6.0`.
-When the bundle moves to `12.7.x` or `13.1.x`, start at `12.7.0` or `13.1.0`,
-respectively.
+Highcharts JS `13.1.1` is bundled in highcharter `0.13.1.0`. The R revision
+is independent of the JavaScript patch. When the bundle moves to a new
+`MAJOR.MINOR` line, start its R revision at zero.
 
 Adopting a Highcharts JS patch is optional. If Highcharts publishes `12.6.1`,
 we can keep bundling `12.6.0`. If we adopt the patch, the next highcharter
@@ -419,8 +421,8 @@ release still uses the next R revision on the `12.6` line.
 For every release in `NEWS.md`, put the highcharter version in the heading
 and the exact bundled Highcharts JS version in the next paragraph. Read the
 JS version from `devDependencies.highcharts` in
-[`package.json`](highcharts-bundle/package.json). Include both even when the
-numbers match or the bundle is unchanged.
+[`package.json`](highcharts-bundle/package.json). Include both even when only
+the R revision changes and the bundle is unchanged.
 
 Group development and new-release entries under `Breaking changes`,
 `New features`, `Changes` and `Bug fixes`, omitting empty groups. Keep migration
@@ -428,7 +430,7 @@ instructions in a separate `Migration guide` when needed. Preserve the content
 and headings of historical releases.
 
 ```markdown
-# highcharter 12.6.1
+# highcharter 0.12.6.1
 
 Bundled Highcharts JS: 12.6.0.
 ```

@@ -1,8 +1,10 @@
 # Highcharts 13.1.1 validation
 
 Validated on December 13, 2026, with R 4.6.2 on Windows 11 and Chrome
-158.0.8127.108. The R package version is 13.1.0. `npm view highcharts
-dist-tags version --json` returned `latest: 13.1.1`, matching the
+158.0.8127.108. These checks ran with R package version 13.1.0; the version
+was subsequently corrected to 0.13.1.0 in metadata and documentation only.
+The tested R implementation and JavaScript bundles are unchanged.
+`npm view highcharts dist-tags version --json` returned `latest: 13.1.1`, matching the
 [official download page](https://www.highcharts.com/download/).
 
 The original working tree was clean at `eec8e8a3`. The update preserves the

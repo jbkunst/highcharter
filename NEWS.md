@@ -1,8 +1,8 @@
-# highcharter 13.1.0
+# highcharter 0.13.1.0
 
 Bundled Highcharts JS: 13.1.1.
 
-## Upgrading from CRAN 0.9.5
+## Upgrading highcharter from CRAN 0.9.5
 
 * CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to
   Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 13.1.1.
@@ -13,8 +13,10 @@ Bundled Highcharts JS: 13.1.1.
   enabled. Use `highchartstock()` for Stock Tools and technical indicators.
 * `hchart()` now draws fitted decision trees, random forest error curves,
   glmnet cross-validation intervals, cluster dendrograms and phylogenies.
-* The [migration guide](#migrate-highcharter-calls) covers retired chart shortcuts,
-  widget constructors, Shiny bindings, theme presets and axis helpers.
+* The [highcharter migration guide](#migrate-highcharter-calls) covers R API
+  changes accumulated since CRAN 0.9.5: retired chart shortcuts, widget
+  constructors, Shiny bindings, theme presets and axis helpers. The separate
+  [Highcharts JS 13 notes](#highcharts-js-13) cover the JavaScript update.
 
 ## Breaking changes
 
@@ -24,7 +26,8 @@ Bundled Highcharts JS: 13.1.1.
 * Highcharts now wraps `useHTML` content in a `div` instead of a `span`.
   Existing R functions and `useHTML = TRUE` options are unchanged.
 * Highcharts removed `StackItemObject.isNegative` in v13.1. See the
-  migration guide below for custom JavaScript formatters and styling.
+  [Highcharts JS 13 notes](#highcharts-js-13) for custom JavaScript formatters
+  and styling.
 
 * With an empty mapping, `hchart()` and `hcpxy_set_data()` now pass a data
   frame's `color` column directly to Highcharts as the point color, matching
@@ -431,6 +434,10 @@ Bundled Highcharts JS: 13.1.1.
 
 ### Highcharts JS 13
 
+These adjustments apply when updating the bundled JavaScript library from
+Highcharts 12.6.2 to 13.1.1. Existing highcharter R function signatures are
+unchanged by this update.
+
 For solid gauges, use percentage strings such as `radius = "100%"` and
 `innerRadius = "60%"` to preserve relative sizes. Set `pane.innerSize`
 explicitly when the arc must match an existing pane background. To retain
@@ -443,10 +450,11 @@ stack-label formatters, replace `this.isNegative` with `this.total < 0`.
 See the upstream [v13.0 notes](https://changelog.highcharts.com/highcharts/13.0.0/)
 and [v13.1 notes](https://changelog.highcharts.com/highcharts/13.1.0/).
 
-### R calls
+### highcharter R API from CRAN 0.9.5
 
 <a id="migrate-highcharter-calls"></a>
 
+This section summarizes R API changes accumulated since highcharter 0.9.5.
 The first column includes calls exported by CRAN 0.9.5. Some of these were
 already deprecated in that version.
 
