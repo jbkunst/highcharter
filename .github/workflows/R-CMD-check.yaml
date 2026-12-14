@@ -14,7 +14,21 @@ concurrency:
 
 jobs:
   R-CMD-check:
+    name: R-CMD-check (R ${{ matrix.config.r }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - { r: 'release', extra-packages: '' }
+          # units 1.1-0 uses matrixOps, which is unavailable on R 4.1.
+          # Keep compatible units and S7 versions in this minimum-R job only.
+          - r: '4.1'
+            extra-packages: |
+              units@0.8-7
+              S7@0.2.2
+              xgboost=?ignore-before-r=4.3.0
+              CausalImpact=?ignore-before-r=4.5.0
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
@@ -24,16 +38,13 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
-          r-version: '4.1'
+          r-version: ${{ matrix.config.r }}
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # ggplot2 uses S7. The 0.2 series supports this R 4.1 check.
           extra-packages: |
             any::rcmdcheck
-            S7@0.2.2
-            xgboost=?ignore-before-r=4.3.0
-            CausalImpact=?ignore-before-r=4.5.0
+            ${{ matrix.config.extra-packages }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
