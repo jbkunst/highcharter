@@ -149,7 +149,7 @@ hchart.igraph <- function(
     hc_add_theme(
       hc_theme_merge(
         getOption("highcharter.theme"),
-        hc_theme("null", legend = list(enabled = TRUE))
+        hc_theme("void", legend = list(enabled = TRUE))
       )
     )
 
