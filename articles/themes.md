@@ -193,18 +193,44 @@ request a family explicitly with `sass::font_google("Noto Sans KR")`.
 
 ## Inherit a Shiny app’s theme
 
-Switch the observatory between daylight and night. The sunspot series
-changes from copper to amber, and the axes, gridlines and tooltip follow
-the page. The chart uses the app’s serif typeface in both modes. The
-export menu button stays transparent at rest; its icon and hover/open
-background follow the page colors too. [Open Solar cycles in a new
-tab](https://jkunst.com/highcharter/live/theme/index.html).
+The `bslib` preset makes a chart inherit a Bootstrap 5.3 app’s visual
+theme. Apply `hc_add_theme("bslib")` to a widget, or set
+`hc_set_theme("bslib")` once at app startup. The preset reads the CSS
+variables supplied by
+[`bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html):
 
-Set `hc_set_theme("bslib")` once at app startup. With Bootstrap 5.3, the
-first series inherits the primary color and the transparent chart
-background lets the page show through. Additional series use a
-categorical palette that you can replace with
-[`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md).
+- Chart text uses the app’s base font and text color. The transparent
+  chart background lets the surrounding page or card show through.
+- The first series uses the app’s primary color. Additional series keep
+  the preset’s categorical colors;
+  [`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md)
+  can replace the palette.
+- Major gridlines appear on both axes, using a subtle mix of the app’s
+  text and background colors that adapts to light and dark themes.
+- Line and spline series hide point markers. Titles, subtitles, axes,
+  legends, data labels and default tooltip values use regular text
+  weight.
+
+Explicit chart options take precedence: show markers, hide gridlines,
+make a title bold or supply your own tooltip format without changing the
+preset.
+
+Changing the app theme updates Bootstrap’s CSS variables. The existing
+widgets read those variables without rerunning
+[`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md)
+or replacing the charts: their data, zoom and legend state remain in
+place.
+[`bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html)
+supplies the values, whether you configure them in R or through
+`_brand.yml`.
+
+Switch app themes below to see the same charts inherit different colors
+and typefaces. The [Shiny
+walkthrough](https://jkunst.com/highcharter/articles/shiny.html#themes-with-bslib)
+explains the demo’s controls and connected views. [Open App themes in a
+new tab](https://jkunst.com/highcharter/live/theme/index.html).
+
+View the app source
 
 ``` r
 
@@ -212,63 +238,328 @@ library(shiny)
 library(bslib)
 library(highcharter)
 
-observations <- window(sunspot.month, start = c(1950, 1), end = c(2019, 12))
-annual <- aggregate(observations, nfrequency = 1, FUN = mean)
-sunspots <- data.frame(
-  year = as.integer(time(annual)),
-  count = as.numeric(annual)
+# Three sans-serif app themes and an editorial theme using packaged fonts.
+app_themes <- list(
+  solarized = bs_theme(
+    version = 5,
+    bg = "#FDF6E3",
+    fg = "#586E75",
+    primary = "#B58900",
+    base_font = "system-ui, 'Segoe UI', sans-serif"
+  ),
+  dark = bs_theme(
+    version = 5,
+    bg = "#181B24",
+    fg = "#E8EAF0",
+    primary = "#C98245",
+    base_font = "'Segoe UI', Arial, sans-serif"
+  ),
+  modern = bs_theme(
+    version = 5,
+    bg = "#F6F7FA",
+    fg = "#243047",
+    primary = "#365CF5",
+    base_font = "Raleway, 'Segoe UI', sans-serif"
+  ),
+  editorial = bs_theme(
+    version = 5,
+    bg = "#FFFFFF",
+    fg = "#2A2D32",
+    primary = "#546270",
+    base_font = "Cardo, Georgia, serif"
+  )
 )
 
-hc_set_theme("bslib")
-observatory <- bs_theme(
-  version = 5,
-  bg = "#FFF4DE",
-  fg = "#38261F",
-  primary = "#9C3C16",
-  base_font = "Georgia, serif"
-) |>
-  bs_add_rules(
-    "
-    [data-bs-theme='dark'] {
-      --bs-body-bg: #101D30;
-      --bs-body-color: #F3E6CD;
-      --bs-primary: #FFBC65;
-      --bs-border-color: #40516A;
-    }
-  "
-  )
+baseline <- data.frame(day = 1:80)
+baseline$value <- round(
+  30 + 6 * sin(baseline$day / 6) + baseline$day * 0.12,
+  1
+)
+# Simulated measurements vary slightly around the smooth baseline.
+set.seed(42)
+observations <- transform(
+  baseline,
+  value = round(value + rnorm(nrow(baseline), sd = 0.8), 1)
+)
+scenario_data <- function(growth) {
+  transform(baseline, value = round(value * (1 + growth / 100), 1))
+}
+totals_data <- function(data) {
+  data.frame(day = "All 80 days", value = sum(data$value))
+}
+initial_growth <- 25
+max_growth <- 50
+# Both sparklines keep the same scale as Scenario growth changes.
+sparkline_max <- max(observations$value, scenario_data(max_growth)$value)
 
-ui <- page_fluid(
-  theme = observatory,
-  style = "max-width: 48rem;",
-  title = "Solar cycles",
-  div(
-    class = "d-flex justify-content-end align-items-center gap-2 py-2",
-    "Color mode",
-    input_dark_mode(mode = "light")
+activity_chart <- function(scenario, reference, title, units, type = "line") {
+  hchart(
+    scenario,
+    type = type,
+    mapping = hcaes(x = day, y = value),
+    id = "scenario",
+    name = "Scenario"
+  ) |>
+    hc_add_series(
+      reference,
+      type = type,
+      mapping = hcaes(x = day, y = value),
+      id = "reference",
+      name = "Reference"
+    ) |>
+    hc_add_theme("bslib") |>
+    hc_chart(
+      animation = FALSE,
+      zooming = list(type = if (type == "line") "x" else NULL),
+      marginLeft = 65,
+      marginRight = 20
+    ) |>
+    hc_plotOptions(series = list(animation = FALSE)) |>
+    hc_title(text = title) |>
+    hc_xAxis(
+      title = list(text = if (type == "line") "Day" else NULL),
+      crosshair = type == "line"
+    ) |>
+    hc_yAxis(title = list(text = units)) |>
+    hc_tooltip(
+      shared = TRUE,
+      table = TRUE,
+      headerFormat = if (type == "line") {
+        "<small>Day {point.key}</small><table>"
+      } else {
+        "<small>{point.key}</small><table>"
+      },
+      # The table helper uses bold values; keep this demo's text regular.
+      pointFormat = paste0(
+        '<tr><td style="color: {series.color}; padding-right: 1rem">',
+        '{series.name}</td><td style="text-align: right">',
+        "{point.y:.1f}</td></tr>"
+      )
+    ) |>
+    hc_connect(
+      "app-theme",
+      sync = if (type == "line") c("hover", "zoom", "legend") else "legend"
+    )
+}
+
+sparkline_chart <- function(
+  data,
+  id,
+  name,
+  color = "currentColor",
+  background = "var(--bs-body-bg)"
+) {
+  compact_theme <- hc_theme(
+    "sparkline",
+    tooltip = hc_theme("sparkline_vb")$tooltip
+  )
+  hchart(
+    data,
+    type = "area",
+    mapping = hcaes(x = day, y = value),
+    id = id,
+    name = name
+  ) |>
+    hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
+    hc_colors(color) |>
+    hc_chart(backgroundColor = "transparent", zooming = list(type = "x")) |>
+    hc_xAxis(visible = FALSE) |>
+    hc_yAxis(visible = FALSE, min = 0, max = sparkline_max) |>
+    hc_plotOptions(
+      area = list(
+        marker = list(enabled = FALSE),
+        lineWidth = 1.5,
+        fillOpacity = 0.25
+      )
+    ) |>
+    hc_tooltip(
+      pointFormat = "Day {point.x}: {point.y:,.1f}",
+      style = list(
+        color = "currentColor",
+        textOutline = paste("5px", background)
+      )
+    ) |>
+    hc_connect("app-theme", sync = c("hover", "zoom", "legend"))
+}
+
+ui <- page_sidebar(
+  theme = app_themes$modern,
+  window_title = "App themes",
+  lang = "en",
+  fillable = FALSE,
+  sidebar = sidebar(
+    width = 250,
+    selectInput(
+      "theme",
+      "App theme",
+      c(
+        "Solarized" = "solarized",
+        "Dark" = "dark",
+        "Modern" = "modern",
+        "Editorial" = "editorial"
+      ),
+      selected = "modern",
+      selectize = FALSE,
+      width = "100%"
+    ),
+    sliderInput(
+      "growth",
+      "Scenario growth",
+      min = 0,
+      max = max_growth,
+      value = initial_growth,
+      step = 1,
+      post = "%"
+    ),
+    checkboxInput("animate", "Animate updates", TRUE),
+    actionButton("apply", "Apply scenario", class = "btn-primary"),
+    p(
+      class = "small text-body-secondary",
+      "The controls, Scenario value box and series share the app's primary color."
+    )
   ),
-  highchartOutput("cycles", height = "320px")
+  htmltools::htmlDependency(
+    name = "highcharter-font-cardo",
+    version = "5.3.0.1",
+    src = "fonts/cardo",
+    package = "highcharter",
+    stylesheet = "font.css"
+  ),
+  htmltools::htmlDependency(
+    name = "highcharter-font-raleway",
+    version = "5.3.0.1",
+    src = "fonts/raleway",
+    package = "highcharter",
+    stylesheet = "font.css"
+  ),
+  layout_columns(
+    value_box(
+      title = span(class = "fw-normal", "Scenario total"),
+      value = span(
+        class = "fw-normal",
+        textOutput("scenario_total", inline = TRUE)
+      ),
+      p(class = "fw-normal", "Across all 80 days"),
+      showcase = highchartOutput("scenario_sparkline", height = "70px"),
+      showcase_layout = showcase_bottom(height = "70px", max_height = "70px"),
+      theme = "primary",
+      height = "210px",
+      fill = FALSE,
+      id = "scenario_box"
+    ),
+    value_box(
+      title = span(class = "fw-normal", "Reference total"),
+      value = span(
+        id = "reference_total",
+        class = "fw-normal",
+        format(
+          sum(observations$value),
+          big.mark = ",",
+          nsmall = 1,
+          trim = TRUE
+        )
+      ),
+      p(class = "fw-normal", "Baseline across all 80 days"),
+      showcase = highchartOutput("reference_sparkline", height = "70px"),
+      showcase_layout = showcase_bottom(height = "70px", max_height = "70px"),
+      height = "210px",
+      fill = FALSE,
+      id = "reference_box"
+    ),
+    col_widths = c(6, 6),
+    class = "mb-4"
+  ),
+  layout_columns(
+    card(highchartOutput("daily", height = "350px")),
+    card(highchartOutput("total", height = "350px")),
+    col_widths = c(6, 6)
+  )
 )
 
 server <- function(input, output, session) {
-  output$cycles <- renderHighchart({
-    hchart(
-      sunspots,
-      "area",
-      hcaes(x = year, y = count),
-      name = "Annual mean",
-      fillOpacity = 0.18,
-      marker = list(enabled = FALSE)
-    ) |>
-      hc_title(text = "Solar cycles, 1950–2019") |>
-      hc_xAxis(
-        title = list(text = NULL),
-        labels = list(format = "{value:.0f}")
-      ) |>
-      hc_yAxis(min = 0, title = list(text = "Mean sunspot number")) |>
-      hc_legend(enabled = FALSE) |>
-      hc_exporting(enabled = TRUE) |>
-      hc_tooltip(headerFormat = "<b>{point.x:.0f}</b><br/>", valueDecimals = 1)
+  # Only Bootstrap CSS changes. No renderHighchart() depends on the theme.
+  # A theme built with bs_theme(brand = TRUE) can be supplied here too.
+  observeEvent(
+    input$theme,
+    session$setCurrentTheme(app_themes[[input$theme]]),
+    ignoreInit = TRUE
+  )
+
+  output$daily <- renderHighchart({
+    activity_chart(
+      scenario_data(initial_growth),
+      observations,
+      "Daily activity",
+      "Activity"
+    )
+  })
+  output$total <- renderHighchart({
+    activity_chart(
+      totals_data(scenario_data(initial_growth)),
+      totals_data(observations),
+      "Total by series",
+      "Total activity",
+      type = "bar"
+    )
+  })
+  output$scenario_sparkline <- renderHighchart({
+    sparkline_chart(
+      scenario_data(initial_growth),
+      id = "scenario",
+      name = "Scenario",
+      # Inherit the value box's contrasting text on its primary background.
+      background = "var(--bs-primary)"
+    )
+  })
+  output$reference_sparkline <- renderHighchart({
+    sparkline_chart(
+      observations,
+      id = "reference",
+      name = "Reference",
+      color = hc_theme("bslib")$colors[[2L]]
+    )
+  })
+
+  applied_growth <- reactiveVal(initial_growth)
+  observeEvent(input$apply, {
+    scenario <- scenario_data(input$growth)
+    animation <- if (isTRUE(input$animate)) list(duration = 400) else FALSE
+    highchartProxy("daily", session) |>
+      hcpxy_set_data(
+        "line",
+        scenario,
+        hcaes(x = day, y = value),
+        id = "scenario",
+        redraw = TRUE,
+        animation = animation
+      )
+    highchartProxy("total", session) |>
+      hcpxy_set_data(
+        "bar",
+        totals_data(scenario),
+        hcaes(x = day, y = value),
+        id = "scenario",
+        redraw = TRUE,
+        animation = animation
+      )
+    highchartProxy("scenario_sparkline", session) |>
+      hcpxy_set_data(
+        "area",
+        scenario,
+        hcaes(x = day, y = value),
+        id = "scenario",
+        redraw = TRUE,
+        animation = animation
+      )
+    applied_growth(input$growth)
+  })
+  output$scenario_total <- renderText({
+    format(
+      sum(scenario_data(applied_growth())$value),
+      big.mark = ",",
+      nsmall = 1,
+      trim = TRUE
+    )
   })
 }
 
@@ -277,7 +568,8 @@ shinyApp(ui, server)
 
 If the project uses a `_brand.yml`, put the same choices there and use
 `theme = bs_theme(version = 5, brand = TRUE)`. The chart takes the
-values that bslib applies to the page. A standalone HTML widget uses the
+values that bslib applies to the page; it does not need a separate copy
+of the brand palette or typography. A standalone HTML widget uses the
 preset’s fallback colors and system font.
 
 ``` yaml
@@ -288,42 +580,65 @@ typography:
 ```
 
 In a multi-user Shiny app, apply per-user choices with
-`hc_add_theme(theme = input$preset)` inside
+`hc_add_theme("bslib")` inside
 [`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md).
 The setter changes an R process option shared by its sessions.
+
+## Sparklines
+
+Use `sparkline` for a compact chart without titles, axis labels or a
+legend. Its tooltip shows a single value and stays within the chart at
+either edge. `sparkline_vb` inherits these defaults and adds hidden
+axes, a white area gradient and a wider tooltip outline for a colored
+value box. Both names share the same base definition.
+
+The outlined tooltip can also be reused with another series color, as in
+the Shiny example above:
+
+``` r
+
+compact_theme <- hc_theme(
+  "sparkline",
+  tooltip = hc_theme("sparkline_vb")$tooltip
+)
+```
+
+When combining it with `bslib`, match the tooltip text and outline to
+its container’s text and background colors. Explicit chart options still
+take precedence over the compact preset.
 
 ## The collection
 
 Choose a preset below; every theme uses the same sales data.
 
-- [538](#tab-3908-1)
-- [alone](#tab-3908-2)
-- [bloom](#tab-3908-3)
-- [bslib](#tab-3908-4)
-- [carbon](#tab-3908-5)
-- [chalk](#tab-3908-6)
-- [cloudscape](#tab-3908-7)
-- [darkunica](#tab-3908-8)
-- [db](#tab-3908-9)
-- [economist](#tab-3908-10)
-- [elementary](#tab-3908-11)
-- [ffx](#tab-3908-12)
-- [flat](#tab-3908-13)
-- [flatdark](#tab-3908-14)
-- [ft](#tab-3908-15)
-- [ggplot2](#tab-3908-16)
-- [google](#tab-3908-17)
-- [gridlight](#tab-3908-18)
-- [handdrawn](#tab-3908-19)
-- [hcrt](#tab-3908-20)
-- [monokai](#tab-3908-21)
-- [null](#tab-3908-22)
-- [sandsignika](#tab-3908-23)
-- [smpl](#tab-3908-24)
-- [sparkline_vb](#tab-3908-25)
-- [sparkline](#tab-3908-26)
-- [superheroes](#tab-3908-27)
-- [tufte](#tab-3908-28)
+- [538](#tab-3687-1)
+- [alone](#tab-3687-2)
+- [bloom](#tab-3687-3)
+- [bslib](#tab-3687-4)
+- [carbon](#tab-3687-5)
+- [chalk](#tab-3687-6)
+- [cloudscape](#tab-3687-7)
+- [darkunica](#tab-3687-8)
+- [db](#tab-3687-9)
+- [economist](#tab-3687-10)
+- [elementary](#tab-3687-11)
+- [ffx](#tab-3687-12)
+- [flat](#tab-3687-13)
+- [flatdark](#tab-3687-14)
+- [ft](#tab-3687-15)
+- [ggplot2](#tab-3687-16)
+- [google](#tab-3687-17)
+- [gridlight](#tab-3687-18)
+- [handdrawn](#tab-3687-19)
+- [hcrt](#tab-3687-20)
+- [monokai](#tab-3687-21)
+- [null](#tab-3687-22)
+- [sandsignika](#tab-3687-23)
+- [smpl](#tab-3687-24)
+- [sparkline_vb](#tab-3687-25)
+- [sparkline](#tab-3687-26)
+- [superheroes](#tab-3687-27)
+- [tufte](#tab-3687-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to

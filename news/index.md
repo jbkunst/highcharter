@@ -4,24 +4,10 @@
 
 Bundled Highcharts JS: 13.1.1.
 
-### Upgrading highcharter from CRAN 0.9.5
-
-- CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to
-  Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 13.1.1.
-- highcharter now requires R 4.1 or later. New code can use the base R
-  pipe `|>`. Packages that import `%>%` from highcharter should import
-  it from magrittr instead.
-- Charts, Stock, Maps and Gantt share one JavaScript bundle with
-  accessibility enabled. Use
-  [`highchartstock()`](https://jkunst.com/highcharter/reference/highchartstock.md)
-  for Stock Tools and technical indicators.
-- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) now
-  draws fitted decision trees, random forest error curves, glmnet
-  cross-validation intervals, cluster dendrograms and phylogenies.
-- The existing [highcharter migration guide](#migrate-highcharter-calls)
-  from the `0.12.6.x` line remains valid for `0.13.1.0`. The [Highcharts
-  JS 13 compatibility notes](#highcharts-js-13) cover adjustments to the
-  bundled JavaScript library.
+The existing [highcharter migration guide](#migrate-highcharter-calls)
+from `0.12.6.x` remains valid. This bundle update introduces no
+additional R API migration. See the [Highcharts JS 13 compatibility
+notes](#highcharts-js-13) for adjustments to the JavaScript library.
 
 ### Breaking changes
 
@@ -36,7 +22,80 @@ Bundled Highcharts JS: 13.1.1.
   [Highcharts JS 13 compatibility notes](#highcharts-js-13) for custom
   JavaScript formatters and styling.
 
+### Changes
+
+#### Highcharts JS
+
+- Updated the shared Charts, Stock, Maps and Gantt bundle from
+  Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators,
+  toolbar and assets. The separate data-sorting module introduced in v13
+  is included in the shared bundle, so `dataSorting` remains available
+  to all widgets.
+
 #### highcharter (R package)
+
+- The `bslib` theme hides markers on line and spline series, uses subtle
+  gridlines on both axes derived from the app’s text and background
+  colors, and uses regular-weight titles, subtitles, axis text, data
+  labels, legends and default tooltips. Explicit chart options and
+  custom tooltip formats take precedence. The existing app font,
+  background and series-color behavior is unchanged.
+- `sparkline_vb` now inherits the shared `sparkline` defaults, including
+  its compact, single-value tooltip and positioning within the chart.
+  The value-box variant retains its white gradient and wider tooltip
+  outline. Both preset names remain available.
+
+### Bug fixes
+
+- [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
+  clears previous point highlights when moving between linked charts or
+  leaving them. Shared tooltips no longer leave a trail of markers or
+  inactive series behind.
+
+### Highcharts JS 13 compatibility notes
+
+These adjustments apply when updating the bundled JavaScript library
+from Highcharts 12.6.2 to 13.1.1. Existing highcharter R function
+signatures are unchanged by this update.
+
+For solid gauges, use percentage strings such as `radius = "100%"` and
+`innerRadius = "60%"` to preserve relative sizes. Set `pane.innerSize`
+explicitly when the arc must match an existing pane background. To
+retain the previous gauge design, see Highcharts’ [v12 pane
+compatibility
+example](https://www.highcharts.com/samples/highcharts/pane/v12-design-compatibility).
+
+Update CSS targeting the old `useHTML` wrapper from `span` to `div`. Use
+`dataLabels.distance` for spacing between labels and points. In custom
+stack-label formatters, replace `this.isNegative` with `this.total < 0`.
+See the upstream [v13.0
+notes](https://changelog.highcharts.com/highcharts/13.0.0/) and [v13.1
+notes](https://changelog.highcharts.com/highcharts/13.1.0/).
+
+## highcharter 0.12.6.1
+
+Bundled Highcharts JS: 12.6.2.
+
+These entries record development on the `0.12.6.x` line before
+`0.13.1.0`, including R changes accumulated since CRAN 0.9.5. The
+initial development updates below used Highcharts JS 12.6.0.
+
+### Upgrading highcharter from CRAN 0.9.5
+
+- CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to
+  Highcharts JS 12.6.0 in highcharter 0.12.6.1 and later bundled 12.6.2.
+- highcharter now requires R 4.1 or later. New code can use the base R
+  pipe `|>`. Packages that import `%>%` from highcharter should import
+  it from magrittr instead.
+- Charts, Stock, Maps and Gantt share one JavaScript bundle with
+  accessibility enabled. Use
+  [`highchartstock()`](https://jkunst.com/highcharter/reference/highchartstock.md)
+  for Stock Tools and technical indicators.
+- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) now
+  draws fitted decision trees, random forest error curves, glmnet
+  cross-validation intervals, cluster dendrograms and phylogenies.
+
+### Breaking changes
 
 - With an empty mapping,
   [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) and
@@ -313,12 +372,6 @@ Bundled Highcharts JS: 13.1.1.
 
 ### Changes
 
-- Updated the shared Charts, Stock, Maps and Gantt bundle from
-  Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators,
-  toolbar and assets. The separate data-sorting module introduced in v13
-  is included in the shared bundle, so `dataSorting` remains available
-  to all widgets.
-
 - Export menu buttons now have a transparent background at rest. On
   pages with Bootstrap 5 variables, including bslib Shiny apps, their
   icons and hover/open backgrounds follow the page’s light or dark mode.
@@ -581,26 +634,6 @@ Bundled Highcharts JS: 13.1.1.
   labels repeat or cells contain missing values. highcharter no longer
   requires tidyr.
 
-### Highcharts JS 13 compatibility notes
-
-These adjustments apply when updating the bundled JavaScript library
-from Highcharts 12.6.2 to 13.1.1. Existing highcharter R function
-signatures are unchanged by this update.
-
-For solid gauges, use percentage strings such as `radius = "100%"` and
-`innerRadius = "60%"` to preserve relative sizes. Set `pane.innerSize`
-explicitly when the arc must match an existing pane background. To
-retain the previous gauge design, see Highcharts’ [v12 pane
-compatibility
-example](https://www.highcharts.com/samples/highcharts/pane/v12-design-compatibility).
-
-Update CSS targeting the old `useHTML` wrapper from `span` to `div`. Use
-`dataLabels.distance` for spacing between labels and points. In custom
-stack-label formatters, replace `this.isNegative` with `this.total < 0`.
-See the upstream [v13.0
-notes](https://changelog.highcharts.com/highcharts/13.0.0/) and [v13.1
-notes](https://changelog.highcharts.com/highcharts/13.1.0/).
-
 ### Migration guide
 
 The highcharter migration guide from the `0.12.6.x` line remains valid
@@ -690,16 +723,16 @@ Joshua Kunst
 | Paul Campbell | The Shiny proxies for updating series data and redrawing charts. | [proxy methods](https://github.com/jbkunst/highcharter/commit/f0838eefc4d107f2f9133f61b64b6a65ddb233e6) |
 | Marc Kupietz | CRAN check fixes, including an S3 method naming correction. | [PR](https://github.com/jbkunst/highcharter/pull/843) [\#843](https://github.com/jbkunst/highcharter/issues/843) |
 
-## highcharter 0.12.6.1
+### Initial development updates
 
 Bundled Highcharts JS: 12.6.0.
 
-### Changes
+#### Changes
 
 - The GitHub development version updated the R option wrappers for
   Highcharts JS 12.6.0.
 
-### Breaking changes
+#### Breaking changes
 
 - Removed `hc_labels()` in favor of
   [`hc_annotations()`](https://jkunst.com/highcharter/reference/hc_annotations.md).
@@ -707,11 +740,11 @@ Bundled Highcharts JS: 12.6.0.
   option was removed. Users should migrate custom chart labels to
   annotations.
 
-### Package requirements
+#### Package requirements
 
 - Updated `Depends` to require R 4.1.0 or later (`R (>= 4.1.0)`).
 
-### Bugs
+#### Bugs
 
 - This version incorporated the 0.9.5 CRAN fix for HTTP 403 errors in
   [`download_map_data()`](https://jkunst.com/highcharter/reference/download_map_data.md).

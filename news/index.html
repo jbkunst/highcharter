@@ -67,15 +67,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.1.0" id="highcharter-01310">highcharter 0.13.1.0<a class="anchor" aria-label="anchor" href="#highcharter-01310"></a></h2>
 <p>Bundled Highcharts JS: 13.1.1.</p>
-<div class="section level3">
-<h3 id="upgrading-highcharter-from-cran-0-13-1-0">Upgrading highcharter from CRAN 0.9.5<a class="anchor" aria-label="anchor" href="#upgrading-highcharter-from-cran-0-13-1-0"></a></h3>
-<ul><li>CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to Highcharts JS 12.6.0 in highcharter 0.12.6.1 and now bundles 13.1.1.</li>
-<li>highcharter now requires R 4.1 or later. New code can use the base R pipe <code>|&gt;</code>. Packages that import <code>%&gt;%</code> from highcharter should import it from magrittr instead.</li>
-<li>Charts, Stock, Maps and Gantt share one JavaScript bundle with accessibility enabled. Use <code><a href="../reference/highchartstock.html">highchartstock()</a></code> for Stock Tools and technical indicators.</li>
-<li>
-<code><a href="../reference/hchart.html">hchart()</a></code> now draws fitted decision trees, random forest error curves, glmnet cross-validation intervals, cluster dendrograms and phylogenies.</li>
-<li>The existing <a href="#migrate-highcharter-calls">highcharter migration guide</a> from the <code>0.12.6.x</code> line remains valid for <code>0.13.1.0</code>. The <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> cover adjustments to the bundled JavaScript library.</li>
-</ul></div>
+<p>The existing <a href="#migrate-highcharter-calls">highcharter migration guide</a> from <code>0.12.6.x</code> remains valid. This bundle update introduces no additional R API migration. See the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for adjustments to the JavaScript library.</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-13-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-13-1-0"></a></h3>
 <div class="section level4">
@@ -84,8 +76,47 @@
 <li>Highcharts now wraps <code>useHTML</code> content in a <code>div</code> instead of a <code>span</code>. Existing R functions and <code>useHTML = TRUE</code> options are unchanged.</li>
 <li>Highcharts removed <code>StackItemObject.isNegative</code> in v13.1. See the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for custom JavaScript formatters and styling.</li>
 </ul></div>
+</div>
+<div class="section level3">
+<h3 id="changes-0-13-1-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-1-0"></a></h3>
+<div class="section level4">
+<h4 id="highcharts-js-0-13-1-0-1">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0-1"></a></h4>
+<ul><li>Updated the shared Charts, Stock, Maps and Gantt bundle from Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators, toolbar and assets. The separate data-sorting module introduced in v13 is included in the shared bundle, so <code>dataSorting</code> remains available to all widgets.</li>
+</ul></div>
 <div class="section level4">
 <h4 id="highcharter-r-package-0-13-1-0">highcharter (R package)<a class="anchor" aria-label="anchor" href="#highcharter-r-package-0-13-1-0"></a></h4>
+<ul><li>The <code>bslib</code> theme hides markers on line and spline series, uses subtle gridlines on both axes derived from the app’s text and background colors, and uses regular-weight titles, subtitles, axis text, data labels, legends and default tooltips. Explicit chart options and custom tooltip formats take precedence. The existing app font, background and series-color behavior is unchanged.</li>
+<li>
+<code>sparkline_vb</code> now inherits the shared <code>sparkline</code> defaults, including its compact, single-value tooltip and positioning within the chart. The value-box variant retains its white gradient and wider tooltip outline. Both preset names remain available.</li>
+</ul></div>
+</div>
+<div class="section level3">
+<h3 id="bug-fixes-0-13-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-13-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/hc_connect.html">hc_connect()</a></code> clears previous point highlights when moving between linked charts or leaving them. Shared tooltips no longer leave a trail of markers or inactive series behind.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="highcharts-js-compatibility-notes-0-13-1-0">Highcharts JS 13 compatibility notes<a class="anchor" aria-label="anchor" href="#highcharts-js-compatibility-notes-0-13-1-0"></a></h3>
+<p><a id="highcharts-js-13"></a></p>
+<p>These adjustments apply when updating the bundled JavaScript library from Highcharts 12.6.2 to 13.1.1. Existing highcharter R function signatures are unchanged by this update.</p>
+<p>For solid gauges, use percentage strings such as <code>radius = "100%"</code> and <code>innerRadius = "60%"</code> to preserve relative sizes. Set <code>pane.innerSize</code> explicitly when the arc must match an existing pane background. To retain the previous gauge design, see Highcharts’ <a href="https://www.highcharts.com/samples/highcharts/pane/v12-design-compatibility" class="external-link">v12 pane compatibility example</a>.</p>
+<p>Update CSS targeting the old <code>useHTML</code> wrapper from <code>span</code> to <code>div</code>. Use <code>dataLabels.distance</code> for spacing between labels and points. In custom stack-label formatters, replace <code>this.isNegative</code> with <code>this.total &lt; 0</code>. See the upstream <a href="https://changelog.highcharts.com/highcharts/13.0.0/" class="external-link">v13.0 notes</a> and <a href="https://changelog.highcharts.com/highcharts/13.1.0/" class="external-link">v13.1 notes</a>.</p>
+</div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.12.6.1" id="highcharter-01261">highcharter 0.12.6.1<a class="anchor" aria-label="anchor" href="#highcharter-01261"></a></h2>
+<p>Bundled Highcharts JS: 12.6.2.</p>
+<p>These entries record development on the <code>0.12.6.x</code> line before <code>0.13.1.0</code>, including R changes accumulated since CRAN 0.9.5. The initial development updates below used Highcharts JS 12.6.0.</p>
+<div class="section level3">
+<h3 id="upgrading-highcharter-from-cran-0-12-6-1">Upgrading highcharter from CRAN 0.9.5<a class="anchor" aria-label="anchor" href="#upgrading-highcharter-from-cran-0-12-6-1"></a></h3>
+<ul><li>CRAN 0.9.5 shipped Highcharts JS 9.3.1. Development on GitHub moved to Highcharts JS 12.6.0 in highcharter 0.12.6.1 and later bundled 12.6.2.</li>
+<li>highcharter now requires R 4.1 or later. New code can use the base R pipe <code>|&gt;</code>. Packages that import <code>%&gt;%</code> from highcharter should import it from magrittr instead.</li>
+<li>Charts, Stock, Maps and Gantt share one JavaScript bundle with accessibility enabled. Use <code><a href="../reference/highchartstock.html">highchartstock()</a></code> for Stock Tools and technical indicators.</li>
+<li>
+<code><a href="../reference/hchart.html">hchart()</a></code> now draws fitted decision trees, random forest error curves, glmnet cross-validation intervals, cluster dendrograms and phylogenies.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="breaking-changes-0-12-6-1">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-12-6-1"></a></h3>
 <ul><li><p>With an empty mapping, <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hcpxy_set_data.html">hcpxy_set_data()</a></code> now pass a data frame’s <code>color</code> column directly to Highcharts as the point color, matching <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. In tooltips for these points, use <code>{point.color}</code> in place of <code>{point.colorv}</code>. With a mapping such as <code>hcaes(x, y)</code>, an unmapped <code>color</code> column remains available as <code>{point.colorv}</code>.</p></li>
 <li><p>Treemaps and sunbursts use one color from the chart theme per first-level group. Children inherit their parent’s color. <code><a href="../reference/data_to_hierarchical.html">data_to_hierarchical()</a></code> now omits the node’s <code>color</code> field by default. To fix colors explicitly, pass a vector to its <code>colors</code> argument. This replaces the <code>highcharter.color_palette</code> option.</p></li>
 <li><p>Removed the R options <code>highcharter.verbose</code>, <code>highcharter.debug</code> and <code>highcharter.download_map_data</code>. For indented widget JSON, use <code>options(htmlwidgets.TOJSON_ARGS = list(pretty = TRUE))</code>. For maps outside the package, <code><a href="../reference/hcmap.html">hcmap()</a></code> downloads in R by default. Pass <code>map_source = "cdn"</code> to load the map in the browser.</p></li>
@@ -108,9 +139,8 @@
 <li><p>The <code>fast</code> argument for data-frame series has been removed. Omit it in <code><a href="../reference/hchart.html">hchart()</a></code> and <code><a href="../reference/hc_add_series.html">hc_add_series()</a></code>. Their point data stay editable as R lists until the widget is serialized.</p></li>
 <li><p>This release replaces the per-preset constructors with one public constructor. The collection keeps <code>tufte</code> as its single Tufte preset. The theme vignette shows how to recreate the former <code>tufte2</code> bar style. This release refreshes <code>ft</code> and <code>economist</code> and adds <code>carbon</code>, <code>cloudscape</code> and <code>bslib</code>. Cloudscape uses the AWS chart palette and Open Sans, with circular markers and gridlines on both axes. The bslib preset inherits Bootstrap colors and the base font.</p></li>
 </ul></div>
-</div>
 <div class="section level3">
-<h3 id="new-features-0-13-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-1-0"></a></h3>
+<h3 id="new-features-0-12-6-1">New features<a class="anchor" aria-label="anchor" href="#new-features-0-12-6-1"></a></h3>
 <ul><li><p><code><a href="../reference/hc_connect.html">hc_connect()</a></code> links tooltips, crosshairs, X zoom and legend visibility across widgets in HTML documents, including separate Quarto chunks.</p></li>
 <li><p><code><a href="../reference/hchart.html">hchart()</a></code> accepts <code>type = "treegraph"</code> for cluster trees to use a native layout by tree depth, and <code>type = "networkgraph"</code> for igraph networks to arrange nodes in the browser. Existing layouts remain the defaults.</p></li>
 <li><p><code><a href="../reference/hchart.html">hchart()</a></code> draws the counterfactual prediction, pointwise effect and cumulative effect from a <code>CausalImpact</code> fit with posterior intervals and a marker at the start of the intervention (<a href="https://github.com/jbkunst/highcharter/issues/274" class="external-link">#274</a>).</p></li>
@@ -134,9 +164,8 @@
 <li><p>X-range series accept <code>Date</code> and <code>POSIXt</code> columns for both interval ends (<code>x</code> and <code>x2</code>).</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="changes-0-13-1-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-1-0"></a></h3>
-<ul><li><p>Updated the shared Charts, Stock, Maps and Gantt bundle from Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators, toolbar and assets. The separate data-sorting module introduced in v13 is included in the shared bundle, so <code>dataSorting</code> remains available to all widgets.</p></li>
-<li><p>Export menu buttons now have a transparent background at rest. On pages with Bootstrap 5 variables, including bslib Shiny apps, their icons and hover/open backgrounds follow the page’s light or dark mode. Explicit Highcharts button styles still take precedence.</p></li>
+<h3 id="changes-0-12-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-0-12-6-1"></a></h3>
+<ul><li><p>Export menu buttons now have a transparent background at rest. On pages with Bootstrap 5 variables, including bslib Shiny apps, their icons and hover/open backgrounds follow the page’s light or dark mode. Explicit Highcharts button styles still take precedence.</p></li>
 <li><p>Cluster dendrograms use a native treegraph with rectangular branches at the observed merge heights. Set <code>link$type</code> to change the branch shape.</p></li>
 <li><p>Data-frame charts and empirical distributions use the Highcharts legend default. A single standalone line, column or scatter series now appears in the legend. Supply <code>name</code> to label it or <code>showInLegend = FALSE</code> to hide it.</p></li>
 <li><p>For matrices without row or column names, <code><a href="../reference/hchart.html">hchart()</a></code> fits the axes to the grid in heatmap, tilemap and contour charts. The axes can still expand when adding another series.</p></li>
@@ -159,7 +188,7 @@
 <li><p>Attaching highcharter in an interactive session points to <code><a href="../reference/highcharter.html">?highcharter</a></code> for the licensing terms of the R package and the bundled Highcharts library.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-0-13-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-13-1-0"></a></h3>
+<h3 id="bug-fixes-0-12-6-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-12-6-1"></a></h3>
 <ul><li><p><code><a href="../reference/hchart.survfit.html">hchart.survfit()</a></code> with <code>fun = "logpct"</code> uses a logarithmic percentage y-axis and maps non-positive values to <code>NA</code> (<a href="https://github.com/jbkunst/highcharter/issues/854" class="external-link">#854</a>, <a href="https://github.com/chenyangsu" class="external-link">@chenyangsu</a>).</p></li>
 <li><p>Spanish, Portuguese and Japanese presets translate the sound playback and MIDI download menu items.</p></li>
 <li><p>Motion playback controls use the chart theme’s base color and font.</p></li>
@@ -199,14 +228,7 @@
 <li><p>Matrix heatmaps now use matrix positions directly, including when labels repeat or cells contain missing values. highcharter no longer requires tidyr.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="highcharts-js-compatibility-notes-0-13-1-0">Highcharts JS 13 compatibility notes<a class="anchor" aria-label="anchor" href="#highcharts-js-compatibility-notes-0-13-1-0"></a></h3>
-<p><a id="highcharts-js-13"></a></p>
-<p>These adjustments apply when updating the bundled JavaScript library from Highcharts 12.6.2 to 13.1.1. Existing highcharter R function signatures are unchanged by this update.</p>
-<p>For solid gauges, use percentage strings such as <code>radius = "100%"</code> and <code>innerRadius = "60%"</code> to preserve relative sizes. Set <code>pane.innerSize</code> explicitly when the arc must match an existing pane background. To retain the previous gauge design, see Highcharts’ <a href="https://www.highcharts.com/samples/highcharts/pane/v12-design-compatibility" class="external-link">v12 pane compatibility example</a>.</p>
-<p>Update CSS targeting the old <code>useHTML</code> wrapper from <code>span</code> to <code>div</code>. Use <code>dataLabels.distance</code> for spacing between labels and points. In custom stack-label formatters, replace <code>this.isNegative</code> with <code>this.total &lt; 0</code>. See the upstream <a href="https://changelog.highcharts.com/highcharts/13.0.0/" class="external-link">v13.0 notes</a> and <a href="https://changelog.highcharts.com/highcharts/13.1.0/" class="external-link">v13.1 notes</a>.</p>
-</div>
-<div class="section level3">
-<h3 id="migration-guide-0-13-1-0">Migration guide<a class="anchor" aria-label="anchor" href="#migration-guide-0-13-1-0"></a></h3>
+<h3 id="migration-guide-0-12-6-1">Migration guide<a class="anchor" aria-label="anchor" href="#migration-guide-0-12-6-1"></a></h3>
 <p><a id="migrate-highcharter-calls"></a></p>
 <p>The highcharter migration guide from the <code>0.12.6.x</code> line remains valid for <code>0.13.1.0</code>. It summarizes R API changes accumulated since highcharter 0.9.5. The first column includes calls exported by CRAN 0.9.5. Some of these were already deprecated in that version.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Previous call</th>
@@ -309,7 +331,7 @@
 <p>The reverse-dependency review found calls to the removed theme constructors in highdir and UnalR. Their integrations need the replacements above. AovBay also references the previously removed <code>hcboxplot()</code> helper. Its <code>hc_yAxis_multiples()</code> call should use <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code>.</p>
 </div>
 <div class="section level3">
-<h3 id="contributor-acknowledgements-0-13-1-0">Contributor acknowledgements<a class="anchor" aria-label="anchor" href="#contributor-acknowledgements-0-13-1-0"></a></h3>
+<h3 id="contributor-acknowledgements-0-12-6-1">Contributor acknowledgements<a class="anchor" aria-label="anchor" href="#contributor-acknowledgements-0-12-6-1"></a></h3>
 <p>A special thank you to everyone who helped build highcharter in its early years, before AI coding assistants were commonplace. Dean shared his work on boxplots, Adline made it possible to plot a matrix as a heatmap, and Paul helped Shiny users update a chart without rebuilding it. Those features grew out of people taking the time to share an example, write a patch or work through a bug together.</p>
 <p>I’m grateful to each of you who did that early work and to everyone who has kept the package working since. Thank you for your time and generosity.</p>
 <p>Joshua Kunst</p>
@@ -370,28 +392,28 @@
 <td>CRAN check fixes, including an S3 method naming correction.</td>
 <td><a href="https://github.com/jbkunst/highcharter/pull/843" class="external-link">PR </a><a href="https://github.com/jbkunst/highcharter/issues/843" class="external-link">#843</a></td>
 </tr></tbody></table></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.12.6.1" id="highcharter-01261">highcharter 0.12.6.1<a class="anchor" aria-label="anchor" href="#highcharter-01261"></a></h2>
-<p>Bundled Highcharts JS: 12.6.0.</p>
 <div class="section level3">
-<h3 id="changes-0-12-6-1">Changes<a class="anchor" aria-label="anchor" href="#changes-0-12-6-1"></a></h3>
+<h3 id="initial-development-updates-0-12-6-1">Initial development updates<a class="anchor" aria-label="anchor" href="#initial-development-updates-0-12-6-1"></a></h3>
+<p>Bundled Highcharts JS: 12.6.0.</p>
+<div class="section level4">
+<h4 id="changes-0-12-6-1-1">Changes<a class="anchor" aria-label="anchor" href="#changes-0-12-6-1-1"></a></h4>
 <ul><li>The GitHub development version updated the R option wrappers for Highcharts JS 12.6.0.</li>
 </ul></div>
-<div class="section level3">
-<h3 id="breaking-changes-0-12-6-1">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-12-6-1"></a></h3>
+<div class="section level4">
+<h4 id="breaking-changes-0-12-6-1-1">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-12-6-1-1"></a></h4>
 <ul><li>Removed <code>hc_labels()</code> in favor of <code><a href="../reference/hc_annotations.html">hc_annotations()</a></code>. This follows the Highcharts API change where the top-level <code>labels</code> option was removed. Users should migrate custom chart labels to annotations.</li>
 </ul></div>
-<div class="section level3">
-<h3 id="package-requirements-0-12-6-1">Package requirements<a class="anchor" aria-label="anchor" href="#package-requirements-0-12-6-1"></a></h3>
+<div class="section level4">
+<h4 id="package-requirements-0-12-6-1">Package requirements<a class="anchor" aria-label="anchor" href="#package-requirements-0-12-6-1"></a></h4>
 <ul><li>Updated <code>Depends</code> to require R 4.1.0 or later (<code>R (&gt;= 4.1.0)</code>).</li>
 </ul></div>
-<div class="section level3">
-<h3 id="bugs-0-12-6-1">Bugs<a class="anchor" aria-label="anchor" href="#bugs-0-12-6-1"></a></h3>
+<div class="section level4">
+<h4 id="bugs-0-12-6-1">Bugs<a class="anchor" aria-label="anchor" href="#bugs-0-12-6-1"></a></h4>
 <ul><li>This version incorporated the 0.9.5 CRAN fix for HTTP 403 errors in <code><a href="../reference/download_map_data.html">download_map_data()</a></code>.</li>
 <li>Wrapped examples making network calls in <code>\dontrun{}</code> (<code>get_data_from_map</code> and <code>hc_mapNavigation</code>) to fix CRAN Package Check 403 errors.</li>
 <li>This version also incorporated the 0.9.5 rename from <code>hchart.pca</code> to <code>hchart_pca</code>, which resolved the unregistered S3 method NOTE.</li>
 </ul></div>
+</div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.5" id="highcharter-095">highcharter 0.9.5<a class="anchor" aria-label="anchor" href="#highcharter-095"></a></h2><p class="text-muted">CRAN release: 2026-04-22</p>

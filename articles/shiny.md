@@ -1,9 +1,13 @@
 # Shiny applications
 
 Run the examples below or browse the [Shiny
-gallery](https://jkunst.com/highcharter/articles/shiny-gallery.md). Each
-app has its own folder under [`pkgdown/shiny/` on
+gallery](https://jkunst.com/highcharter/articles/shiny-gallery.md). Most
+apps have their own folder under [`pkgdown/shiny/` on
 GitHub](https://github.com/jbkunst/highcharter/tree/main/pkgdown/shiny).
+App themes uses the installed
+[`inst/examples/theme/`](https://github.com/jbkunst/highcharter/tree/main/inst/examples/theme)
+example, shared with the [Themes
+article](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme).
 The first launch downloads R and its dependencies. The apps use the
 highcharter version documented here.
 
@@ -70,9 +74,24 @@ override these defaults.
 changes an R process option shared by sessions. For a per-session
 preset, apply `hc_add_theme(hc_theme("bslib"))` inside
 [`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md)
-instead. See the [theme
-walkthrough](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme)
-for the Solar cycles app and custom colors and fonts.
+instead, as in the App themes demo below.
+
+Switch between four app themes while the charts keep their data, zoom
+and legend state. Scenario and Reference each have an area sparkline
+below their total, containing only that series.
+[`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
+shares the day and X zoom with Daily activity; each legend item controls
+its matching series in the charts and value boxes. The colors and fonts
+come from
+[`bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html),
+which can also read `_brand.yml`. The [Themes
+article](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme)
+shows this same app and its complete source.
+
+[Open the app in its own
+tab](https://jkunst.com/highcharter/live/theme/index.md) · [View app.R
+on
+GitHub](https://github.com/jbkunst/highcharter/blob/main/inst/examples/theme/app.R)
 
 ## Proxies
 

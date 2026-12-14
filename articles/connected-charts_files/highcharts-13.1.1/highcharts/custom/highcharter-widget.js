@@ -44,9 +44,10 @@
     if (connection.sync.includes('hover')) {
       let lastX;
       function hover(x) {
-        if (x === lastX) return;
+        const receivers = peers('hover');
+        if (x === lastX && receivers.every(other => other.hoverPoint?.x === x)) return;
         lastX = x;
-        for (const other of peers('hover')) {
+        for (const other of receivers) {
           const axis = other.xAxis[0];
           if (!axis) continue;
           const points = [];
@@ -58,10 +59,20 @@
               if (points.length && !other.tooltip?.shared) break;
             }
           }
+          // Tooltip.refresh highlights shared points but does not clear the old
+          // ones. Track them through Highcharts' native hover state so moving
+          // between widgets, leaving a chart and replacing data all clean up.
+          for (const previous of other.hoverPoints || []) {
+            if (!points.includes(previous)) previous.setState();
+          }
+          other.hoverPoints = points.length ? points : undefined;
+          other.hoverPoint = points[0];
+          other.hoverSeries = points[0]?.series;
           if (points.length) {
             other.tooltip?.refresh(other.tooltip.shared ? points : points[0]);
             axis.drawCrosshair(undefined, points[0]);
           } else {
+            other.series.forEach(series => series.setState());
             other.tooltip?.hide(0);
             axis.hideCrosshair();
           }

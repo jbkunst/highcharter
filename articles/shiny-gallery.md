@@ -41,7 +41,7 @@ Zoom from weekly SPY closes to daily prices for the selected dates.
 
 [![](../shiny-gallery/theme.webp)](https://jkunst.com/highcharter/live/theme/index.md)
 
-## Solar cycles
+## App themes
 
-Switch the observatory from daylight to night to see the chart inherit
-the app’s theme.
+Switch app themes without rebuilding connected charts, and compare daily
+activity with series totals.
