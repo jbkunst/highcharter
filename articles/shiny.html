@@ -210,11 +210,6 @@ text.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">temperatures</span>, month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">date</span>, <span class="st">"%m"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span><span class="op">)</span>,</span>
 <span>  <span class="va">mean</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">compact_theme</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span></span>
-<span>  <span class="st">"sparkline"</span>,</span>
-<span>  tooltip <span class="op">=</span> <span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"sparkline_vb"</span><span class="op">)</span><span class="op">$</span><span class="va">tooltip</span></span>
-<span><span class="op">)</span></span>
-<span></span>
 <span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/page.html" class="external-link">page_fluid</a></span><span class="op">(</span></span>
 <span>  theme <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bs_theme</a></span><span class="op">(</span>version <span class="op">=</span> <span class="fl">5</span>, primary <span class="op">=</span> <span class="st">"#365CF5"</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rstudio.github.io/bslib/reference/value_box.html" class="external-link">value_box</a></span><span class="op">(</span></span>
@@ -240,14 +235,11 @@ text.</p>
 <span>      mapping <span class="op">=</span> <span class="fu"><a href="../reference/hcaes.html">hcaes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">month</span>, y <span class="op">=</span> <span class="va">temp_mean</span><span class="op">)</span>,</span>
 <span>      name <span class="op">=</span> <span class="st">"Santiago"</span></span>
 <span>    <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="../reference/hc_add_theme.html">hc_add_theme</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme_merge.html">hc_theme_merge</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"bslib"</span><span class="op">)</span>, <span class="va">compact_theme</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_add_theme.html">hc_add_theme</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme_merge.html">hc_theme_merge</a></span><span class="op">(</span><span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"bslib"</span><span class="op">)</span>, <span class="fu"><a href="../reference/hc_theme.html">hc_theme</a></span><span class="op">(</span><span class="st">"sparkline"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu"><a href="../reference/hc_colors.html">hc_colors</a></span><span class="op">(</span><span class="st">"currentColor"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="../reference/hc_chart.html">hc_chart</a></span><span class="op">(</span>backgroundColor <span class="op">=</span> <span class="st">"transparent"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>categories <span class="op">=</span> <span class="va">month.abb</span>, visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="../reference/hc_yAxis.html">hc_yAxis</a></span><span class="op">(</span>visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>categories <span class="op">=</span> <span class="va">month.abb</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu"><a href="../reference/hc_plotOptions.html">hc_plotOptions</a></span><span class="op">(</span></span>
 <span>        area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>          marker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>enabled <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
 <span>          pointPlacement <span class="op">=</span> <span class="st">"on"</span>,</span>
 <span>          lineWidth <span class="op">=</span> <span class="fl">1.5</span>,</span>
 <span>          fillOpacity <span class="op">=</span> <span class="fl">0.25</span>,</span>
@@ -274,17 +266,19 @@ the chart, including for temperatures below zero.
 <code>pointPlacement = "on"</code> removes the half-category padding at
 each end, so the sparkline reaches both side edges while the text keeps
 its own padding.</p>
-<p>The compact preset removes titles, axes and the legend. Borrowing the
-<code>sparkline_vb</code> tooltip keeps it inside the small chart and
-outlines its text; match that outline to the box background. For a
-neutral box like the second one above, use
-<code>var(--bs-body-bg)</code> for the outline and a palette color for
-the series.</p>
+<p>Apply <code>bslib</code> first for app colors and typography, then
+<code>sparkline</code> for hidden axes, tight margins and a tooltip
+without a box. Match the optional text outline to the box background. In
+a neutral box, use <code>var(--bs-body-bg)</code> for the outline; the
+first series can inherit the app’s primary color without calling
+<code><a href="../reference/hc_colors.html">hc_colors()</a></code>.</p>
 <p>For several comparable boxes, set the same <code>min</code> and
 <code>max</code> in <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code>. To connect a box to a
 larger chart, give its series the same <code>id</code> and add
 <code>hc_connect("weather", sync = c("hover", "legend"))</code> to both
-widgets. Use <code>textOutput(..., inline = TRUE)</code> and
+widgets. Set <code>hc_xAxis(crosshair = FALSE)</code> on the sparkline
+to share hover without drawing the larger chart’s guide line in the
+card. Use <code>textOutput(..., inline = TRUE)</code> and
 <code><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderText()</a></code> for a summary that updates when the selected
 city changes, as in the complete dashboard above.</p>
 </div>

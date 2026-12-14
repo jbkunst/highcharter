@@ -67,9 +67,13 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.1.0" id="highcharter-01310">highcharter 0.13.1.0<a class="anchor" aria-label="anchor" href="#highcharter-01310"></a></h2>
 <p>Bundled Highcharts JS: 13.1.1.</p>
-<p>The existing <a href="#migrate-highcharter-calls">highcharter migration guide</a> from <code>0.12.6.x</code> remains valid. This bundle update introduces no additional R API migration. See the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for adjustments to the JavaScript library.</p>
+<p>The existing <a href="#migrate-highcharter-calls">highcharter migration guide</a> from <code>0.12.6.x</code> remains valid. The bundle update itself does not change R function signatures. See the separate preset migrations below and the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for the JavaScript library changes.</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-13-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-13-1-0"></a></h3>
+<div class="section level4">
+<h4 id="theme-presets-0-13-1-0">Theme presets<a class="anchor" aria-label="anchor" href="#theme-presets-0-13-1-0"></a></h4>
+<ul><li>Replace <code>hc_theme("null")</code> with <code>hc_theme("void")</code>, and <code>hc_theme("sparkline_vb")</code> with <code>hc_theme("sparkline")</code>. The compact preset no longer applies a fixed white gradient or tooltip outline for value boxes.</li>
+</ul></div>
 <div class="section level4">
 <h4 id="highcharts-js-0-13-1-0">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0"></a></h4>
 <ul><li>Highcharts v13 changes the default appearance and automatic sizing of gauges and polar panes, and the spacing of data labels. Solid-gauge numeric <code>radius</code> and <code>innerRadius</code> values now mean pixels.</li>
@@ -91,7 +95,7 @@
 <h4 id="highcharter-r-package-0-13-1-0">highcharter (R package)<a class="anchor" aria-label="anchor" href="#highcharter-r-package-0-13-1-0"></a></h4>
 <ul><li>The <code>bslib</code> theme hides markers on line and spline series, uses subtle gridlines on both axes derived from the app’s text and background colors, and uses regular-weight titles, subtitles, axis text, data labels, legends and default tooltips. Explicit chart options and custom tooltip formats take precedence. The existing app font, background and series-color behavior is unchanged.</li>
 <li>
-<code>sparkline_vb</code> now inherits the shared <code>sparkline</code> defaults, including its compact, single-value tooltip and positioning within the chart. The value-box variant retains its white gradient and wider tooltip outline. Both preset names remain available.</li>
+<code>sparkline</code> hides axes, crosshairs and credits. Its compact, single-value tooltip stays inside the chart and inherits the app text style when combined with <code>bslib</code>. Card-specific outlines remain chart options.</li>
 </ul></div>
 </div>
 <div class="section level3">

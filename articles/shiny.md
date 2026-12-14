@@ -125,11 +125,6 @@ monthly <- aggregate(
   transform(temperatures, month = as.integer(format(date, "%m")) - 1L),
   mean
 )
-compact_theme <- hc_theme(
-  "sparkline",
-  tooltip = hc_theme("sparkline_vb")$tooltip
-)
-
 ui <- page_fluid(
   theme = bs_theme(version = 5, primary = "#365CF5"),
   value_box(
@@ -155,14 +150,11 @@ server <- function(input, output, session) {
       mapping = hcaes(x = month, y = temp_mean),
       name = "Santiago"
     ) |>
-      hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
+      hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
       hc_colors("currentColor") |>
-      hc_chart(backgroundColor = "transparent") |>
-      hc_xAxis(categories = month.abb, visible = FALSE) |>
-      hc_yAxis(visible = FALSE) |>
+      hc_xAxis(categories = month.abb) |>
       hc_plotOptions(
         area = list(
-          marker = list(enabled = FALSE),
           pointPlacement = "on",
           lineWidth = 1.5,
           fillOpacity = 0.25,
@@ -191,17 +183,20 @@ including for temperatures below zero. `pointPlacement = "on"` removes
 the half-category padding at each end, so the sparkline reaches both
 side edges while the text keeps its own padding.
 
-The compact preset removes titles, axes and the legend. Borrowing the
-`sparkline_vb` tooltip keeps it inside the small chart and outlines its
-text; match that outline to the box background. For a neutral box like
-the second one above, use `var(--bs-body-bg)` for the outline and a
-palette color for the series.
+Apply `bslib` first for app colors and typography, then `sparkline` for
+hidden axes, tight margins and a tooltip without a box. Match the
+optional text outline to the box background. In a neutral box, use
+`var(--bs-body-bg)` for the outline; the first series can inherit the
+app’s primary color without calling
+[`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md).
 
 For several comparable boxes, set the same `min` and `max` in
 [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md). To
 connect a box to a larger chart, give its series the same `id` and add
 `hc_connect("weather", sync = c("hover", "legend"))` to both widgets.
-Use `textOutput(..., inline = TRUE)` and
+Set `hc_xAxis(crosshair = FALSE)` on the sparkline to share hover
+without drawing the larger chart’s guide line in the card. Use
+`textOutput(..., inline = TRUE)` and
 [`renderText()`](https://rdrr.io/pkg/shiny/man/renderPrint.html) for a
 summary that updates when the selected city changes, as in the complete
 dashboard above.

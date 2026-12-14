@@ -1,127 +1,17 @@
 # Chart themes
 
-## Start from a clean R session
+## Predefined themes
 
-Start each example in a fresh R session with
-[`library(highcharter)`](https://jkunst.com/highcharter/). They all plot
-stopping distance against speed using
-[`datasets::cars`](https://rdrr.io/r/datasets/cars.html), which ships
-with R.
-
-**Default.** Omitting the theme uses the package default in a fresh
-session.
-
-``` r
-
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist))
-```
-
-**Preset for one chart.** Carbon supplies its colors, grid and IBM Plex
-Sans.
-
-``` r
-
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(theme = "carbon")
-```
-
-**Preset for subsequent charts.** Set the theme before creating the
-first widget. A later call to
+Apply a preset to one chart with
+[`hc_add_theme()`](https://jkunst.com/highcharter/reference/hc_add_theme.md).
+Use
 [`hc_set_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md)
-affects charts created after it.
-
-``` r
-
-hc_set_theme("carbon")
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist))
-```
-
-**Custom theme with a bundled font.** Select IBM Plex Sans by name even
-when starting from an empty theme.
-
-``` r
-
-team <- hc_theme(
-  colors = c("#005F73", "#CA6702"),
-  chart = list(style = list(fontFamily = "IBM Plex Sans, sans-serif"))
-)
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(team)
-```
-
-**System font.** Keep Carbon’s colors and let the operating system
-choose the typeface. Each viewer sees their own system font.
-
-``` r
-
-team <- hc_theme("carbon", chart = list(style = list(fontFamily = "system-ui")))
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(team)
-```
-
-### Use an external font
-
-Set `fontFamily` to a CSS family name to use a font supplied by the page
-or device. To bring a font with the theme, use
-[`sass::font_google()`](https://rstudio.github.io/sass/reference/font_face.html).
-The same theme works with
-[`hc_add_theme()`](https://jkunst.com/highcharter/reference/hc_add_theme.md)
-and
-[`hc_set_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md).
-
-**Use a font supplied by the viewer or page.** With a plain family name,
-the browser uses Noto Sans where available and `sans-serif` elsewhere.
-
-``` r
-
-team <- hc_theme(
-  chart = list(style = list(fontFamily = "Noto Sans, sans-serif"))
-)
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(team)
-```
-
-**Include Noto Sans with the chart.** With the default `local = TRUE`,
-preparing the font requires an internet connection on the first
-download. The exported chart can then use the included files offline.
-
-``` r
-
-team <- hc_theme(
-  chart = list(
-    style = list(fontFamily = sass::font_google("Noto Sans"))
-  )
-)
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist)) |>
-  hc_add_theme(team)
-```
-
-**Load Noto Sans from Google when the chart opens.** With
-`local = FALSE`, the viewer needs a connection to Google Fonts. This
-example sets the custom theme for subsequent charts.
-
-``` r
-
-team <- hc_theme(
-  chart = list(
-    style = list(fontFamily = sass::font_google("Noto Sans", local = FALSE))
-  )
-)
-hc_set_theme(team)
-hchart(datasets::cars, "scatter", hcaes(x = speed, y = dist))
-```
-
-## Choose a theme
-
-The following gallery uses monthly sales for two regions. Set a default
-at the top of the script. Each widget captures it when you create the
-chart.
+only when you want it to become the default for subsequent widgets. The
+gallery below uses the same monthly sales example at the same size.
 
 ``` r
 
 library(highcharter)
-
-hc_set_theme("ft")
 
 sales_chart <- function(...) {
   highchart(height = 260, ...) |>
@@ -132,64 +22,255 @@ sales_chart <- function(...) {
     hc_add_series(name = "South", data = c(12, 14, 16, 17, 17, 20))
 }
 
-sales_chart()
+sales_chart() |> hc_add_theme("datawrapper")
 ```
 
-To change a single chart, pass a theme to `highchart(theme = ...)` when
-constructing it, or apply one to an existing widget.
+### The collection
+
+Compare the current highcharter presets first, then the other
+adaptations. The three presets taken from Highcharts close the
+collection.
+
+- [datawrapper](#tab-7132-1)
+- [carbon](#tab-7132-2)
+- [cloudscape](#tab-7132-3)
+- [smpl](#tab-7132-4)
+- [hcrt](#tab-7132-5)
+- [tufte](#tab-7132-6)
+- [economist](#tab-7132-7)
+- [ft](#tab-7132-8)
+- [538](#tab-7132-9)
+- [alone](#tab-7132-10)
+- [bloom](#tab-7132-11)
+- [bslib](#tab-7132-12)
+- [chalk](#tab-7132-13)
+- [db](#tab-7132-14)
+- [elementary](#tab-7132-15)
+- [ffx](#tab-7132-16)
+- [flat](#tab-7132-17)
+- [flatdark](#tab-7132-18)
+- [ggplot2](#tab-7132-19)
+- [google](#tab-7132-20)
+- [handdrawn](#tab-7132-21)
+- [monokai](#tab-7132-22)
+- [sparkline](#tab-7132-23)
+- [superheroes](#tab-7132-24)
+- [void](#tab-7132-25)
+- [darkunica](#tab-7132-26)
+- [gridlight](#tab-7132-27)
+- [sandsignika](#tab-7132-28)
+
+Use
+[`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
+list the available preset names.
+
+The FT adaptation uses its web paper color and categorical line palette.
+Its separate bar palette applies to bars and columns with
+`colorByPoint = TRUE`. For several bar series, pass
+`hc_theme("ft")$plotOptions$bar$colors` to
+[`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md).
+The Economist adaptation uses dark and light blue as its first two
+series. It explicitly uses Arial; this is a historical approximation.
+The Economist’s current typography is a custom [A2-TYPE
+design](https://a2-type.co.uk/custom), which is not bundled here. To try
+an offline condensed alternative with the existing assets, use
+`hc_theme("economist", chart = list(style = list(fontFamily = "Roboto Condensed")))`.
+This changes the text’s proportions; it does not reproduce the
+proprietary face. Carbon uses IBM’s categorical sequence and blue
+sequential scale for maps and heatmaps. The editorial presets are
+highcharter adaptations. [FT chart
+colors](https://ft-interactive.github.io/g-chartcolour/) · [The
+Economist on chart
+colors](https://education.economist.com/blog/interviews/tips-for-visualising-data-like-the-economist)
+· [IBM Carbon
+palettes](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes).
+
+For a Carbon map of changes around zero, use a symmetric range and set
+the neutral color at the midpoint. Reversing the signs would reverse the
+interpretation of the two ends of this scale.
 
 ``` r
 
-sales_chart() |> hc_add_theme(theme = "economist")
-```
-
-## Create a theme in R
-
-A theme accepts the same option names as Highcharts. Start from scratch
-or override specific fields of a preset. For example, changing the
-colors below preserves Carbon’s typography, background and gridlines.
-
-``` r
-
-team <- hc_theme(
-  colors = c("#005F73", "#CA6702"),
-  title = list(align = "left"),
-  chart = list(backgroundColor = "transparent")
-)
-
-team_carbon <- hc_theme("carbon", colors = team$colors)
-hc_set_theme(team_carbon)
-sales_chart()
-```
-
-Use `hc_theme_merge(hc_theme("carbon"), team)` to reuse all of the
-options in `team`. Nested fields merge by name. A supplied array
-replaces the previous array, so a two-color palette stays two colors
-long.
-
-## Use system fonts with a preset
-
-To keep Carbon’s palette and gridlines while using the device’s
-interface font, override `chart.style.fontFamily`. A system font needs
-no web font files.
-
-``` r
-
-carbon_system <- hc_theme(
+change_theme <- hc_theme(
   "carbon",
-  chart = list(style = list(fontFamily = "system-ui, sans-serif"))
+  colorAxis = list(
+    min = -10,
+    max = 10,
+    stops = list(list(0, "#491D8B"), list(0.5, "#FFFFFF"), list(1, "#004144"))
+  )
 )
-
-sales_chart(theme = carbon_system)
 ```
 
-Carbon’s title, axis labels and legend inherit this font. Other presets
-can set fonts on individual elements. For example, to change the title
-in `hcrt`, also set
-`title = list(style = list(fontFamily = "system-ui, sans-serif"))`. The
-bundled theme fonts include the Latin subset, including Spanish accents.
-For other scripts the browser can use an installed font, or you can
-request a family explicitly with `sass::font_google("Noto Sans KR")`.
+Use `hc_set_theme("cloudscape")` for the light AWS Cloudscape chart
+palette. The ten series colors follow the order in its Highcharts
+components. The preset also uses Open Sans, a transparent background and
+rounded columns. Like the Carbon preset, this adaptation draws gridlines
+on both axes and uses circles wherever a series displays point markers.
+[Cloudscape chart
+colors](https://cloudscape.design/foundation/visual-foundation/data-vis-colors/)
+· [Cloudscape chart
+styles](https://github.com/cloudscape-design/chart-components/blob/31ed24741b10928d1638245c725c1a0d155b29a4/src/internal/chart-styles.ts).
+
+The `538` and `bloom` presets preserve highcharter’s historical
+FiveThirtyEight and Bloomberg Graphics palettes. The `darkunica`,
+`gridlight` and `sandsignika` presets follow the themes shipped with
+Highcharts 12.6.0.
+
+Tufte uses a gray palette, the Cardo font and small y-axis ticks,
+leaving the plotting area open.
+
+All previews use the same widget height, including `void` and
+`sparkline`. The preset can simplify chart furniture and margins; the
+chart or its container controls the height. The bundled textures work
+offline.
+
+### An editorial Datawrapper-inspired preset
+
+`hc_add_theme("datawrapper")` uses a white background, the packaged
+Latin Roboto font, a thin x-axis baseline and a quiet horizontal grid.
+The y-axis numbers sit inside the left of the panel, just above their
+own gridline (`align = "left"`, `x = 4`, `y = -4`,
+`reserveSpace = FALSE`). This also applies to a single chart at desktop
+widths.
+
+The petrol blue, red and orange are inspired by the reference [area
+chart](https://www.datawrapper.de/docs/how-to-create-an-area-chart).
+They are not an official universal Datawrapper palette. The preset
+leaves scales, stacking, missing observations, legends and annotations
+to the chart.
+
+The runnable recipe is installed at `examples/themes/datawrapper.R`.
+These views use the same real data, series color, range and dimensions
+to compare `smpl` with `datawrapper`:
+
+``` r
+
+passengers <- data.frame(
+  date = seq(as.Date("1949-01-01"), by = "month", length.out = 144),
+  passengers = as.numeric(datasets::AirPassengers)
+)
+
+# Keep the data, series color, range and height identical in both previews.
+passenger_chart <- hchart(
+  passengers,
+  type = "line",
+  mapping = hcaes(x = date, y = passengers),
+  color = "#4D869B",
+  name = "Passengers"
+) |>
+  hc_chart(animation = FALSE) |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
+  hc_size(height = 360) |>
+  hc_title(text = "International air travel") |>
+  hc_subtitle(text = "Monthly passengers, thousands · 1949–1960") |>
+  hc_xAxis(title = list(text = "")) |>
+  hc_yAxis(min = 100, max = 700, title = list(text = "")) |>
+  hc_tooltip(xDateFormat = "%B %Y", valueSuffix = " thousand") |>
+  hc_caption(text = "Source: R datasets::AirPassengers.")
+
+datawrapper_before <- passenger_chart |> hc_add_theme("smpl")
+datawrapper_line <- passenger_chart |> hc_add_theme("datawrapper")
+```
+
+- [smpl](#tab-1438-1)
+- [datawrapper](#tab-1438-2)
+
+The stacked-area example uses the three distinct occupant groups in
+[`datasets::Seatbelts`](https://rdrr.io/r/datasets/UKDriverDeaths.html),
+restricted to 1979–1984. A zero baseline, opaque fills and thin white
+separators belong to this example. Dark direct labels work on all three
+fills at wider sizes; a narrow chart uses the legend instead. The small
+amount of left x-axis padding keeps the filled areas clear of the inside
+y-axis labels without changing the ticks or the observations.
+
+``` r
+
+seatbelts <- window(datasets::Seatbelts, start = c(1979, 1), end = c(1984, 12))
+seatbelts <- data.frame(
+  date = rep(seq(as.Date("1979-01-01"), by = "month", length.out = 72), 3),
+  casualties = as.vector(seatbelts[, c("drivers", "front", "rear")]),
+  occupants = factor(
+    rep(c("Drivers", "Front seat", "Rear seat"), each = 72),
+    levels = c("Drivers", "Front seat", "Rear seat")
+  )
+)
+
+datawrapper_area <- hchart(
+  seatbelts,
+  type = "area",
+  mapping = hcaes(x = date, y = casualties, group = occupants)
+) |>
+  hc_add_theme("datawrapper") |>
+  hc_chart(animation = FALSE) |>
+  hc_size(height = 400) |>
+  hc_title(text = "Road casualties in Great Britain") |>
+  hc_subtitle(
+    text = "People killed or seriously injured per month · 1979–1984"
+  ) |>
+  # Leave a clear strip for the inside labels before the first filled area.
+  hc_xAxis(title = list(text = ""), minPadding = 0.08, maxPadding = 0) |>
+  hc_yAxis(min = 0, title = list(text = "")) |>
+  hc_plotOptions(
+    series = list(animation = FALSE),
+    area = list(
+      stacking = "normal",
+      fillOpacity = 1,
+      lineColor = "#FFFFFF",
+      lineWidth = 1,
+      label = list(
+        enabled = TRUE,
+        onArea = TRUE,
+        connectorAllowed = FALSE,
+        style = list(
+          color = "#111111",
+          fontSize = "13px",
+          fontWeight = "normal"
+        )
+      )
+    )
+  ) |>
+  hc_legend(enabled = FALSE) |>
+  hc_tooltip(
+    shared = TRUE,
+    table = TRUE,
+    xDateFormat = "%B %Y",
+    valueDecimals = 0,
+    valueSuffix = " people"
+  ) |>
+  hc_caption(
+    text = "Source: R datasets::Seatbelts (Durbin & Koopman, 2001)."
+  ) |>
+  # The narrow view identifies all three areas in a conventional legend.
+  hc_responsive(
+    rules = list(list(
+      condition = list(maxWidth = 480),
+      chartOptions = list(
+        legend = list(enabled = TRUE),
+        plotOptions = list(area = list(label = list(enabled = FALSE)))
+      )
+    ))
+  )
+```
+
+#### Right-hand axes and horizontal bars
+
+The inside-left placement is intended for a vertical left y-axis. For a
+right-hand axis or an inverted bar chart, clear its three position
+options and reserve space for the usual outward labels. Explicit chart
+options override the preset:
+
+``` r
+
+datawrapper_line |>
+  hc_yAxis(
+    opposite = TRUE,
+    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
+  )
+```
+
+For a bar chart use the same `labels` override without
+`opposite = TRUE`. Highcharts then chooses the alignment and distance
+for the horizontal axis.
 
 ## Inherit a Shiny app’s theme
 
@@ -331,10 +412,6 @@ sparkline_chart <- function(
   color = "currentColor",
   background = "var(--bs-body-bg)"
 ) {
-  compact_theme <- hc_theme(
-    "sparkline",
-    tooltip = hc_theme("sparkline_vb")$tooltip
-  )
   hchart(
     city_data(city),
     type = "area",
@@ -342,21 +419,14 @@ sparkline_chart <- function(
     id = id,
     name = city
   ) |>
-    hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
+    hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
     hc_colors(color) |>
-    hc_chart(
-      backgroundColor = "transparent",
-      animation = list(duration = 400)
-    ) |>
-    hc_xAxis(categories = month.abb, visible = FALSE) |>
-    hc_yAxis(
-      visible = FALSE,
-      min = temperature_range[1],
-      max = temperature_range[2]
-    ) |>
+    hc_chart(animation = list(duration = 400)) |>
+    # Linked hover defaults to a crosshair unless explicitly disabled.
+    hc_xAxis(categories = month.abb, crosshair = FALSE) |>
+    hc_yAxis(min = temperature_range[1], max = temperature_range[2]) |>
     hc_plotOptions(
       area = list(
-        marker = list(enabled = FALSE),
         pointPlacement = "on",
         lineWidth = 1.5,
         fillOpacity = 0.25,
@@ -561,286 +631,140 @@ In a multi-user Shiny app, apply per-user choices with
 [`renderHighchart()`](https://jkunst.com/highcharter/reference/renderHighchart.md).
 The setter changes an R process option shared by its sessions.
 
-## Sparklines
+### Sparklines in tables and value boxes
 
-Use `sparkline` for a compact chart without titles, axis labels or a
-legend. Its tooltip shows a single value and stays within the chart at
-either edge. `sparkline_vb` inherits these defaults and adds hidden
-axes, a white area gradient and a wider tooltip outline for a colored
-value box. Both names share the same base definition.
-
-The outlined tooltip can also be reused with another series color, as in
-the Shiny example above:
+Use `sparkline` for a compact trend without axes, a crosshair or a
+legend. In a Shiny app, apply the app theme first and the compact preset
+second:
 
 ``` r
 
-compact_theme <- hc_theme(
-  "sparkline",
-  tooltip = hc_theme("sparkline_vb")$tooltip
-)
+chart |>
+  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline")))
 ```
 
-When combining it with `bslib`, match the tooltip text and outline to
-its container’s text and background colors. Explicit chart options still
-take precedence over the compact preset.
+The container sets the height: use the same preset in a short table cell
+or a taller [value
+box](https://jkunst.com/highcharter/articles/shiny.html#value-boxes-with-sparklines).
+Keep the default primary series color on a neutral surface. In a
+primary-colored value box, use `hc_colors("currentColor")` for contrast
+and match the optional tooltip outline to the background. The chart
+still controls date labels, units and the scale. Use `void` for a
+full-size chart that should simply have no axes.
 
-## The collection
+## Create a theme in R
 
-Choose a preset below; every theme uses the same sales data. The main
-presets come first, followed by the other adaptations and compact
-themes. The three presets taken from Highcharts close the collection.
-
-- [carbon](#tab-7303-1)
-- [smpl](#tab-7303-2)
-- [hcrt](#tab-7303-3)
-- [tufte](#tab-7303-4)
-- [datawrapper](#tab-7303-5)
-- [economist](#tab-7303-6)
-- [ft](#tab-7303-7)
-- [538](#tab-7303-8)
-- [alone](#tab-7303-9)
-- [bloom](#tab-7303-10)
-- [bslib](#tab-7303-11)
-- [chalk](#tab-7303-12)
-- [cloudscape](#tab-7303-13)
-- [db](#tab-7303-14)
-- [elementary](#tab-7303-15)
-- [ffx](#tab-7303-16)
-- [flat](#tab-7303-17)
-- [flatdark](#tab-7303-18)
-- [ggplot2](#tab-7303-19)
-- [google](#tab-7303-20)
-- [handdrawn](#tab-7303-21)
-- [monokai](#tab-7303-22)
-- [null](#tab-7303-23)
-- [sparkline_vb](#tab-7303-24)
-- [sparkline](#tab-7303-25)
-- [superheroes](#tab-7303-26)
-- [darkunica](#tab-7303-27)
-- [gridlight](#tab-7303-28)
-- [sandsignika](#tab-7303-29)
-
-Use
-[`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
-list the available preset names.
-
-The FT adaptation uses its web paper color and categorical line palette.
-Its separate bar palette applies to bars and columns with
-`colorByPoint = TRUE`. For several bar series, pass
-`hc_theme("ft")$plotOptions$bar$colors` to
-[`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md).
-The Economist adaptation uses dark and light blue as its first two
-series. It explicitly uses Arial; this is a historical approximation.
-The Economist’s current typography is a custom [A2-TYPE
-design](https://a2-type.co.uk/custom), which is not bundled here. To try
-an offline condensed alternative with the existing assets, use
-`hc_theme("economist", chart = list(style = list(fontFamily = "Roboto Condensed")))`.
-This changes the text’s proportions; it does not reproduce the
-proprietary face. Carbon uses IBM’s categorical sequence and blue
-sequential scale for maps and heatmaps. The editorial presets are
-highcharter adaptations. [FT chart
-colors](https://ft-interactive.github.io/g-chartcolour/) · [The
-Economist on chart
-colors](https://education.economist.com/blog/interviews/tips-for-visualising-data-like-the-economist)
-· [IBM Carbon
-palettes](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes).
-
-For a Carbon map of changes around zero, use a symmetric range and set
-the neutral color at the midpoint. Reversing the signs would reverse the
-interpretation of the two ends of this scale.
+A theme accepts the same option names as Highcharts. Start from scratch
+or override specific fields of a preset. For example, changing the
+colors below preserves Carbon’s typography, background and gridlines.
 
 ``` r
 
-change_theme <- hc_theme(
+team <- hc_theme(
+  colors = c("#005F73", "#CA6702"),
+  title = list(align = "left"),
+  chart = list(backgroundColor = "transparent")
+)
+
+team_carbon <- hc_theme("carbon", colors = team$colors)
+hc_set_theme(team_carbon)
+sales_chart()
+```
+
+Use `hc_theme_merge(hc_theme("carbon"), team)` to reuse all of the
+options in `team`. Nested fields merge by name. A supplied array
+replaces the previous array, so a two-color palette stays two colors
+long.
+
+### Fonts: bundled, system and web
+
+Use a bundled family such as IBM Plex Sans or Roboto by name to keep the
+chart portable. To keep Carbon’s other options but use the device’s
+interface font, override `chart.style.fontFamily`. A system font needs
+no font downloads.
+
+``` r
+
+carbon_system <- hc_theme(
   "carbon",
-  colorAxis = list(
-    min = -10,
-    max = 10,
-    stops = list(list(0, "#491D8B"), list(0.5, "#FFFFFF"), list(1, "#004144"))
-  )
+  chart = list(style = list(fontFamily = "system-ui, sans-serif"))
 )
+
+sales_chart(theme = carbon_system)
 ```
 
-Use `hc_set_theme("cloudscape")` for the light AWS Cloudscape chart
-palette. The ten series colors follow the order in its Highcharts
-components. The preset also uses Open Sans, a transparent background and
-rounded columns. Like the Carbon preset, this adaptation draws gridlines
-on both axes and uses circles wherever a series displays point markers.
-[Cloudscape chart
-colors](https://cloudscape.design/foundation/visual-foundation/data-vis-colors/)
-· [Cloudscape chart
-styles](https://github.com/cloudscape-design/chart-components/blob/31ed24741b10928d1638245c725c1a0d155b29a4/src/internal/chart-styles.ts).
+Carbon’s title, axis labels and legend inherit this font. Other presets
+can set fonts on individual elements. For example, to change the title
+in `hcrt`, also set
+`title = list(style = list(fontFamily = "system-ui, sans-serif"))`. The
+bundled theme fonts include the Latin subset, including Spanish accents.
+For other scripts the browser can use an installed font, or you can
+request a family explicitly with `sass::font_google("Noto Sans KR")`.
 
-The `538` and `bloom` presets preserve highcharter’s historical
-FiveThirtyEight and Bloomberg Graphics palettes. The `darkunica`,
-`gridlight` and `sandsignika` presets follow the themes shipped with
-Highcharts 12.6.0.
+#### Use an external font
 
-Tufte uses a gray palette, the Cardo font and small y-axis ticks,
-leaving the plotting area open.
+Set `fontFamily` to a CSS family name to use a font supplied by the page
+or device. To bring a font with the theme, use
+[`sass::font_google()`](https://rstudio.github.io/sass/reference/font_face.html).
+The same theme works with
+[`hc_add_theme()`](https://jkunst.com/highcharter/reference/hc_add_theme.md)
+and
+[`hc_set_theme()`](https://jkunst.com/highcharter/reference/hc_theme.md).
 
-The remaining presets use the same sales data, except for the compact
-single-series sparkline examples. The white area in `sparkline_vb` is
-shown on a teal value-box background. The chalkboard, paper and sand
-textures are embedded in the widgets and work offline.
-
-## An editorial Datawrapper-inspired preset
-
-`hc_add_theme("datawrapper")` uses a white background, the packaged
-Latin Roboto font, a thin x-axis baseline and a quiet horizontal grid.
-The y-axis numbers sit inside the left of the panel, just above their
-own gridline (`align = "left"`, `x = 4`, `y = -4`,
-`reserveSpace = FALSE`). This also applies to a single chart at desktop
-widths.
-
-The petrol blue, red and orange are inspired by the reference [area
-chart](https://www.datawrapper.de/docs/how-to-create-an-area-chart).
-They are not an official universal Datawrapper palette. The preset
-leaves scales, stacking, missing observations, legends and annotations
-to the chart.
-
-The runnable recipe is installed at `examples/themes/datawrapper.R`.
-These views use the same real data, series color, range and dimensions
-to compare `smpl` with `datawrapper`:
+**Use a font supplied by the viewer or page.** With a plain family name,
+the browser uses Noto Sans where available and `sans-serif` elsewhere.
 
 ``` r
 
-passengers <- data.frame(
-  date = seq(as.Date("1949-01-01"), by = "month", length.out = 144),
-  passengers = as.numeric(datasets::AirPassengers)
+team <- hc_theme(
+  chart = list(style = list(fontFamily = "Noto Sans, sans-serif"))
 )
-
-# Keep the data, series color, range and height identical in both previews.
-passenger_chart <- hchart(
-  passengers,
-  type = "line",
-  mapping = hcaes(x = date, y = passengers),
-  color = "#4D869B",
-  name = "Passengers"
-) |>
-  hc_chart(animation = FALSE) |>
-  hc_plotOptions(series = list(animation = FALSE)) |>
-  hc_size(height = 360) |>
-  hc_title(text = "International air travel") |>
-  hc_subtitle(text = "Monthly passengers, thousands · 1949–1960") |>
-  hc_xAxis(title = list(text = "")) |>
-  hc_yAxis(min = 100, max = 700, title = list(text = "")) |>
-  hc_tooltip(xDateFormat = "%B %Y", valueSuffix = " thousand") |>
-  hc_caption(text = "Source: R datasets::AirPassengers.")
-
-datawrapper_before <- passenger_chart |> hc_add_theme("smpl")
-datawrapper_line <- passenger_chart |> hc_add_theme("datawrapper")
+sales_chart() |>
+  hc_add_theme(team)
 ```
 
-- [smpl](#tab-6877-1)
-- [datawrapper](#tab-6877-2)
-
-The stacked-area example uses the three distinct occupant groups in
-[`datasets::Seatbelts`](https://rdrr.io/r/datasets/UKDriverDeaths.html),
-restricted to 1979–1984. A zero baseline, opaque fills and thin white
-separators belong to this example. Dark direct labels work on all three
-fills at wider sizes; a narrow chart uses the legend instead. The small
-amount of left x-axis padding keeps the filled areas clear of the inside
-y-axis labels without changing the ticks or the observations.
+**Include Noto Sans with the chart.** With the default `local = TRUE`,
+preparing the font requires an internet connection on the first
+download. The exported chart can then use the included files offline.
 
 ``` r
 
-seatbelts <- window(datasets::Seatbelts, start = c(1979, 1), end = c(1984, 12))
-seatbelts <- data.frame(
-  date = rep(seq(as.Date("1979-01-01"), by = "month", length.out = 72), 3),
-  casualties = as.vector(seatbelts[, c("drivers", "front", "rear")]),
-  occupants = factor(
-    rep(c("Drivers", "Front seat", "Rear seat"), each = 72),
-    levels = c("Drivers", "Front seat", "Rear seat")
+team <- hc_theme(
+  chart = list(
+    style = list(fontFamily = sass::font_google("Noto Sans"))
   )
 )
-
-datawrapper_area <- hchart(
-  seatbelts,
-  type = "area",
-  mapping = hcaes(x = date, y = casualties, group = occupants)
-) |>
-  hc_add_theme("datawrapper") |>
-  hc_chart(animation = FALSE) |>
-  hc_size(height = 400) |>
-  hc_title(text = "Road casualties in Great Britain") |>
-  hc_subtitle(
-    text = "People killed or seriously injured per month · 1979–1984"
-  ) |>
-  # Leave a clear strip for the inside labels before the first filled area.
-  hc_xAxis(title = list(text = ""), minPadding = 0.08, maxPadding = 0) |>
-  hc_yAxis(min = 0, title = list(text = "")) |>
-  hc_plotOptions(
-    series = list(animation = FALSE),
-    area = list(
-      stacking = "normal",
-      fillOpacity = 1,
-      lineColor = "#FFFFFF",
-      lineWidth = 1,
-      label = list(
-        enabled = TRUE,
-        onArea = TRUE,
-        connectorAllowed = FALSE,
-        style = list(
-          color = "#111111",
-          fontSize = "13px",
-          fontWeight = "normal"
-        )
-      )
-    )
-  ) |>
-  hc_legend(enabled = FALSE) |>
-  hc_tooltip(
-    shared = TRUE,
-    table = TRUE,
-    xDateFormat = "%B %Y",
-    valueDecimals = 0,
-    valueSuffix = " people"
-  ) |>
-  hc_caption(
-    text = "Source: R datasets::Seatbelts (Durbin & Koopman, 2001)."
-  ) |>
-  # The narrow view identifies all three areas in a conventional legend.
-  hc_responsive(
-    rules = list(list(
-      condition = list(maxWidth = 480),
-      chartOptions = list(
-        legend = list(enabled = TRUE),
-        plotOptions = list(area = list(label = list(enabled = FALSE)))
-      )
-    ))
-  )
+sales_chart() |>
+  hc_add_theme(team)
 ```
 
-### Right-hand axes and horizontal bars
-
-The inside-left placement is intended for a vertical left y-axis. For a
-right-hand axis or an inverted bar chart, clear its three position
-options and reserve space for the usual outward labels. Explicit chart
-options override the preset:
+**Load Noto Sans from Google when the chart opens.** With
+`local = FALSE`, the viewer needs a connection to Google Fonts. This
+example sets the custom theme for subsequent charts.
 
 ``` r
 
-datawrapper_line |>
-  hc_yAxis(
-    opposite = TRUE,
-    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
+team <- hc_theme(
+  chart = list(
+    style = list(fontFamily = sass::font_google("Noto Sans", local = FALSE))
   )
+)
+hc_set_theme(team)
+sales_chart()
 ```
-
-For a bar chart use the same `labels` override without
-`opposite = TRUE`. Highcharts then chooses the alignment and distance
-for the horizontal axis.
 
 ## Migrate an existing script
 
 Replace `hc_theme_ft()` with `hc_theme("ft")`. A previous call to
 `options(highcharter.theme = hc_theme_ft())` becomes
-`hc_set_theme("ft")`. The collection contains 29 presets, including `db`
-(Dotabuff), `ffx` (Firefox), `elementary` (elementary OS) and `google`
-(Google Books Ngram Viewer). To reproduce the former `tufte2` style on a
-column chart, add an x-axis baseline and draw white gridlines over the
-columns.
+`hc_set_theme("ft")`. Replace `hc_theme("null")` with `hc_theme("void")`
+and `hc_theme("sparkline_vb")` with `hc_theme("sparkline")`. The compact
+preset does not apply a fixed white gradient or tooltip outline.
+
+The collection contains 28 presets, including `db` (Dotabuff), `ffx`
+(Firefox), `elementary` (elementary OS) and `google` (Google Books Ngram
+Viewer). To reproduce the former `tufte2` style on a column chart, add
+an x-axis baseline and draw white gridlines over the columns.
 
 ``` r
 

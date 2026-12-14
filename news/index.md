@@ -5,11 +5,19 @@
 Bundled Highcharts JS: 13.1.1.
 
 The existing [highcharter migration guide](#migrate-highcharter-calls)
-from `0.12.6.x` remains valid. This bundle update introduces no
-additional R API migration. See the [Highcharts JS 13 compatibility
-notes](#highcharts-js-13) for adjustments to the JavaScript library.
+from `0.12.6.x` remains valid. The bundle update itself does not change
+R function signatures. See the separate preset migrations below and the
+[Highcharts JS 13 compatibility notes](#highcharts-js-13) for the
+JavaScript library changes.
 
 ### Breaking changes
+
+#### Theme presets
+
+- Replace `hc_theme("null")` with `hc_theme("void")`, and
+  `hc_theme("sparkline_vb")` with `hc_theme("sparkline")`. The compact
+  preset no longer applies a fixed white gradient or tooltip outline for
+  value boxes.
 
 #### Highcharts JS
 
@@ -48,10 +56,10 @@ notes](#highcharts-js-13) for adjustments to the JavaScript library.
   labels, legends and default tooltips. Explicit chart options and
   custom tooltip formats take precedence. The existing app font,
   background and series-color behavior is unchanged.
-- `sparkline_vb` now inherits the shared `sparkline` defaults, including
-  its compact, single-value tooltip and positioning within the chart.
-  The value-box variant retains its white gradient and wider tooltip
-  outline. Both preset names remain available.
+- `sparkline` hides axes, crosshairs and credits. Its compact,
+  single-value tooltip stays inside the chart and inherits the app text
+  style when combined with `bslib`. Card-specific outlines remain chart
+  options.
 
 ### Bug fixes
 
