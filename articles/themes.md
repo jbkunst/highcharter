@@ -22,7 +22,7 @@ sales_chart <- function(...) {
     hc_add_series(name = "South", data = c(12, 14, 16, 17, 17, 20))
 }
 
-sales_chart() |> hc_add_theme("datawrapper")
+sales_chart() |> hc_add_theme("carbon")
 ```
 
 ### The collection
@@ -31,34 +31,34 @@ Compare the current highcharter presets first, then the other
 adaptations. The three presets taken from Highcharts close the
 collection.
 
-- [datawrapper](#tab-7132-1)
-- [carbon](#tab-7132-2)
-- [cloudscape](#tab-7132-3)
-- [smpl](#tab-7132-4)
-- [hcrt](#tab-7132-5)
-- [tufte](#tab-7132-6)
-- [economist](#tab-7132-7)
-- [ft](#tab-7132-8)
-- [538](#tab-7132-9)
-- [alone](#tab-7132-10)
-- [bloom](#tab-7132-11)
-- [bslib](#tab-7132-12)
-- [chalk](#tab-7132-13)
-- [db](#tab-7132-14)
-- [elementary](#tab-7132-15)
-- [ffx](#tab-7132-16)
-- [flat](#tab-7132-17)
-- [flatdark](#tab-7132-18)
-- [ggplot2](#tab-7132-19)
-- [google](#tab-7132-20)
-- [handdrawn](#tab-7132-21)
-- [monokai](#tab-7132-22)
-- [sparkline](#tab-7132-23)
-- [superheroes](#tab-7132-24)
-- [void](#tab-7132-25)
-- [darkunica](#tab-7132-26)
-- [gridlight](#tab-7132-27)
-- [sandsignika](#tab-7132-28)
+- [datawrapper](#tab-7687-1)
+- [carbon](#tab-7687-2)
+- [cloudscape](#tab-7687-3)
+- [smpl](#tab-7687-4)
+- [hcrt](#tab-7687-5)
+- [tufte](#tab-7687-6)
+- [economist](#tab-7687-7)
+- [ft](#tab-7687-8)
+- [538](#tab-7687-9)
+- [alone](#tab-7687-10)
+- [bloom](#tab-7687-11)
+- [bslib](#tab-7687-12)
+- [chalk](#tab-7687-13)
+- [db](#tab-7687-14)
+- [elementary](#tab-7687-15)
+- [ffx](#tab-7687-16)
+- [flat](#tab-7687-17)
+- [flatdark](#tab-7687-18)
+- [ggplot2](#tab-7687-19)
+- [google](#tab-7687-20)
+- [handdrawn](#tab-7687-21)
+- [monokai](#tab-7687-22)
+- [sparkline](#tab-7687-23)
+- [superheroes](#tab-7687-24)
+- [void](#tab-7687-25)
+- [darkunica](#tab-7687-26)
+- [gridlight](#tab-7687-27)
+- [sandsignika](#tab-7687-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
@@ -123,154 +123,6 @@ All previews use the same widget height, including `void` and
 `sparkline`. The preset can simplify chart furniture and margins; the
 chart or its container controls the height. The bundled textures work
 offline.
-
-### An editorial Datawrapper-inspired preset
-
-`hc_add_theme("datawrapper")` uses a white background, the packaged
-Latin Roboto font, a thin x-axis baseline and a quiet horizontal grid.
-The y-axis numbers sit inside the left of the panel, just above their
-own gridline (`align = "left"`, `x = 4`, `y = -4`,
-`reserveSpace = FALSE`). This also applies to a single chart at desktop
-widths.
-
-The petrol blue, red and orange are inspired by the reference [area
-chart](https://www.datawrapper.de/docs/how-to-create-an-area-chart).
-They are not an official universal Datawrapper palette. The preset
-leaves scales, stacking, missing observations, legends and annotations
-to the chart.
-
-The runnable recipe is installed at `examples/themes/datawrapper.R`.
-These views use the same real data, series color, range and dimensions
-to compare `smpl` with `datawrapper`:
-
-``` r
-
-passengers <- data.frame(
-  date = seq(as.Date("1949-01-01"), by = "month", length.out = 144),
-  passengers = as.numeric(datasets::AirPassengers)
-)
-
-# Keep the data, series color, range and height identical in both previews.
-passenger_chart <- hchart(
-  passengers,
-  type = "line",
-  mapping = hcaes(x = date, y = passengers),
-  color = "#4D869B",
-  name = "Passengers"
-) |>
-  hc_chart(animation = FALSE) |>
-  hc_plotOptions(series = list(animation = FALSE)) |>
-  hc_size(height = 360) |>
-  hc_title(text = "International air travel") |>
-  hc_subtitle(text = "Monthly passengers, thousands · 1949–1960") |>
-  hc_xAxis(title = list(text = "")) |>
-  hc_yAxis(min = 100, max = 700, title = list(text = "")) |>
-  hc_tooltip(xDateFormat = "%B %Y", valueSuffix = " thousand") |>
-  hc_caption(text = "Source: R datasets::AirPassengers.")
-
-datawrapper_before <- passenger_chart |> hc_add_theme("smpl")
-datawrapper_line <- passenger_chart |> hc_add_theme("datawrapper")
-```
-
-- [smpl](#tab-1438-1)
-- [datawrapper](#tab-1438-2)
-
-The stacked-area example uses the three distinct occupant groups in
-[`datasets::Seatbelts`](https://rdrr.io/r/datasets/UKDriverDeaths.html),
-restricted to 1979–1984. A zero baseline, opaque fills and thin white
-separators belong to this example. Dark direct labels work on all three
-fills at wider sizes; a narrow chart uses the legend instead. The small
-amount of left x-axis padding keeps the filled areas clear of the inside
-y-axis labels without changing the ticks or the observations.
-
-``` r
-
-seatbelts <- window(datasets::Seatbelts, start = c(1979, 1), end = c(1984, 12))
-seatbelts <- data.frame(
-  date = rep(seq(as.Date("1979-01-01"), by = "month", length.out = 72), 3),
-  casualties = as.vector(seatbelts[, c("drivers", "front", "rear")]),
-  occupants = factor(
-    rep(c("Drivers", "Front seat", "Rear seat"), each = 72),
-    levels = c("Drivers", "Front seat", "Rear seat")
-  )
-)
-
-datawrapper_area <- hchart(
-  seatbelts,
-  type = "area",
-  mapping = hcaes(x = date, y = casualties, group = occupants)
-) |>
-  hc_add_theme("datawrapper") |>
-  hc_chart(animation = FALSE) |>
-  hc_size(height = 400) |>
-  hc_title(text = "Road casualties in Great Britain") |>
-  hc_subtitle(
-    text = "People killed or seriously injured per month · 1979–1984"
-  ) |>
-  # Leave a clear strip for the inside labels before the first filled area.
-  hc_xAxis(title = list(text = ""), minPadding = 0.08, maxPadding = 0) |>
-  hc_yAxis(min = 0, title = list(text = "")) |>
-  hc_plotOptions(
-    series = list(animation = FALSE),
-    area = list(
-      stacking = "normal",
-      fillOpacity = 1,
-      lineColor = "#FFFFFF",
-      lineWidth = 1,
-      label = list(
-        enabled = TRUE,
-        onArea = TRUE,
-        connectorAllowed = FALSE,
-        style = list(
-          color = "#111111",
-          fontSize = "13px",
-          fontWeight = "normal"
-        )
-      )
-    )
-  ) |>
-  hc_legend(enabled = FALSE) |>
-  hc_tooltip(
-    shared = TRUE,
-    table = TRUE,
-    xDateFormat = "%B %Y",
-    valueDecimals = 0,
-    valueSuffix = " people"
-  ) |>
-  hc_caption(
-    text = "Source: R datasets::Seatbelts (Durbin & Koopman, 2001)."
-  ) |>
-  # The narrow view identifies all three areas in a conventional legend.
-  hc_responsive(
-    rules = list(list(
-      condition = list(maxWidth = 480),
-      chartOptions = list(
-        legend = list(enabled = TRUE),
-        plotOptions = list(area = list(label = list(enabled = FALSE)))
-      )
-    ))
-  )
-```
-
-#### Right-hand axes and horizontal bars
-
-The inside-left placement is intended for a vertical left y-axis. For a
-right-hand axis or an inverted bar chart, clear its three position
-options and reserve space for the usual outward labels. Explicit chart
-options override the preset:
-
-``` r
-
-datawrapper_line |>
-  hc_yAxis(
-    opposite = TRUE,
-    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
-  )
-```
-
-For a bar chart use the same `labels` override without
-`opposite = TRUE`. Highcharts then chooses the alignment and distance
-for the horizontal axis.
 
 ## Inherit a Shiny app’s theme
 
@@ -634,23 +486,67 @@ The setter changes an R process option shared by its sessions.
 ### Sparklines in tables and value boxes
 
 Use `sparkline` for a compact trend without axes, a crosshair or a
-legend. In a Shiny app, apply the app theme first and the compact preset
-second:
+legend. Apply `bslib` first for the surrounding Bootstrap colors and
+typography, then `sparkline` for the compact layout. This value box uses
+the widget directly, without a Shiny server.
 
 ``` r
 
-chart |>
-  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline")))
+temperatures <- subset(city_weather, city == "Santiago")
+monthly <- aggregate(
+  temp_mean ~ month,
+  transform(temperatures, month = as.integer(format(date, "%m")) - 1L),
+  mean
+)
+
+spark <- hchart(
+  monthly,
+  type = "line",
+  mapping = hcaes(x = month, y = temp_mean),
+  name = "Santiago"
+) |>
+  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
+  hc_colors("currentColor") |>
+  hc_xAxis(categories = month.abb) |>
+  hc_tooltip(
+    pointFormat = "{point.category}: {point.y:.1f} °C",
+    style = list(
+      color = "currentColor",
+      textOutline = "5px var(--bs-primary)"
+    )
+  )
+
+htmltools::div(
+  style = "max-width: 24rem;",
+  bslib::value_box(
+    title = "Santiago",
+    value = sprintf("%.1f °C", mean(temperatures$temp_mean)),
+    "Mean temperature in 2025",
+    showcase = spark,
+    showcase_layout = bslib::showcase_bottom(
+      height = "70px",
+      max_height = "70px"
+    ),
+    theme = "primary",
+    height = "210px",
+    fill = FALSE
+  )
+)
 ```
 
-The container sets the height: use the same preset in a short table cell
-or a taller [value
-box](https://jkunst.com/highcharter/articles/shiny.html#value-boxes-with-sparklines).
-Keep the default primary series color on a neutral surface. In a
-primary-colored value box, use `hc_colors("currentColor")` for contrast
-and match the optional tooltip outline to the background. The chart
-still controls date labels, units and the scale. Use `void` for a
-full-size chart that should simply have no axes.
+Santiago
+
+15.9 °C
+
+Mean temperature in 2025
+
+The box sets the sparkline height. On a neutral surface, the default
+primary series color is enough. The chart still controls date labels,
+units and the scale. See the [Shiny
+recipe](https://jkunst.com/highcharter/articles/shiny.html#value-boxes-with-sparklines)
+for the same layout with
+[`highchartOutput()`](https://jkunst.com/highcharter/reference/highchartOutput.md).
+Use `void` for a full-size chart that should simply have no axes.
 
 ## Create a theme in R
 
