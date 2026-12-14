@@ -20,6 +20,8 @@ Bundled Highcharts JS: 13.1.1.
 
 ## Breaking changes
 
+### Highcharts JS
+
 * Highcharts v13 changes the default appearance and automatic sizing of
   gauges and polar panes, and the spacing of data labels. Solid-gauge
   numeric `radius` and `innerRadius` values now mean pixels.
@@ -28,6 +30,8 @@ Bundled Highcharts JS: 13.1.1.
 * Highcharts removed `StackItemObject.isNegative` in v13.1. See the
   [Highcharts JS 13 compatibility notes](#highcharts-js-13) for custom
   JavaScript formatters and styling.
+
+### highcharter (R package)
 
 * With an empty mapping, `hchart()` and `hcpxy_set_data()` now pass a data
   frame's `color` column directly to Highcharts as the point color, matching
