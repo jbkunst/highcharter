@@ -8,32 +8,41 @@ title:
   align: left
   style:
     color: 'var(--bs-body-color, #212529)'
-    fontWeight: bold
+    fontWeight: normal
 subtitle:
   align: left
   style:
     color: 'var(--bs-body-color, #212529)'
+    fontWeight: normal
 xAxis:
+  gridLineWidth: 1
+  gridLineColor: 'color-mix(in srgb, var(--bs-body-color, currentColor) 12%, var(--bs-body-bg, transparent))'
   lineColor: 'var(--bs-border-color, #dee2e6)'
   tickLength: 0
   labels:
     style:
       color: 'var(--bs-body-color, #212529)'
+      fontWeight: normal
   title:
     style:
       color: 'var(--bs-body-color, #212529)'
+      fontWeight: normal
 yAxis:
-  gridLineColor: 'var(--bs-border-color, #dee2e6)'
+  gridLineWidth: 1
+  gridLineColor: 'color-mix(in srgb, var(--bs-body-color, currentColor) 12%, var(--bs-body-bg, transparent))'
   labels:
     style:
       color: 'var(--bs-body-color, #212529)'
+      fontWeight: normal
   title:
     style:
       color: 'var(--bs-body-color, #212529)'
+      fontWeight: normal
 legend:
   align: left
   itemStyle:
     color: 'var(--bs-body-color, #212529)'
+    fontWeight: normal
   itemHoverStyle:
     color: 'var(--bs-emphasis-color, #000000)'
   itemHiddenStyle:
@@ -41,11 +50,23 @@ legend:
 tooltip:
   backgroundColor: 'var(--bs-body-bg, #ffffff)'
   borderColor: 'var(--bs-border-color, #dee2e6)'
+  pointFormat: '<span style="color:{point.color}">●</span> {series.name}: {point.y}<br/>'
   style:
     color: 'var(--bs-body-color, #212529)'
+    fontWeight: normal
 plotOptions:
+  line:
+    marker:
+      enabled: false
+  spline:
+    marker:
+      enabled: false
+  scatter:
+    tooltip:
+      pointFormat: 'x: {point.x}<br/>y: {point.y}<br/>'
   series:
     dataLabels:
       style:
         color: 'var(--bs-body-color, #212529)'
+        fontWeight: normal
         textOutline: none

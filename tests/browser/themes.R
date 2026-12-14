@@ -44,8 +44,9 @@ window.addEventListener('load', function() {
   ['hcrt', 'smpl', 'carbon', 'cloudscape'].forEach(name => {
     const scatter = HighcharterWidget.getChart(name + '-points');
     const heatmap = HighcharterWidget.getChart(name + '-cells');
+    // Check the resolved symbol, including the native heatmap default.
     if (!scatter.series.every(series => series.symbol === 'circle') ||
-        heatmap.series[0].options.marker.symbol !== 'rect') {
+        heatmap.series[0].symbol !== 'rect') {
       throw new Error(name + ': circles must not override rectangular heatmap cells');
     }
   });

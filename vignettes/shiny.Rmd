@@ -8,7 +8,9 @@ vignette: >
 ---
 
 Run the examples below or browse the [Shiny gallery](shiny-gallery.html){target="_blank" rel="noopener"}.
-Each app has its own folder under [`pkgdown/shiny/` on GitHub](https://github.com/jbkunst/highcharter/tree/main/pkgdown/shiny).
+Most apps have their own folder under [`pkgdown/shiny/` on GitHub](https://github.com/jbkunst/highcharter/tree/main/pkgdown/shiny).
+App themes uses the installed [`inst/examples/theme/`](https://github.com/jbkunst/highcharter/tree/main/inst/examples/theme)
+example, shared with the [Themes article](themes.html#inherit-a-shiny-apps-theme).
 The first launch downloads R and its dependencies. The apps use the highcharter version documented here.
 
 ```{r setup, include=FALSE}
@@ -16,7 +18,8 @@ library(htmltools)
 demo <- function(slug, title, height = 450) {
   url <- paste0("../live/", slug, "/index.html")
   source_url <- paste0(
-    "https://github.com/jbkunst/highcharter/blob/main/pkgdown/shiny/",
+    "https://github.com/jbkunst/highcharter/blob/main/",
+    if (slug == "theme") "inst/examples/" else "pkgdown/shiny/",
     slug,
     "/app.R"
   )
@@ -98,8 +101,19 @@ Without them, the button uses Highcharts colors. Explicit button styles in
 
 `hc_set_theme()` changes an R process option shared by sessions. For a
 per-session preset, apply `hc_add_theme(hc_theme("bslib"))` inside
-`renderHighchart()` instead. See the [theme walkthrough](themes.html#inherit-a-shiny-apps-theme)
-for the Solar cycles app and custom colors and fonts.
+`renderHighchart()` instead, as in the App themes demo below.
+
+Switch between four app themes while the charts keep their data, zoom and
+legend state. Scenario and Reference each have an area sparkline below their
+total, containing only that series. `hc_connect()` shares the day and X zoom
+with Daily activity; each legend item controls its matching series in the
+charts and value boxes. The colors and fonts come from `bs_theme()`, which can also
+read `_brand.yml`. The [Themes article](themes.html#inherit-a-shiny-apps-theme)
+shows this same app and its complete source.
+
+```{r app-themes, echo=FALSE}
+demo("theme", "App themes and connected charts demo", height = 900)
+```
 
 ## Proxies
 

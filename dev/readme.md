@@ -341,9 +341,12 @@ When generating LLM text documentation, pkgdown/Pandoc warns that it cannot
 fetch the relative homepage and Shinylive iframe URLs. The HTML embeds work
 in the served site; their live content is omitted from the text export.
 
-The site-only Shiny apps live in `pkgdown/shiny/`. The Solar cycles app lives in
-`inst/examples/theme/app.R` so the installed themes vignette and the gallery
-share its source. Each directory holds one ordinary `app.R`. Run an example from the checkout with
+The site-only Shiny apps live in `pkgdown/shiny/`. The App themes demo lives in
+`inst/examples/theme/app.R` so the Themes and Shiny articles and the gallery
+share its source. Both articles embed `live/theme/index.html`; keep a single
+app source and export. Themes shows the installed source in a collapsed details
+block, and Shiny links to that file on GitHub. Each directory holds one ordinary
+`app.R`. Run an example from the checkout with
 `shiny::runApp("pkgdown/shiny/events")` after loading the local package.
 Edit that same file to update both the app and the source shown in the article.
 The Stock walkthrough also uses the gallery's Stock app.
@@ -429,6 +432,10 @@ Group development and new-release entries under `Breaking changes`,
 `New features`, `Changes` and `Bug fixes`, omitting empty groups. Keep migration
 instructions in a separate `Migration guide` when needed. Preserve the content
 and headings of historical releases.
+When starting a new Highcharts line, keep earlier R changes under their
+previous highcharter version. Add only the new bundle, compatibility changes
+and subsequent R changes to the new version; link to existing migration
+guidance instead of repeating it as new breaking changes.
 
 ```markdown
 # highcharter 0.12.6.1
@@ -491,8 +498,11 @@ accepted by `hc_theme()`. Use Highcharts option names, quote hex colors and
 use the top-level `symbols` array to make ordinary point markers circular.
 Setting `plotOptions.series.marker.symbol` would also change heatmap cell shapes.
 Keep a source URL in a comment for brand adaptations. A variant can use
-`extends: flat` to inherit options from a packaged preset. The sparkline's
-tooltip uses `!js` for its Highcharts callback. For a bundled texture,
+`extends: flat` to inherit options from a packaged preset. `sparkline_vb`
+extends `sparkline`, sharing its compact layout and tooltip positioner while
+adding the white gradient and wider text outline for value boxes. Keep common
+sparkline defaults in the base preset. The tooltip uses `!js` for its
+Highcharts callback. For a bundled texture,
 `divBackgroundImage: !image filename.jpg` embeds the file from
 `inst/themes/backgrounds/` in the widget. The chalk and paper images come
 from the original amCharts [chalk](https://web.archive.org/web/20140523101521id_/http://www.amcharts.com/inspiration/chalk/bg.jpg)
@@ -509,7 +519,50 @@ to compare charts. After installing the package, render
 `Rscript tests/browser/themes.R /tmp/themes.html` and open the result to check
 axis placement for a preset, an explicit override and a neighboring chart.
 For the Bootstrap integration, use the Shiny example in the vignette and
-toggle the color mode.
+switch between its four app themes.
+
+The installed `inst/examples/theme/app.R` demo shows the current `bslib` preset.
+Its visual defaults take `smpl` as a reference while retaining Bootstrap's
+font, background, text and existing series colors. From the repository root, run:
+
+```r
+pkgload::load_all(".")
+shiny::runApp("inst/examples/theme", launch.browser = TRUE)
+```
+
+Choose Solarized, Dark, Modern or Editorial to change the app's colors and font.
+The slider, checkbox, primary action button, Scenario value box and first line
+use the same accent; the reference series keeps its existing palette color. Controls
+sit in the sidebar. Two equal-width value boxes sit above the daily line chart
+and series-total bars, forming a two-by-two layout. Each value box has an area
+sparkline at the bottom containing only its corresponding series ID.
+Both totals cover the same 80 days, starting with a 25% growth scenario.
+The areas show daily values without axes and share hover and X zoom with the
+daily chart through `hc_connect()`. All four views share matching legend IDs.
+Scenario uses its value box's text color for contrast; Reference uses the
+existing second palette color. Both tooltips reuse `sparkline_vb`, with their
+outlines following the respective box backgrounds. Dark uses a muted orange
+primary. Keep the sparkline preset explanation immediately after the Shiny
+theme section in the Themes article.
+Apply the slider's growth scenario with the button; Shiny proxies update only
+the scenario series, with animation controlled by the checkbox, and the value
+box shows its total across all 80 days. The first three app themes use
+sans-serif fonts: system fonts for Solarized and
+Dark, and the packaged Raleway font for Modern. Editorial combines a white
+background and neutral colors with the packaged Cardo font. Both Latin font
+subsets and their licenses are reused, so all four work without downloading fonts.
+
+Theme changes call `session$setCurrentTheme()` only. Keep them out of the chart
+render expressions: Bootstrap's CSS variables update the existing widgets,
+preserving their data, zoom and legend state. A `bs_theme(brand = TRUE)` object
+can supply the same values from `_brand.yml`. The Themes and Shiny articles
+and the Shiny gallery use this installed app; do not keep a separate sandbox copy.
+
+The preset hides markers for `line` and `spline` and enables major gridlines
+on both axes, following `smpl`. Grid colors mix Bootstrap's body text and
+background variables. Regular tooltip
+defaults remove bold markup from the point formats rather than forcing font
+weight with CSS, so custom bold text remains available.
 
 ## Maintain language presets
 

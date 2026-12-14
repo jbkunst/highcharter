@@ -66,8 +66,8 @@ tags$div(
   ),
   card(
     "theme",
-    "Solar cycles",
-    "Switch the observatory from daylight to night to see the chart inherit the app’s theme."
+    "App themes",
+    "Switch app themes without rebuilding connected charts, and compare daily activity with series totals."
   )
 )
 ```

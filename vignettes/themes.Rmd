@@ -182,28 +182,48 @@ a family explicitly with `sass::font_google("Noto Sans KR")`.
 
 ## Inherit a Shiny app's theme
 
-Switch the observatory between daylight and night. The sunspot series changes
-from copper to amber, and the axes, gridlines and tooltip follow the page.
-The chart uses the app's serif typeface in both modes.
-The export menu button stays transparent at rest; its icon and hover/open
-background follow the page colors too.
-[Open Solar cycles in a new tab](https://jkunst.com/highcharter/live/theme/index.html){target="_blank" rel="noopener"}.
+The `bslib` preset makes a chart inherit a Bootstrap 5.3 app's visual theme.
+Apply `hc_add_theme("bslib")` to a widget, or set `hc_set_theme("bslib")` once
+at app startup. The preset reads the CSS variables supplied by `bs_theme()`:
+
+* Chart text uses the app's base font and text color. The transparent chart
+  background lets the surrounding page or card show through.
+* The first series uses the app's primary color. Additional series keep the
+  preset's categorical colors; `hc_colors()` can replace the palette.
+* Major gridlines appear on both axes, using a subtle mix of the app's text
+  and background colors that adapts to light and dark themes.
+* Line and spline series hide point markers. Titles, subtitles, axes,
+  legends, data labels and default tooltip values use regular text weight.
+
+Explicit chart options take precedence: show markers, hide gridlines, make
+a title bold or supply your own tooltip format without changing the preset.
+
+Changing the app theme updates Bootstrap's CSS variables. The existing widgets
+read those variables without rerunning `renderHighchart()` or replacing the
+charts: their data, zoom and legend state remain in place. `bs_theme()` supplies
+the values, whether you configure them in R or through `_brand.yml`.
+
+Switch app themes below to see the same charts inherit different colors and
+typefaces. The [Shiny walkthrough](shiny.html#themes-with-bslib) explains the
+demo's controls and connected views.
+[Open App themes in a new tab](https://jkunst.com/highcharter/live/theme/index.html){target="_blank" rel="noopener"}.
 
 ```{asis, echo=identical(Sys.getenv("IN_PKGDOWN"), "true")}
-<iframe title="Solar cycles theme demo" src="../live/theme/index.html" loading="lazy" width="100%" height="395" style="border:0"></iframe>
+<iframe title="App themes and connected charts demo" src="../live/theme/index.html" loading="lazy" width="100%" height="900" style="border:0"></iframe>
 ```
 
-Set `hc_set_theme("bslib")` once at app startup. With Bootstrap 5.3, the
-first series inherits the primary color and the transparent chart background
-lets the page show through. Additional series use a categorical palette
-that you can replace with `hc_colors()`.
+<details>
+<summary>View the app source</summary>
 
 ```{r shiny, eval=FALSE, code=readLines(system.file("examples", "theme", "app.R", package="highcharter", mustWork=TRUE), encoding="UTF-8")}
 ```
 
+</details>
+
 If the project uses a `_brand.yml`, put the same choices there and use
 `theme = bs_theme(version = 5, brand = TRUE)`. The chart takes the values that
-bslib applies to the page. A standalone HTML widget uses the preset's
+bslib applies to the page; it does not need a separate copy of the brand
+palette or typography. A standalone HTML widget uses the preset's
 fallback colors and system font.
 
 ```yaml
@@ -214,8 +234,30 @@ typography:
 ```
 
 In a multi-user Shiny app, apply per-user choices with
-`hc_add_theme(theme = input$preset)` inside `renderHighchart()`.
+`hc_add_theme("bslib")` inside `renderHighchart()`.
 The setter changes an R process option shared by its sessions.
+
+## Sparklines
+
+Use `sparkline` for a compact chart without titles, axis labels or a legend.
+Its tooltip shows a single value and stays within the chart at either edge.
+`sparkline_vb` inherits these defaults and adds hidden axes, a white area
+gradient and a wider tooltip outline for a colored value box. Both names
+share the same base definition.
+
+The outlined tooltip can also be reused with another series color, as in
+the Shiny example above:
+
+```{r sparkline-tooltip, eval=FALSE}
+compact_theme <- hc_theme(
+  "sparkline",
+  tooltip = hc_theme("sparkline_vb")$tooltip
+)
+```
+
+When combining it with `bslib`, match the tooltip text and outline to its
+container's text and background colors. Explicit chart options still take
+precedence over the compact preset.
 
 ## The collection
 
