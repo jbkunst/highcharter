@@ -34,7 +34,7 @@ sales_chart <- function(...) {
     hc_add_series(name = "South", data = c(12, 14, 16, 17, 17, 20))
 }
 
-sales_chart() |> hc_add_theme("datawrapper")
+sales_chart() |> hc_add_theme("carbon")
 ```
 
 ### The collection
@@ -114,75 +114,6 @@ All previews use the same widget height, including `void` and `sparkline`.
 The preset can simplify chart furniture and margins; the chart or its
 container controls the height. The bundled textures work offline.
 
-### An editorial Datawrapper-inspired preset
-
-`hc_add_theme("datawrapper")` uses a white background, the packaged Latin
-Roboto font, a thin x-axis baseline and a quiet horizontal grid. The y-axis
-numbers sit inside the left of the panel, just above their own gridline
-(`align = "left"`, `x = 4`, `y = -4`, `reserveSpace = FALSE`). This also
-applies to a single chart at desktop widths.
-
-The petrol blue, red and orange are inspired by the reference
-[area chart](https://www.datawrapper.de/docs/how-to-create-an-area-chart).
-They are not an official universal Datawrapper palette. The preset leaves
-scales, stacking, missing observations, legends and annotations to the chart.
-
-The runnable recipe is installed at `examples/themes/datawrapper.R`.
-These views use the same real data, series color, range and dimensions to
-compare `smpl` with `datawrapper`:
-
-```{r datawrapper-source, include=FALSE}
-knitr::read_chunk(system.file(
-  "examples",
-  "themes",
-  "datawrapper.R",
-  package = "highcharter",
-  mustWork = TRUE
-))
-```
-
-```{r datawrapper-line}
-```
-
-```{r datawrapper-line-preview, echo=FALSE}
-bslib::navset_pill(
-  bslib::nav_panel("smpl", datawrapper_before),
-  bslib::nav_panel("datawrapper", datawrapper_line)
-)
-```
-
-The stacked-area example uses the three distinct occupant groups in
-`datasets::Seatbelts`, restricted to 1979–1984. A zero baseline, opaque fills
-and thin white separators belong to this example. Dark direct labels work
-on all three fills at wider sizes; a narrow chart uses the legend instead.
-The small amount of left x-axis padding keeps the filled areas clear of the
-inside y-axis labels without changing the ticks or the observations.
-
-```{r datawrapper-area}
-```
-
-```{r datawrapper-area-preview, echo=FALSE}
-datawrapper_area
-```
-
-#### Right-hand axes and horizontal bars
-
-The inside-left placement is intended for a vertical left y-axis. For a
-right-hand axis or an inverted bar chart, clear its three position options
-and reserve space for the usual outward labels. Explicit chart options
-override the preset:
-
-```{r datawrapper-axis-override, eval=FALSE}
-datawrapper_line |>
-  hc_yAxis(
-    opposite = TRUE,
-    labels = list(align = NULL, x = NULL, y = NULL, reserveSpace = TRUE)
-  )
-```
-
-For a bar chart use the same `labels` override without `opposite = TRUE`.
-Highcharts then chooses the alignment and distance for the horizontal axis.
-
 ## Inherit a Shiny app's theme
 
 The `bslib` preset makes a chart inherit a Bootstrap 5.3 app's visual theme.
@@ -245,19 +176,58 @@ The setter changes an R process option shared by its sessions.
 ### Sparklines in tables and value boxes
 
 Use `sparkline` for a compact trend without axes, a crosshair or a legend.
-In a Shiny app, apply the app theme first and the compact preset second:
+Apply `bslib` first for the surrounding Bootstrap colors and typography,
+then `sparkline` for the compact layout. This value box uses the widget
+directly, without a Shiny server.
 
-```{r sparkline-theme, eval=FALSE}
-chart |>
-  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline")))
+```{r sparkline-value-box}
+temperatures <- subset(city_weather, city == "Santiago")
+monthly <- aggregate(
+  temp_mean ~ month,
+  transform(temperatures, month = as.integer(format(date, "%m")) - 1L),
+  mean
+)
+
+spark <- hchart(
+  monthly,
+  type = "line",
+  mapping = hcaes(x = month, y = temp_mean),
+  name = "Santiago"
+) |>
+  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
+  hc_colors("currentColor") |>
+  hc_xAxis(categories = month.abb) |>
+  hc_tooltip(
+    pointFormat = "{point.category}: {point.y:.1f} °C",
+    style = list(
+      color = "currentColor",
+      textOutline = "5px var(--bs-primary)"
+    )
+  )
+
+htmltools::div(
+  style = "max-width: 24rem;",
+  bslib::value_box(
+    title = "Santiago",
+    value = sprintf("%.1f °C", mean(temperatures$temp_mean)),
+    "Mean temperature in 2025",
+    showcase = spark,
+    showcase_layout = bslib::showcase_bottom(
+      height = "70px",
+      max_height = "70px"
+    ),
+    theme = "primary",
+    height = "210px",
+    fill = FALSE
+  )
+)
 ```
 
-The container sets the height: use the same preset in a short table cell or a
-taller [value box](shiny.html#value-boxes-with-sparklines). Keep the default
-primary series color on a neutral surface. In a primary-colored value box,
-use `hc_colors("currentColor")` for contrast and match the optional tooltip
-outline to the background. The chart still controls date labels, units and
-the scale. Use `void` for a full-size chart that should simply have no axes.
+The box sets the sparkline height. On a neutral surface, the default primary
+series color is enough. The chart still controls date labels, units and the
+scale. See the [Shiny recipe](shiny.html#value-boxes-with-sparklines) for the
+same layout with `highchartOutput()`. Use `void` for a full-size chart that
+should simply have no axes.
 
 ## Create a theme in R
 
@@ -379,3 +349,4 @@ sales_chart() |> hc_chart(type = "column") |> hc_add_theme(bars)
 options(old_options)
 shiny::shinyOptions(bootstrapTheme = old_bootstrap_theme)
 ```
+
