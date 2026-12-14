@@ -1,7 +1,7 @@
 # https://www.highcharts.com/demo/sparkline
 # https://jkunst.com/blog/posts/2020-06-26-valuebox-and-sparklines/
 chart:
-  backgroundColor: null
+  backgroundColor: transparent
   borderWidth: 0
   margin: [2, 0, 2, 0]
   style:
@@ -11,22 +11,18 @@ title:
   text: ''
 legend:
   enabled: false
+credits:
+  enabled: false
 xAxis:
-  labels:
-    enabled: false
-  title:
-    text: null
+  visible: false
+  crosshair: false
   startOnTick: false
   endOnTick: false
-  tickPositions: []
 yAxis:
-  endOnTick: false
+  visible: false
+  crosshair: false
   startOnTick: false
-  labels:
-    enabled: false
-  title:
-    text: null
-  tickPositions: []
+  endOnTick: false
 tooltip:
   backgroundColor: transparent
   borderWidth: 0
@@ -37,9 +33,7 @@ tooltip:
   padding: 0
   shared: false
   useHTML: false
-  style:
-    color: '#263746'
-    textOutline: 2px white
+  outside: false
   positioner: !js |-
     function (width, height, point) {
       const chart = this.chart;
@@ -60,8 +54,9 @@ plotOptions:
       hover:
         lineWidth: 1
     marker:
-      radius: 1
+      enabled: false
       states:
         hover:
+          enabled: true
           radius: 2
     fillOpacity: 0.25

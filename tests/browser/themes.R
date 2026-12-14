@@ -93,6 +93,71 @@ explicit <- highchart(theme = "datawrapper", elementId = "dw-explicit") |>
 neighbor <- highchart(theme = "smpl", elementId = "dw-neighbor") |>
   hc_add_series(data = c(1, 3, 2))
 
+compact_theme <- hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))
+compact_chart <- function(id, height, type, value_box = FALSE) {
+  chart <- highchart(elementId = id, height = height, theme = compact_theme) |>
+    hc_add_series(type = type, data = as.numeric(tail(AirPassengers, 12))) |>
+    hc_xAxis(categories = month.abb) |>
+    hc_tooltip(pointFormat = "{point.key}: {point.y} thousand")
+  if (value_box) {
+    chart <- chart |>
+      hc_colors("currentColor") |>
+      hc_tooltip(
+        style = list(
+          color = "currentColor",
+          textOutline = "4px var(--bs-primary)"
+        )
+      )
+  }
+  chart
+}
+
+compact_fixtures <- function(
+  mode,
+  background,
+  foreground,
+  primary,
+  on_primary
+) {
+  tagList(
+    tags$table(
+      style = paste0(
+        "--bs-body-bg:",
+        background,
+        ";--bs-body-color:",
+        foreground,
+        ";--bs-primary:",
+        primary,
+        ";background:",
+        background,
+        ";color:",
+        foreground
+      ),
+      tags$tr(tags$td(
+        style = "width:240px",
+        compact_chart(
+          paste0(mode, "-cell"),
+          30,
+          "line"
+        )
+      ))
+    ),
+    tags$div(
+      style = paste0(
+        "width:240px;--bs-primary:",
+        primary,
+        ";background:var(--bs-primary);color:",
+        on_primary
+      ),
+      compact_chart(paste0(mode, "-box"), 70, "area", value_box = TRUE)
+    )
+  )
+}
+charts <- tagList(
+  charts,
+  compact_fixtures("light", "#ffffff", "#212529", "#365CF5", "#ffffff"),
+  compact_fixtures("dark", "#181B24", "#E8EAF0", "#C98245", "#181B24")
+)
 checks <- tags$script(HTML(
   "
 window.addEventListener('load', function() {
@@ -110,6 +175,31 @@ window.addEventListener('load', function() {
         heatmap.series[0].symbol !== 'rect') {
       throw new Error(name + ': circles must not override rectangular heatmap cells');
     }
+  });
+  ['light-cell', 'light-box', 'dark-cell', 'dark-box'].forEach(id => {
+    const chart = HighcharterWidget.getChart(id);
+    if (chart.axes.some(axis => axis.visible) ||
+        chart.tooltip.options.outside || chart.tooltip.options.borderWidth ||
+        chart.axes.some(axis => axis.options.crosshair)) {
+      throw new Error(id + ': unexpected axes, crosshair or tooltip framing');
+    }
+    const points = chart.series[0].points;
+    [[points[0], 'Jan'], [points[points.length - 1], 'Dec']].forEach(([point, month]) => {
+      chart.tooltip.refresh(point);
+      const label = chart.container.querySelector('.highcharts-tooltip text');
+      if (!label || !label.textContent.includes(month + ':')) {
+        throw new Error(id + ': missing formatted tooltip at ' + month);
+      }
+      const bounds = label.getBoundingClientRect();
+      const container = chart.container.getBoundingClientRect();
+      const tolerance = 1;
+      if (bounds.left < container.left - tolerance ||
+          bounds.right > container.right + tolerance ||
+          bounds.top < container.top - tolerance ||
+          bounds.bottom > container.bottom + tolerance) {
+        throw new Error(id + ': tooltip clipped at ' + month);
+      }
+    });
   });
   document.body.dataset.status = 'passed';
 });

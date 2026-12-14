@@ -25,13 +25,12 @@ test_that("the packaged presets produce themes for widgets", {
       "handdrawn",
       "hcrt",
       "monokai",
-      "null",
       "sandsignika",
       "smpl",
       "sparkline",
-      "sparkline_vb",
       "superheroes",
-      "tufte"
+      "tufte",
+      "void"
     )
   )
   for (name in presets) {
@@ -78,6 +77,34 @@ test_that("the datawrapper preset is opt-in and reuses the packaged Roboto font"
     function(dependency) dependency$name == "highcharter-font-roboto",
     logical(1)
   )))
+})
+
+test_that("one sparkline preset composes with app styling", {
+  sparkline <- hc_theme("sparkline")
+  bslib <- hc_theme("bslib")
+  combined <- hc_theme_merge(bslib, sparkline)
+  expect_false(combined$xAxis$visible)
+  expect_false(combined$yAxis$visible)
+  expect_false(combined$xAxis$crosshair)
+  expect_false(combined$yAxis$crosshair)
+  expect_false(combined$credits$enabled)
+  expect_identical(combined$colors, bslib$colors)
+  expect_identical(
+    combined$chart$style$fontFamily,
+    bslib$chart$style$fontFamily
+  )
+  expect_identical(combined$chart$style$overflow, "visible")
+  expect_identical(combined$tooltip$style, bslib$tooltip$style)
+  expect_identical(combined$tooltip$pointFormat, "{point.y}")
+  expect_false(combined$tooltip$outside)
+  expect_null(combined$plotOptions$series$fillColor)
+
+  void <- hc_theme("void")
+  expect_false(void$xAxis$visible)
+  expect_false(void$yAxis$visible)
+  expect_null(void$chart$margin)
+  expect_error(hc_theme("null"), "Choose a theme")
+  expect_error(hc_theme("sparkline_vb"), "Choose a theme")
 })
 
 test_that("textured presets embed the original files in the widget", {

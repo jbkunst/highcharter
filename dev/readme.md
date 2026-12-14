@@ -498,11 +498,10 @@ accepted by `hc_theme()`. Use Highcharts option names, quote hex colors and
 use the top-level `symbols` array to make ordinary point markers circular.
 Setting `plotOptions.series.marker.symbol` would also change heatmap cell shapes.
 Keep a source URL in a comment for brand adaptations. A variant can use
-`extends: flat` to inherit options from a packaged preset. `sparkline_vb`
-extends `sparkline`, sharing its compact layout and tooltip positioner while
-adding the white gradient and wider text outline for value boxes. Keep common
-sparkline defaults in the base preset. The tooltip uses `!js` for its
-Highcharts callback. For a bundled texture,
+`extends: flat` to inherit options from a packaged preset. Keep the compact
+layout, hidden axes and transparent tooltip in `sparkline`. The tooltip uses
+`!js` for its Highcharts callback. Compose it after `bslib` inside an app,
+leaving card-specific colors and tooltip outlines to the widget options. For a bundled texture,
 `divBackgroundImage: !image filename.jpg` embeds the file from
 `inst/themes/backgrounds/` in the widget. The chalk and paper images come
 from the original amCharts [chalk](https://web.archive.org/web/20140523101521id_/http://www.amcharts.com/inspiration/chalk/bg.jpg)
@@ -555,8 +554,8 @@ redraws use the same duration so axis changes animate too.
 The three charts share hover and legend state through `hc_connect()`, using
 stable `primary` and `comparison` IDs. Both sparklines use a common temperature
 range. The primary sparkline inherits its box's contrasting text color; the
-comparison uses the second palette color. Both borrow the `sparkline_vb`
-tooltip with outlines matching their backgrounds. Set `pointPlacement = "on"`
+comparison uses the second palette color. Both compose `bslib` with
+`sparkline` and use tooltip outlines matching their backgrounds. Set `pointPlacement = "on"`
 on the area series to remove categorical end padding and fill the box's width.
 The Shiny article has a
 separate Value boxes with sparklines recipe explaining this design. Keep the

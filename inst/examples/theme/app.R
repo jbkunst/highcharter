@@ -92,10 +92,6 @@ sparkline_chart <- function(
   color = "currentColor",
   background = "var(--bs-body-bg)"
 ) {
-  compact_theme <- hc_theme(
-    "sparkline",
-    tooltip = hc_theme("sparkline_vb")$tooltip
-  )
   hchart(
     city_data(city),
     type = "area",
@@ -103,21 +99,14 @@ sparkline_chart <- function(
     id = id,
     name = city
   ) |>
-    hc_add_theme(hc_theme_merge(hc_theme("bslib"), compact_theme)) |>
+    hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
     hc_colors(color) |>
-    hc_chart(
-      backgroundColor = "transparent",
-      animation = list(duration = 400)
-    ) |>
-    hc_xAxis(categories = month.abb, visible = FALSE) |>
-    hc_yAxis(
-      visible = FALSE,
-      min = temperature_range[1],
-      max = temperature_range[2]
-    ) |>
+    hc_chart(animation = list(duration = 400)) |>
+    # Linked hover defaults to a crosshair unless explicitly disabled.
+    hc_xAxis(categories = month.abb, crosshair = FALSE) |>
+    hc_yAxis(min = temperature_range[1], max = temperature_range[2]) |>
     hc_plotOptions(
       area = list(
-        marker = list(enabled = FALSE),
         pointPlacement = "on",
         lineWidth = 1.5,
         fillOpacity = 0.25,
