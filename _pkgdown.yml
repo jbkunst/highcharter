@@ -170,7 +170,6 @@ articles:
   - highcharter
   - first-steps
   - hchart
-  - data-helpers
 - title: Explore charts
   navbar: Explore charts
   contents:
@@ -188,6 +187,7 @@ articles:
 - title: Extensions and examples
   navbar: Extensions and examples
   contents:
+  - data-helpers
   - from-data-to-charts
   - multiple-axes
   - connected-charts
