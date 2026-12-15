@@ -91,10 +91,10 @@ test_that("one sparkline preset composes with app styling", {
   expect_identical(combined$colors, bslib$colors)
   expect_identical(
     combined$chart$style$fontFamily,
-    bslib$chart$style$fontFamily
+    sparkline$chart$style$fontFamily
   )
   expect_identical(combined$chart$style$overflow, "visible")
-  expect_identical(combined$tooltip$style, bslib$tooltip$style)
+  expect_identical(combined$tooltip$style, sparkline$tooltip$style)
   expect_identical(combined$tooltip$pointFormat, "{point.y}")
   expect_false(combined$tooltip$outside)
   expect_null(combined$plotOptions$series$fillColor)

@@ -93,23 +93,10 @@ explicit <- highchart(theme = "datawrapper", elementId = "dw-explicit") |>
 neighbor <- highchart(theme = "smpl", elementId = "dw-neighbor") |>
   hc_add_series(data = c(1, 3, 2))
 
-compact_theme <- hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))
-compact_chart <- function(id, height, type, value_box = FALSE) {
-  chart <- highchart(elementId = id, height = height, theme = compact_theme) |>
+compact_chart <- function(id, height, type) {
+  highchart(elementId = id, height = height, theme = "sparkline") |>
     hc_add_series(type = type, data = as.numeric(tail(AirPassengers, 12))) |>
-    hc_xAxis(categories = month.abb) |>
-    hc_tooltip(pointFormat = "{point.key}: {point.y} thousand")
-  if (value_box) {
-    chart <- chart |>
-      hc_colors("currentColor") |>
-      hc_tooltip(
-        style = list(
-          color = "currentColor",
-          textOutline = "4px var(--bs-primary)"
-        )
-      )
-  }
-  chart
+    hc_xAxis(categories = month.abb)
 }
 
 compact_fixtures <- function(
@@ -142,21 +129,53 @@ compact_fixtures <- function(
         )
       ))
     ),
-    tags$div(
-      style = paste0(
-        "width:240px;--bs-primary:",
-        primary,
-        ";background:var(--bs-primary);color:",
-        on_primary
-      ),
-      compact_chart(paste0(mode, "-box"), 70, "area", value_box = TRUE)
-    )
+    lapply(c("area", "column"), function(type) {
+      tags$div(
+        class = "bslib-value-box",
+        style = paste0(
+          "width:240px;--bs-primary:",
+          primary,
+          ";background:var(--bs-primary);color:",
+          on_primary
+        ),
+        tags$div(
+          class = "value-box-showcase",
+          compact_chart(paste0(mode, "-", type), 70, type)
+        )
+      )
+    })
   )
 }
 charts <- tagList(
   charts,
   compact_fixtures("light", "#ffffff", "#212529", "#365CF5", "#ffffff"),
-  compact_fixtures("dark", "#181B24", "#E8EAF0", "#C98245", "#181B24")
+  compact_fixtures("dark", "#181B24", "#E8EAF0", "#C98245", "#181B24"),
+  lapply(c("area", "areaspline"), function(type) {
+    highchart(
+      elementId = paste0("spark-numeric-", type),
+      height = 70,
+      theme = "sparkline"
+    ) |>
+      hc_add_series(type = type, data = c(4, 6, 9, 12, 8, 5))
+  }),
+  highchart(elementId = "spark-dates", height = 70, theme = "sparkline") |>
+    hc_add_series(
+      type = "area",
+      data = c(4, 6, 9, 12, 8, 5),
+      pointStart = datetime_to_timestamp(as.Date("2025-01-01")),
+      pointInterval = 86400000
+    ) |>
+    hc_xAxis(type = "datetime"),
+  compact_chart("spark-explicit", 70, "area") |>
+    hc_chart(marginBottom = 4) |>
+    hc_xAxis(categories = NULL, minPadding = 0.1, maxPadding = 0.1) |>
+    hc_plotOptions(
+      area = list(pointPlacement = "between", fillOpacity = 0.6)
+    ) |>
+    hc_tooltip(
+      pointFormat = "{point.key}: {point.y} thousand",
+      style = list(color = "#AA0033", textOutline = "none")
+    )
 )
 checks <- tags$script(HTML(
   "
@@ -176,19 +195,33 @@ window.addEventListener('load', function() {
       throw new Error(name + ': circles must not override rectangular heatmap cells');
     }
   });
-  ['light-cell', 'light-box', 'dark-cell', 'dark-box'].forEach(id => {
+  ['light-cell', 'light-area', 'light-column',
+    'dark-cell', 'dark-area', 'dark-column'].forEach(id => {
     const chart = HighcharterWidget.getChart(id);
     if (chart.axes.some(axis => axis.visible) ||
         chart.tooltip.options.outside || chart.tooltip.options.borderWidth ||
         chart.axes.some(axis => axis.options.crosshair)) {
       throw new Error(id + ': unexpected axes, crosshair or tooltip framing');
     }
+    if (chart.plotTop + chart.plotHeight !== chart.chartHeight) {
+      throw new Error(id + ': the plot must reach the bottom of its container');
+    }
+    if (chart.renderTo.closest('.value-box-showcase') &&
+        getComputedStyle(chart.renderTo).marginBottom !== '0px') {
+      throw new Error(id + ': the widget must fill its showcase without extra CSS');
+    }
     const points = chart.series[0].points;
     [[points[0], 'Jan'], [points[points.length - 1], 'Dec']].forEach(([point, month]) => {
       chart.tooltip.refresh(point);
       const label = chart.container.querySelector('.highcharts-tooltip text');
-      if (!label || !label.textContent.includes(month + ':')) {
-        throw new Error(id + ': missing formatted tooltip at ' + month);
+      if (!label || !label.textContent.includes(String(point.y))) {
+        throw new Error(id + ': missing default tooltip at ' + month);
+      }
+      const context = chart.renderTo.closest('.bslib-value-box, table');
+      const outline = label.querySelector('.highcharts-text-outline');
+      if (!outline || getComputedStyle(outline).stroke !== getComputedStyle(context).backgroundColor ||
+          getComputedStyle(label).fill !== getComputedStyle(context).color) {
+        throw new Error(id + ': tooltip must inherit text and match the background');
       }
       const bounds = label.getBoundingClientRect();
       const container = chart.container.getBoundingClientRect();
@@ -201,6 +234,46 @@ window.addEventListener('load', function() {
       }
     });
   });
+  ['spark-numeric-area', 'spark-numeric-areaspline', 'spark-dates',
+    'light-area', 'dark-area'].forEach(id => {
+    const chart = HighcharterWidget.getChart(id);
+    [460, 320].forEach(width => {
+      chart.setSize(width, 70, false);
+      const points = chart.series[0].points;
+      if (Math.abs(points[0].plotX) > 0.01 ||
+          Math.abs(points[points.length - 1].plotX - chart.plotWidth) > 0.01) {
+        throw new Error(id + ': the area must reach both edges at ' + width + 'px');
+      }
+      [points[0], points[points.length - 1]].forEach(point => {
+        chart.tooltip.refresh(point);
+        const text = chart.tooltip.label.element.getBoundingClientRect();
+        const bounds = chart.container.getBoundingClientRect();
+        if (text.left < bounds.left - 1 || text.right > bounds.right + 1) {
+          throw new Error(id + ': edge tooltip clipped at ' + width + 'px');
+        }
+      });
+    });
+  });
+  const changed = HighcharterWidget.getChart('dark-area');
+  const card = changed.renderTo.closest('.bslib-value-box');
+  card.style.setProperty('--bs-primary', '#235678');
+  changed.tooltip.refresh(changed.series[0].points[4]);
+  if (getComputedStyle(changed.tooltip.label.element.querySelector('.highcharts-text-outline')).stroke !==
+      getComputedStyle(card).backgroundColor) {
+    throw new Error('Sparkline outline did not follow the changed card background');
+  }
+  const custom = HighcharterWidget.getChart('spark-explicit');
+  custom.tooltip.refresh(custom.series[0].points[0]);
+  const label = custom.tooltip.label.element.querySelector('text');
+  if (!label.textContent.includes('0: 417 thousand') ||
+      label.querySelector('.highcharts-text-outline') ||
+      getComputedStyle(label).fill !== 'rgb(170, 0, 51)' ||
+      custom.marginBottom !== 4 || custom.series[0].options.pointPlacement !== 'between' ||
+      custom.series[0].options.fillOpacity !== 0.6 ||
+      custom.series[0].points[0].plotX <= 0 || custom.xAxis[0].options.minPadding !== 0.1 ||
+      custom.xAxis[0].options.maxPadding !== 0.1) {
+    throw new Error('Explicit sparkline chart options must override the preset');
+  }
   document.body.dataset.status = 'passed';
 });
 "
@@ -321,7 +394,8 @@ window.addEventListener('load', async function() {
 "
 ))
 style <- tags$style(
-  "body { margin: 0; font-family: sans-serif; } h2 { margin: 12px; }"
+  "body { margin: 0; font-family: sans-serif; } h2 { margin: 12px; }
+  .value-box-showcase .html-widget { margin-bottom: 16px; }"
 )
 save_html(
   tagList(

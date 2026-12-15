@@ -499,9 +499,18 @@ use the top-level `symbols` array to make ordinary point markers circular.
 Setting `plotOptions.series.marker.symbol` would also change heatmap cell shapes.
 Keep a source URL in a comment for brand adaptations. A variant can use
 `extends: flat` to inherit options from a packaged preset. Keep the compact
-layout, hidden axes and transparent tooltip in `sparkline`. The tooltip uses
-`!js` for its Highcharts callback. Compose it after `bslib` inside an app,
-leaving card-specific colors and tooltip outlines to the widget options. For a bundled texture,
+layout, hidden axes and transparent tooltip in `sparkline`. Its chart margins
+are `[2, 0, 0, 0]`; zero x-axis padding also covers numeric and date inputs.
+Area defaults remove category padding and fill down to the bottom.
+The tooltip inherits the surrounding text and its `!js` positioner
+reads the chart or nearest ancestor background on hover for the text outline.
+This follows live app theme changes without card-specific options.
+The widget dependency includes `highcharts/custom/sparkline.css`. Its rule
+removes page-added widget margins only inside a value-box showcase containing
+the preset's `highcharter-sparkline` class. Keep both widget manifests in sync.
+The browser fixtures cover compact lines, areas and columns in light and dark
+contexts, tooltip contrast, edge clipping and explicit overrides.
+For a bundled texture,
 `divBackgroundImage: !image filename.jpg` embeds the file from
 `inst/themes/backgrounds/` in the widget. The chalk and paper images come
 from the original amCharts [chalk](https://web.archive.org/web/20140523101521id_/http://www.amcharts.com/inspiration/chalk/bg.jpg)
@@ -528,6 +537,10 @@ bars use the documented label override instead of a global callback. A passing
 page sets both `data-status` and `data-datawrapper-test` to `passed`.
 The preset reuses the existing Roboto Latin files and license; no new font
 assets or monospace companion are needed.
+The `economist` preset also reuses Roboto and Roboto Condensed; `ft` uses
+Roboto. These approximate the publications' custom typography with the
+existing regular Latin faces, so no additional font assets or downloads
+are needed. Keep the distinction from the original typefaces in the article.
 For the Bootstrap integration, use the Shiny example in the vignette and
 switch between its four app themes.
 
@@ -554,9 +567,8 @@ redraws use the same duration so axis changes animate too.
 The three charts share hover and legend state through `hc_connect()`, using
 stable `primary` and `comparison` IDs. Both sparklines use a common temperature
 range. The primary sparkline inherits its box's contrasting text color; the
-comparison uses the second palette color. Both compose `bslib` with
-`sparkline` and use tooltip outlines matching their backgrounds. Set `pointPlacement = "on"`
-on the area series to remove categorical end padding and fill the box's width.
+comparison uses the second palette color. Both use `sparkline` directly;
+its defaults handle the area layout and tooltip outline.
 The Shiny article has a
 separate Value boxes with sparklines recipe explaining this design. Keep the
 sparkline preset explanation immediately after the Shiny section in Themes.

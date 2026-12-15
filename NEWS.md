@@ -2,6 +2,8 @@
 
 Bundled Highcharts JS: 13.1.1.
 
+This is the current development version and has not been released.
+
 The existing [highcharter migration guide](#migrate-highcharter-calls) from
 `0.12.6.x` remains valid. The bundle update itself does not change R
 function signatures. See the separate preset migrations below and the
@@ -14,7 +16,8 @@ library changes.
 
 * Replace `hc_theme("null")` with `hc_theme("void")`, and
   `hc_theme("sparkline_vb")` with `hc_theme("sparkline")`. The compact preset
-  no longer applies a fixed white gradient or tooltip outline for value boxes.
+  no longer applies a fixed white gradient; its tooltip outline adapts to
+  the surrounding background.
 
 ### Highcharts JS
 
@@ -45,19 +48,33 @@ library changes.
 
 ### highcharter (R package)
 
+* The `economist` and `ft` presets replace Arial with bundled open-font
+  approximations: Roboto Condensed with Roboto headlines for Economist,
+  and regular-weight Roboto for FT. Both use regular-weight legend text
+  and reuse the existing Latin font files for offline rendering.
 * The `bslib` theme hides markers on line and spline series, uses subtle
   gridlines on both axes derived from the app's text and background colors,
   and uses regular-weight titles, subtitles, axis text, data labels, legends
   and default tooltips. Explicit chart options and custom tooltip formats take
   precedence.
   The existing app font, background and series-color behavior is unchanged.
-* `sparkline` hides axes, crosshairs and credits. Its compact,
-  single-value tooltip stays inside the chart and inherits the app text
-  style when combined with `bslib`. Card-specific outlines remain chart
-  options.
+* `sparkline` hides axes, crosshairs and credits, and removes the bottom
+  chart margin so areas and columns reach the edge of compact containers.
+  Applying `hc_add_theme("sparkline")` also inherits the surrounding typography
+  and provides a single-value tooltip whose outline matches the chart or page
+  background, including live app theme changes. The tooltip stays inside the
+  chart, including at the first and last points.
+* Sparkline areas and area splines fill the available width and extend to the
+  bottom; columns have flat, borderless edges. Widgets automatically fill a
+  bslib value-box showcase without an extra stylesheet or theme merge.
+  Explicit chart options still take precedence. The installed app-theme demo
+  and value-box examples use these defaults directly.
 
 ## Bug fixes
 
+* Sparkline areas no longer leave narrow gaps at the sides with numeric or
+  date x axes. Both ends reach the panel edges, as they do with categories;
+  explicit axis padding remains configurable.
 * `hc_connect()` clears previous point highlights when moving between linked
   charts or leaving them. Shared tooltips no longer leave a trail of markers
   or inactive series behind.

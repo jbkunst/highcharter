@@ -86,12 +86,7 @@ temperature_chart <- function(primary, comparison) {
     hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
-sparkline_chart <- function(
-  city,
-  id,
-  color = "currentColor",
-  background = "var(--bs-body-bg)"
-) {
+sparkline_chart <- function(city, id, color = "currentColor") {
   hchart(
     city_data(city),
     type = "area",
@@ -99,27 +94,13 @@ sparkline_chart <- function(
     id = id,
     name = city
   ) |>
-    hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
+    hc_add_theme("sparkline") |>
     hc_colors(color) |>
     hc_chart(animation = list(duration = 400)) |>
     # Linked hover defaults to a crosshair unless explicitly disabled.
     hc_xAxis(categories = month.abb, crosshair = FALSE) |>
     hc_yAxis(min = temperature_range[1], max = temperature_range[2]) |>
-    hc_plotOptions(
-      area = list(
-        pointPlacement = "on",
-        lineWidth = 1.5,
-        fillOpacity = 0.25,
-        threshold = NULL
-      )
-    ) |>
-    hc_tooltip(
-      pointFormat = "{point.category}: {point.y:.1f} °C",
-      style = list(
-        color = "currentColor",
-        textOutline = paste("5px", background)
-      )
-    ) |>
+    hc_tooltip(pointFormat = "{point.category}: {point.y:.1f} °C") |>
     hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
@@ -240,8 +221,7 @@ server <- function(input, output, session) {
   output$primary_sparkline <- renderHighchart({
     sparkline_chart(
       initial_cities[["primary"]],
-      id = "primary",
-      background = "var(--bs-primary)"
+      id = "primary"
     )
   })
   output$comparison_sparkline <- renderHighchart({

@@ -1,5 +1,7 @@
 # Financial Times web background, categorical line and bar scales.
 # https://ft-interactive.github.io/g-chartcolour/
+# Bundled Roboto is an open-font approximation of Metric, not the FT typeface.
+# https://klim.co.nz/fonts/metric/
 colors: ['#0F5499', '#EB5E8D', '#70DCE6', '#9DBF57', '#208FCE', '#7F062E', '#C2B7AF', '#CE3140']
 plotOptions:
   bar:
@@ -9,12 +11,13 @@ plotOptions:
 chart:
   backgroundColor: '#FFF1E5'
   style:
-    fontFamily: Arial, sans-serif
+    fontFamily: Roboto, sans-serif
+    fontWeight: normal
 title:
   align: left
   style:
     color: '#33302E'
-    fontWeight: bold
+    fontWeight: normal
 subtitle:
   align: left
   style:
@@ -34,3 +37,4 @@ legend:
   align: left
   itemStyle:
     color: '#33302E'
+    fontWeight: normal

@@ -166,43 +166,18 @@ server <- function(input, output, session) {
       mapping = hcaes(x = month, y = temp_mean),
       name = "Santiago"
     ) |>
-      hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
+      hc_add_theme("sparkline") |>
       hc_colors("currentColor") |>
       hc_xAxis(categories = month.abb) |>
-      hc_plotOptions(
-        area = list(
-          pointPlacement = "on",
-          lineWidth = 1.5,
-          fillOpacity = 0.25,
-          threshold = NULL
-        )
-      ) |>
-      hc_tooltip(
-        pointFormat = "{point.category}: {point.y:.1f} °C",
-        style = list(
-          color = "currentColor",
-          textOutline = "5px var(--bs-primary)"
-        )
-      )
+      hc_tooltip(pointFormat = "{point.category}: {point.y:.1f} °C")
   })
 }
 
 shinyApp(ui, server)
 ```
 
-`theme = "primary"` gives the box the app's primary background and a
-contrasting text color. `currentColor` makes the sparkline and its tooltip
-inherit that text color. The transparent chart background and faint area
-fill let the box's color show through. With `threshold = NULL`, the area
-fills toward the bottom of the chart, including for temperatures below zero.
-`pointPlacement = "on"` removes the half-category padding at each end, so the
-sparkline reaches both side edges while the text keeps its own padding.
-
-Apply `bslib` first for app colors and typography, then `sparkline` for
-hidden axes, tight margins and a tooltip without a box. Match the
-optional text outline to the box background. In a neutral box, use
-`var(--bs-body-bg)` for the outline; the first series can inherit the
-app's primary color without calling `hc_colors()`.
+The `sparkline` preset handles the spacing and outlined tooltip. The area
+uses the box's text color; month labels and temperature units belong to the data.
 
 For several comparable boxes, set the same `min` and `max` in `hc_yAxis()`.
 To connect a box to a larger chart, give its series the same `id` and add

@@ -1,10 +1,12 @@
 # https://www.highcharts.com/demo/sparkline
 # https://jkunst.com/blog/posts/2020-06-26-valuebox-and-sparklines/
 chart:
+  className: highcharter-sparkline
   backgroundColor: transparent
   borderWidth: 0
-  margin: [2, 0, 2, 0]
+  margin: [2, 0, 0, 0]
   style:
+    fontFamily: inherit
     overflow: visible
   skipClone: true
 title:
@@ -18,6 +20,8 @@ xAxis:
   crosshair: false
   startOnTick: false
   endOnTick: false
+  minPadding: 0
+  maxPadding: 0
 yAxis:
   visible: false
   crosshair: false
@@ -34,9 +38,25 @@ tooltip:
   shared: false
   useHTML: false
   outside: false
+  style:
+    color: currentColor
+    fontWeight: normal
+    textOutline: '5px var(--highcharter-sparkline-background, #ffffff)'
   positioner: !js |-
     function (width, height, point) {
       const chart = this.chart;
+      // Follow the actual card or page background, including live app themes.
+      const transparent = color => !color ||
+        ['none', 'transparent', 'rgba(0,0,0,0)'].includes(color.replace(/ /g, ''));
+      let background = getComputedStyle(chart.chartBackground.element).fill;
+      let element = chart.renderTo;
+      while (element && transparent(background)) {
+        background = getComputedStyle(element).backgroundColor;
+        element = element.parentElement;
+      }
+      chart.container.style.setProperty(
+        '--highcharter-sparkline-background', transparent(background) ? '#ffffff' : background
+      );
       const x = chart.plotLeft + point.plotX;
       const y = chart.plotTop + point.plotY;
       const top = y >= height + 3 ? y - height - 3 : y + 3;
@@ -46,6 +66,20 @@ tooltip:
       };
     }
 plotOptions:
+  area:
+    pointPlacement: 'on'
+    lineWidth: 1.5
+    fillOpacity: 0.35
+    threshold: null
+  areaspline:
+    pointPlacement: 'on'
+    lineWidth: 1.5
+    fillOpacity: 0.35
+    threshold: null
+  column:
+    borderWidth: 0
+    borderRadius: 0
+    groupPadding: 0
   series:
     animation: false
     lineWidth: 1
