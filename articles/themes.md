@@ -31,34 +31,34 @@ Compare the current highcharter presets first, then the other
 adaptations. The three presets taken from Highcharts close the
 collection.
 
-- [datawrapper](#tab-7687-1)
-- [carbon](#tab-7687-2)
-- [cloudscape](#tab-7687-3)
-- [smpl](#tab-7687-4)
-- [hcrt](#tab-7687-5)
-- [tufte](#tab-7687-6)
-- [economist](#tab-7687-7)
-- [ft](#tab-7687-8)
-- [538](#tab-7687-9)
-- [alone](#tab-7687-10)
-- [bloom](#tab-7687-11)
-- [bslib](#tab-7687-12)
-- [chalk](#tab-7687-13)
-- [db](#tab-7687-14)
-- [elementary](#tab-7687-15)
-- [ffx](#tab-7687-16)
-- [flat](#tab-7687-17)
-- [flatdark](#tab-7687-18)
-- [ggplot2](#tab-7687-19)
-- [google](#tab-7687-20)
-- [handdrawn](#tab-7687-21)
-- [monokai](#tab-7687-22)
-- [sparkline](#tab-7687-23)
-- [superheroes](#tab-7687-24)
-- [void](#tab-7687-25)
-- [darkunica](#tab-7687-26)
-- [gridlight](#tab-7687-27)
-- [sandsignika](#tab-7687-28)
+- [datawrapper](#tab-4155-1)
+- [carbon](#tab-4155-2)
+- [cloudscape](#tab-4155-3)
+- [smpl](#tab-4155-4)
+- [hcrt](#tab-4155-5)
+- [tufte](#tab-4155-6)
+- [economist](#tab-4155-7)
+- [ft](#tab-4155-8)
+- [538](#tab-4155-9)
+- [alone](#tab-4155-10)
+- [bloom](#tab-4155-11)
+- [bslib](#tab-4155-12)
+- [chalk](#tab-4155-13)
+- [db](#tab-4155-14)
+- [elementary](#tab-4155-15)
+- [ffx](#tab-4155-16)
+- [flat](#tab-4155-17)
+- [flatdark](#tab-4155-18)
+- [ggplot2](#tab-4155-19)
+- [google](#tab-4155-20)
+- [handdrawn](#tab-4155-21)
+- [monokai](#tab-4155-22)
+- [sparkline](#tab-4155-23)
+- [superheroes](#tab-4155-24)
+- [void](#tab-4155-25)
+- [darkunica](#tab-4155-26)
+- [gridlight](#tab-4155-27)
+- [sandsignika](#tab-4155-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
@@ -69,16 +69,16 @@ Its separate bar palette applies to bars and columns with
 `colorByPoint = TRUE`. For several bar series, pass
 `hc_theme("ft")$plotOptions$bar$colors` to
 [`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md).
-The Economist adaptation uses dark and light blue as its first two
-series. It explicitly uses Arial; this is a historical approximation.
-The Economist’s current typography is a custom [A2-TYPE
-design](https://a2-type.co.uk/custom), which is not bundled here. To try
-an offline condensed alternative with the existing assets, use
-`hc_theme("economist", chart = list(style = list(fontFamily = "Roboto Condensed")))`.
-This changes the text’s proportions; it does not reproduce the
-proprietary face. Carbon uses IBM’s categorical sequence and blue
-sequential scale for maps and heatmaps. The editorial presets are
-highcharter adaptations. [FT chart
+Its regular-weight Roboto text approximates the clean sans-serif style
+of [Metric](https://klim.co.nz/fonts/metric/), used in FT graphics. The
+Economist adaptation uses dark and light blue as its first two series,
+Roboto headlines and narrower Roboto Condensed chart text. Axis labels
+and legends use regular weight. These are open-font approximations, not
+the publications’ own typefaces; The Economist’s custom fonts are an
+[A2-TYPE design](https://a2-type.co.uk/custom). Both presets reuse
+packaged Latin fonts and work offline. Carbon uses IBM’s categorical
+sequence and blue sequential scale for maps and heatmaps. The editorial
+presets are highcharter adaptations. [FT chart
 colors](https://ft-interactive.github.io/g-chartcolour/) · [The
 Economist on chart
 colors](https://education.economist.com/blog/interviews/tips-for-visualising-data-like-the-economist)
@@ -258,12 +258,7 @@ temperature_chart <- function(primary, comparison) {
     hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
-sparkline_chart <- function(
-  city,
-  id,
-  color = "currentColor",
-  background = "var(--bs-body-bg)"
-) {
+sparkline_chart <- function(city, id, color = "currentColor") {
   hchart(
     city_data(city),
     type = "area",
@@ -271,27 +266,13 @@ sparkline_chart <- function(
     id = id,
     name = city
   ) |>
-    hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
+    hc_add_theme("sparkline") |>
     hc_colors(color) |>
     hc_chart(animation = list(duration = 400)) |>
     # Linked hover defaults to a crosshair unless explicitly disabled.
     hc_xAxis(categories = month.abb, crosshair = FALSE) |>
     hc_yAxis(min = temperature_range[1], max = temperature_range[2]) |>
-    hc_plotOptions(
-      area = list(
-        pointPlacement = "on",
-        lineWidth = 1.5,
-        fillOpacity = 0.25,
-        threshold = NULL
-      )
-    ) |>
-    hc_tooltip(
-      pointFormat = "{point.category}: {point.y:.1f} °C",
-      style = list(
-        color = "currentColor",
-        textOutline = paste("5px", background)
-      )
-    ) |>
+    hc_tooltip(pointFormat = "{point.category}: {point.y:.1f} °C") |>
     hc_connect("app-theme", sync = c("hover", "legend"))
 }
 
@@ -412,8 +393,7 @@ server <- function(input, output, session) {
   output$primary_sparkline <- renderHighchart({
     sparkline_chart(
       initial_cities[["primary"]],
-      id = "primary",
-      background = "var(--bs-primary)"
+      id = "primary"
     )
   })
   output$comparison_sparkline <- renderHighchart({
@@ -485,44 +465,42 @@ The setter changes an R process option shared by its sessions.
 
 ### Sparklines in tables and value boxes
 
-Use `sparkline` for a compact trend without axes, a crosshair or a
-legend. Apply `bslib` first for the surrounding Bootstrap colors and
-typography, then `sparkline` for the compact layout. This value box uses
-the widget directly, without a Shiny server.
+Use `hc_add_theme("sparkline")` for a compact chart with an outlined
+tooltip and no axes or legend. These value boxes show Tokyo’s monthly
+temperatures as an area and columns, using the same data and scale.
 
 ``` r
 
-temperatures <- subset(city_weather, city == "Santiago")
+temperatures <- subset(city_weather, city == "Tokyo")
 monthly <- aggregate(
   temp_mean ~ month,
   transform(temperatures, month = as.integer(format(date, "%m")) - 1L),
   mean
 )
 
-spark <- hchart(
-  monthly,
-  type = "line",
-  mapping = hcaes(x = month, y = temp_mean),
-  name = "Santiago"
-) |>
-  hc_add_theme(hc_theme_merge(hc_theme("bslib"), hc_theme("sparkline"))) |>
-  hc_colors("currentColor") |>
-  hc_xAxis(categories = month.abb) |>
-  hc_tooltip(
-    pointFormat = "{point.category}: {point.y:.1f} °C",
-    style = list(
-      color = "currentColor",
-      textOutline = "5px var(--bs-primary)"
-    )
-  )
+mean_temperature <- sprintf("%.1f °C", mean(temperatures$temp_mean))
 
-htmltools::div(
-  style = "max-width: 24rem;",
+spark <- function(type) {
+  hchart(
+    monthly,
+    type = type,
+    mapping = hcaes(x = month, y = temp_mean),
+    name = "Tokyo"
+  ) |>
+    hc_add_theme("sparkline") |>
+    hc_colors("currentColor") |>
+    hc_xAxis(categories = month.abb) |>
+    hc_yAxis(min = 0, max = ceiling(max(monthly$temp_mean) / 5) * 5) |>
+    hc_tooltip(pointFormat = "{point.category}: {point.y:.1f} °C")
+}
+
+bslib::layout_columns(
+  col_widths = c(6, 6),
   bslib::value_box(
-    title = "Santiago",
-    value = sprintf("%.1f °C", mean(temperatures$temp_mean)),
-    "Mean temperature in 2025",
-    showcase = spark,
+    title = "Tokyo",
+    value = mean_temperature,
+    "Mean in 2025 · monthly area",
+    showcase = spark("area"),
     showcase_layout = bslib::showcase_bottom(
       height = "70px",
       max_height = "70px"
@@ -530,23 +508,38 @@ htmltools::div(
     theme = "primary",
     height = "210px",
     fill = FALSE
+  ),
+  bslib::value_box(
+    title = "Tokyo",
+    value = mean_temperature,
+    "Mean in 2025 · monthly columns",
+    showcase = spark("column"),
+    showcase_layout = bslib::showcase_bottom(
+      height = "70px",
+      max_height = "70px"
+    ),
+    height = "210px",
+    fill = FALSE
   )
 )
 ```
 
-Santiago
+Tokyo
 
-15.9 °C
+16.7 °C
 
-Mean temperature in 2025
+Mean in 2025 · monthly area
 
-The box sets the sparkline height. On a neutral surface, the default
-primary series color is enough. The chart still controls date labels,
-units and the scale. See the [Shiny
+Tokyo
+
+16.7 °C
+
+Mean in 2025 · monthly columns
+
+See the [Shiny
 recipe](https://jkunst.com/highcharter/articles/shiny.html#value-boxes-with-sparklines)
 for the same layout with
 [`highchartOutput()`](https://jkunst.com/highcharter/reference/highchartOutput.md).
-Use `void` for a full-size chart that should simply have no axes.
 
 ## Create a theme in R
 
@@ -655,7 +648,8 @@ Replace `hc_theme_ft()` with `hc_theme("ft")`. A previous call to
 `options(highcharter.theme = hc_theme_ft())` becomes
 `hc_set_theme("ft")`. Replace `hc_theme("null")` with `hc_theme("void")`
 and `hc_theme("sparkline_vb")` with `hc_theme("sparkline")`. The compact
-preset does not apply a fixed white gradient or tooltip outline.
+preset uses a flat area fill and adapts its tooltip outline to the
+background.
 
 The collection contains 28 presets, including `db` (Dotabuff), `ffx`
 (Firefox), `elementary` (elementary OS) and `google` (Google Books Ngram

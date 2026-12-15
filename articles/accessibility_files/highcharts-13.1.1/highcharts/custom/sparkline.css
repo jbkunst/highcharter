@@ -1,0 +1,4 @@
+/* A sparkline fills its showcase even when the page spaces ordinary widgets. */
+.bslib-value-box .value-box-showcase .html-widget:has(.highcharter-sparkline) {
+  margin-bottom: 0;
+}

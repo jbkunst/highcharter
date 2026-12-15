@@ -67,12 +67,13 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.1.0" id="highcharter-01310">highcharter 0.13.1.0<a class="anchor" aria-label="anchor" href="#highcharter-01310"></a></h2>
 <p>Bundled Highcharts JS: 13.1.1.</p>
+<p>This is the current development version and has not been released.</p>
 <p>The existing <a href="#migrate-highcharter-calls">highcharter migration guide</a> from <code>0.12.6.x</code> remains valid. The bundle update itself does not change R function signatures. See the separate preset migrations below and the <a href="#highcharts-js-13">Highcharts JS 13 compatibility notes</a> for the JavaScript library changes.</p>
 <div class="section level3">
 <h3 id="breaking-changes-0-13-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-13-1-0"></a></h3>
 <div class="section level4">
 <h4 id="theme-presets-0-13-1-0">Theme presets<a class="anchor" aria-label="anchor" href="#theme-presets-0-13-1-0"></a></h4>
-<ul><li>Replace <code>hc_theme("null")</code> with <code>hc_theme("void")</code>, and <code>hc_theme("sparkline_vb")</code> with <code>hc_theme("sparkline")</code>. The compact preset no longer applies a fixed white gradient or tooltip outline for value boxes.</li>
+<ul><li>Replace <code>hc_theme("null")</code> with <code>hc_theme("void")</code>, and <code>hc_theme("sparkline_vb")</code> with <code>hc_theme("sparkline")</code>. The compact preset no longer applies a fixed white gradient; its tooltip outline adapts to the surrounding background.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="highcharts-js-0-13-1-0">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0"></a></h4>
@@ -93,14 +94,17 @@
 </ul></div>
 <div class="section level4">
 <h4 id="highcharter-r-package-0-13-1-0">highcharter (R package)<a class="anchor" aria-label="anchor" href="#highcharter-r-package-0-13-1-0"></a></h4>
-<ul><li>The <code>bslib</code> theme hides markers on line and spline series, uses subtle gridlines on both axes derived from the app’s text and background colors, and uses regular-weight titles, subtitles, axis text, data labels, legends and default tooltips. Explicit chart options and custom tooltip formats take precedence. The existing app font, background and series-color behavior is unchanged.</li>
+<ul><li>The <code>economist</code> and <code>ft</code> presets replace Arial with bundled open-font approximations: Roboto Condensed with Roboto headlines for Economist, and regular-weight Roboto for FT. Both use regular-weight legend text and reuse the existing Latin font files for offline rendering.</li>
+<li>The <code>bslib</code> theme hides markers on line and spline series, uses subtle gridlines on both axes derived from the app’s text and background colors, and uses regular-weight titles, subtitles, axis text, data labels, legends and default tooltips. Explicit chart options and custom tooltip formats take precedence. The existing app font, background and series-color behavior is unchanged.</li>
 <li>
-<code>sparkline</code> hides axes, crosshairs and credits. Its compact, single-value tooltip stays inside the chart and inherits the app text style when combined with <code>bslib</code>. Card-specific outlines remain chart options.</li>
+<code>sparkline</code> hides axes, crosshairs and credits, and removes the bottom chart margin so areas and columns reach the edge of compact containers. Applying <code>hc_add_theme("sparkline")</code> also inherits the surrounding typography and provides a single-value tooltip whose outline matches the chart or page background, including live app theme changes. The tooltip stays inside the chart, including at the first and last points.</li>
+<li>Sparkline areas and area splines fill the available width and extend to the bottom; columns have flat, borderless edges. Widgets automatically fill a bslib value-box showcase without an extra stylesheet or theme merge. Explicit chart options still take precedence. The installed app-theme demo and value-box examples use these defaults directly.</li>
 </ul></div>
 </div>
 <div class="section level3">
 <h3 id="bug-fixes-0-13-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-13-1-0"></a></h3>
-<ul><li>
+<ul><li>Sparkline areas no longer leave narrow gaps at the sides with numeric or date x axes. Both ends reach the panel edges, as they do with categories; explicit axis padding remains configurable.</li>
+<li>
 <code><a href="../reference/hc_connect.html">hc_connect()</a></code> clears previous point highlights when moving between linked charts or leaving them. Shared tooltips no longer leave a trail of markers or inactive series behind.</li>
 </ul></div>
 <div class="section level3">
