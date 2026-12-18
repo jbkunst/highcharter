@@ -42,6 +42,9 @@ library changes.
 
 ## Changes
 
+* The `hchart()` vignette shows how to use a continuous color scale for scatter
+  points and display the mapped value in the tooltip (#396).
+
 ### Highcharts JS
 
 * Updated the shared Charts, Stock, Maps and Gantt bundle from Highcharts JS

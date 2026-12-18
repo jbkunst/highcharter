@@ -59,6 +59,33 @@ penguins2 <- palmerpenguins::penguins |>
 hchart(penguins2, "column", hcaes(x = island, y = n, group = species))
 ```
 
+**Map a numeric variable to a color scale.** Each point is a car. Its position
+shows weight and fuel economy. Map quarter-mile time (`qsec`) to `value` and
+set `colorKey = "value"` so the points and legend share the same viridis scale.
+Hover over a point to read all three measurements.
+
+```{r scatter-color-scale}
+hchart(
+  datasets::mtcars,
+  "scatter",
+  hcaes(x = wt, y = mpg, value = qsec),
+  colorKey = "value"
+) |>
+  hc_colorAxis(
+    title = list(text = "Quarter-mile time (s)"),
+    stops = color_stops(5, grDevices::hcl.colors(5, "viridis"))
+  ) |>
+  hc_tooltip(
+    useHTML = TRUE,
+    format = "<table>
+      <tr><td>Weight</td><td>{point.x:.3f} (1000 lb)</td></tr>
+      <tr><td>Fuel economy</td><td>{point.y:.1f} mpg</td></tr>
+      <tr><td><span style='color:{point.color}'>&#9679;</span> Quarter mile</td>
+          <td><b>{point.value:.2f} s</b></td></tr>
+    </table>"
+  )
+```
+
 Check automatically if the x column is date class:
 
 ```{r}
