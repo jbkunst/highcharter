@@ -32,6 +32,9 @@ library changes.
 
 ## New features
 
+* `export_hc(hc)` invisibly returns the chart's JavaScript as a string when the output
+  path is omitted or set to `NULL` (#371).
+
 * The opt-in `datawrapper` theme adds an editorial style with inside-left
   y-axis labels, a quiet horizontal grid and the bundled Roboto font. Its
   colors are inspired by a reference chart, not an official Datawrapper

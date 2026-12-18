@@ -42,6 +42,20 @@ test_that("export_hc appends .js only when a JavaScript extension is absent", {
   )
 })
 
+test_that("export_hc returns the same JavaScript it writes for each format", {
+  hc <- highchart() |> hc_add_series(data = c(2, 3))
+  path <- tempfile(fileext = ".js")
+  on.exit(unlink(path))
+
+  for (format in c("is", "variable", "container")) {
+    name <- switch(format, variable = "options", container = "#chart")
+    js <- withVisible(export_hc(hc, as = format, name = name))
+    expect_false(js$visible)
+    expect_invisible(export_hc(hc, path, as = format, name = name))
+    expect_identical(js$value, paste(readLines(path), collapse = "\n"))
+  }
+})
+
 # highchartOutput ----
 
 test_that("highchartOutput returns a function", {

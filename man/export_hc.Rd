@@ -2,14 +2,14 @@
 % Please edit documentation in R/export_hc.R
 \name{export_hc}
 \alias{export_hc}
-\title{Function to export js file the configuration options}
+\title{Export chart options as JavaScript}
 \usage{
 export_hc(hc, filename = NULL, as = "is", name = NULL)
 }
 \arguments{
 \item{hc}{A \code{Highcharts object}.}
 
-\item{filename}{Output path. A \code{.js} extension is appended unless the path
+\item{filename}{Optional output path. A \code{.js} extension is appended unless the path
 already ends in \code{.js}, \code{.mjs} or \code{.cjs}.}
 
 \item{as}{String to define how to save the configuration options.
@@ -19,8 +19,12 @@ One of 'is', 'container', 'variable'.}
 \code{as} is \code{'variable'} and the css/js selector if is \code{as} is
 container.}
 }
+\value{
+A single JavaScript string, returned invisibly when \code{filename} is \code{NULL}. With a path,
+the function writes the JavaScript to the file and returns invisible \code{NULL}.
+}
 \description{
-Function to export js file the configuration options
+Export chart options as JavaScript
 }
 \examples{
 
@@ -42,6 +46,7 @@ hc <- highcharts_demo() |>
   )
 hc
 
+js <- export_hc(hc)
 export_hc(hc, tempfile(fileext = ".js"), as = "is")
 export_hc(hc, tempfile(fileext = ".js"), as = "variable", name = "chartOptions")
 export_hc(hc, tempfile(fileext = ".js"), as = "container", name = "#chart")

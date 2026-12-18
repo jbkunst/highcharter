@@ -1,13 +1,15 @@
-#' Function to export js file the configuration options
+#' Export chart options as JavaScript
 #'
 #' @param hc A \code{Highcharts object}.
-#' @param filename Output path. A `.js` extension is appended unless the path
+#' @param filename Optional output path. A `.js` extension is appended unless the path
 #'   already ends in `.js`, `.mjs` or `.cjs`.
 #' @param as String to define how to save the configuration options.
 #'   One of 'is', 'container', 'variable'.
 #' @param name A variable used to put as name of the generated object if
 #'   \code{as} is \code{'variable'} and the css/js selector if is \code{as} is
 #'   container.
+#' @return A single JavaScript string, returned invisibly when `filename` is `NULL`. With a path,
+#'   the function writes the JavaScript to the file and returns invisible `NULL`.
 #'
 #' @examples
 #'
@@ -29,6 +31,7 @@
 #'   )
 #' hc
 #'
+#' js <- export_hc(hc)
 #' export_hc(hc, tempfile(fileext = ".js"), as = "is")
 #' export_hc(hc, tempfile(fileext = ".js"), as = "variable", name = "chartOptions")
 #' export_hc(hc, tempfile(fileext = ".js"), as = "container", name = "#chart")
@@ -37,7 +40,6 @@
 #' @importFrom utils head
 #' @export
 export_hc <- function(hc, filename = NULL, as = "is", name = NULL) {
-  stopifnot(!is.null(filename))
   stopifnot(as %in% c("is", "container", "variable"))
 
   if (as != "is") {
@@ -50,6 +52,10 @@ export_hc <- function(hc, filename = NULL, as = "is", name = NULL) {
     js <- sprintf("$(function(){\n\t$('%s').highcharts(\n%s\n);\n});", name, js)
   } else if (as == "variable") {
     js <- sprintf("var %s = %s;", name, js)
+  }
+
+  if (is.null(filename)) {
+    return(invisible(as.character(js)))
   }
 
   if (!any(endsWith(filename, c(".js", ".mjs", ".cjs")))) {
