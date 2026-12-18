@@ -12,7 +12,7 @@ points <- history |>
   summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
 
 chart <- highchart() |>
-  hc_chart(type = "bar", spacingBottom = 88) |>
+  hc_chart(type = "bar") |>
   hc_title(text = "Longer lives, different trajectories") |>
   hc_subtitle(text = "Population-weighted life expectancy by continent") |>
   hc_xAxis(categories = points$name) |>

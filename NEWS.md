@@ -72,6 +72,9 @@ library changes.
 
 ## Bug fixes
 
+* `hc_motion()` keeps playback controls inside the widget and reserves room
+  below the chart for them when a dashboard panel is resized (#152).
+
 * Sparkline areas no longer leave narrow gaps at the sides with numeric or
   date x axes. Both ends reach the panel edges, as they do with categories;
   explicit axis padding remains configurable.

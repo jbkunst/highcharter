@@ -17,7 +17,6 @@ cells <- city_weather |>
   )
 
 chart <- highchart() |>
-  hc_chart(spacingBottom = 85) |>
   hc_title(text = "Daily mean temperatures, 2025") |>
   hc_xAxis(
     categories = as.character(1:28),

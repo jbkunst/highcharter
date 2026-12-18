@@ -42,7 +42,7 @@
         // Match the chart theme rather than the surrounding page's defaults.
         H.css(this.playControls, {
             color: this.chart.options.colors[0],
-            fontFamily: this.chart.options.chart.style.fontFamily
+            fontFamily: this.chart.options.chart.style?.fontFamily || 'inherit'
         });
 
         // Play/pause HTML-button
@@ -75,6 +75,21 @@
         } else {
             this.playOutput.innerHTML = this.dataLength - 1;
         }
+
+        chart.renderTo.classList.add('highcharter-motion');
+        // Reserve the control bar's current height whenever Highcharts lays out
+        // the axes and legend. Keep any larger spacing supplied by the chart.
+        H.wrap(chart, 'resetMargins', function (proceed) {
+            proceed.call(this);
+            this.spacing[2] = Math.max(this.spacing[2], motion.playControls.offsetHeight);
+            if (!H.defined(this.margin[2])) {
+                this.marginBottom = this.spacing[2];
+            }
+        });
+        H.addEvent(chart, 'destroy', function () {
+            chart.renderTo.classList.remove('highcharter-motion');
+            motion.playControls.remove();
+        });
 
         // Common key event handler function
         function handleKeyEvents(e) {
