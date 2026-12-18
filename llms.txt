@@ -258,7 +258,7 @@ Map R columns to point fields with hcaes(), then add series to a chart.
   : Use chart events as Shiny inputs
 
 - [`export_hc()`](https://jkunst.com/highcharter/reference/export_hc.md)
-  : Function to export js file the configuration options
+  : Export chart options as JavaScript
 
 ## Maps
 

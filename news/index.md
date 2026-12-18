@@ -34,6 +34,10 @@ JavaScript library changes.
 
 ### New features
 
+- `export_hc(hc)` invisibly returns the chart’s JavaScript as a string
+  when the output path is omitted or set to `NULL`
+  ([\#371](https://github.com/jbkunst/highcharter/issues/371)).
+
 - The opt-in `datawrapper` theme adds an editorial style with
   inside-left y-axis labels, a quiet horizontal grid and the bundled
   Roboto font. Its colors are inspired by a reference chart, not an
@@ -41,6 +45,11 @@ JavaScript library changes.
   labels remain explicit options.
 
 ### Changes
+
+- The [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
+  vignette shows how to use a continuous color scale for scatter points
+  and display the mapped value in the tooltip
+  ([\#396](https://github.com/jbkunst/highcharter/issues/396)).
 
 #### Highcharts JS
 
@@ -78,9 +87,15 @@ JavaScript library changes.
 
 ### Bug fixes
 
+- [`hc_motion()`](https://jkunst.com/highcharter/reference/hc_motion.md)
+  keeps playback controls inside the widget and reserves room below the
+  chart for them when a dashboard panel is resized
+  ([\#152](https://github.com/jbkunst/highcharter/issues/152)).
+
 - Sparkline areas no longer leave narrow gaps at the sides with numeric
   or date x axes. Both ends reach the panel edges, as they do with
   categories; explicit axis padding remains configurable.
+
 - [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
   clears previous point highlights when moving between linked charts or
   leaving them. Shared tooltips no longer leave a trail of markers or

@@ -241,7 +241,7 @@ points <- history |>
   summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
 
 chart <- highchart() |>
-  hc_chart(type = "bar", spacingBottom = 88) |>
+  hc_chart(type = "bar") |>
   hc_title(text = "Longer lives, different trajectories") |>
   hc_subtitle(text = "Population-weighted life expectancy by continent") |>
   hc_xAxis(categories = points$name) |>
@@ -303,7 +303,6 @@ cells <- city_weather |>
   )
 
 chart <- highchart() |>
-  hc_chart(spacingBottom = 85) |>
   hc_title(text = "Daily mean temperatures, 2025") |>
   hc_xAxis(
     categories = as.character(1:28),

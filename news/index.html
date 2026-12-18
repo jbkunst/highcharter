@@ -84,11 +84,13 @@
 </div>
 <div class="section level3">
 <h3 id="new-features-0-13-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-1-0"></a></h3>
-<ul><li>The opt-in <code>datawrapper</code> theme adds an editorial style with inside-left y-axis labels, a quiet horizontal grid and the bundled Roboto font. Its colors are inspired by a reference chart, not an official Datawrapper palette. Chart-specific scales, stacking and labels remain explicit options.</li>
+<ul><li><p><code>export_hc(hc)</code> invisibly returns the chart’s JavaScript as a string when the output path is omitted or set to <code>NULL</code> (<a href="https://github.com/jbkunst/highcharter/issues/371" class="external-link">#371</a>).</p></li>
+<li><p>The opt-in <code>datawrapper</code> theme adds an editorial style with inside-left y-axis labels, a quiet horizontal grid and the bundled Roboto font. Its colors are inspired by a reference chart, not an official Datawrapper palette. Chart-specific scales, stacking and labels remain explicit options.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-0-13-1-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-1-0"></a></h3>
-<div class="section level4">
+<ul><li>The <code><a href="../reference/hchart.html">hchart()</a></code> vignette shows how to use a continuous color scale for scatter points and display the mapped value in the tooltip (<a href="https://github.com/jbkunst/highcharter/issues/396" class="external-link">#396</a>).</li>
+</ul><div class="section level4">
 <h4 id="highcharts-js-0-13-1-0-1">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0-1"></a></h4>
 <ul><li>Updated the shared Charts, Stock, Maps and Gantt bundle from Highcharts JS 12.6.2 to 13.1.1, including the Stock Tools indicators, toolbar and assets. The separate data-sorting module introduced in v13 is included in the shared bundle, so <code>dataSorting</code> remains available to all widgets.</li>
 </ul></div>
@@ -103,9 +105,9 @@
 </div>
 <div class="section level3">
 <h3 id="bug-fixes-0-13-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-13-1-0"></a></h3>
-<ul><li>Sparkline areas no longer leave narrow gaps at the sides with numeric or date x axes. Both ends reach the panel edges, as they do with categories; explicit axis padding remains configurable.</li>
-<li>
-<code><a href="../reference/hc_connect.html">hc_connect()</a></code> clears previous point highlights when moving between linked charts or leaving them. Shared tooltips no longer leave a trail of markers or inactive series behind.</li>
+<ul><li><p><code><a href="../reference/hc_motion.html">hc_motion()</a></code> keeps playback controls inside the widget and reserves room below the chart for them when a dashboard panel is resized (<a href="https://github.com/jbkunst/highcharter/issues/152" class="external-link">#152</a>).</p></li>
+<li><p>Sparkline areas no longer leave narrow gaps at the sides with numeric or date x axes. Both ends reach the panel edges, as they do with categories; explicit axis padding remains configurable.</p></li>
+<li><p><code><a href="../reference/hc_connect.html">hc_connect()</a></code> clears previous point highlights when moving between linked charts or leaving them. Shared tooltips no longer leave a trail of markers or inactive series behind.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="highcharts-js-compatibility-notes-0-13-1-0">Highcharts JS 13 compatibility notes<a class="anchor" aria-label="anchor" href="#highcharts-js-compatibility-notes-0-13-1-0"></a></h3>

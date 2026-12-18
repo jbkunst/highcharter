@@ -1,20 +1,20 @@
-/* $("div:has(#play-controls)").css({"position" : "relative"})
-div:has(#play-controls) {
-  position : relative;
+.highcharter-motion {
+    position: relative;
 }
- */
- 
 .loading {
     margin-top: 10em;
     text-align: center;
     color: gray;
 }
 
-#play-controls {
+.highcharter-motion > #play-controls {
     position: absolute;
     bottom: 0;
-    text-align: center;
-    min-width: 310px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     max-width: 800px;
     margin: 0 auto;
     padding: 5px 0 1em 0;
@@ -40,6 +40,7 @@ div:has(#play-controls) {
 #play-range {
     margin: 2.5%;
     width: 70%;
+    min-width: 0;
 }
 
 #play-output {
