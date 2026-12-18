@@ -46,6 +46,10 @@ JavaScript library changes.
 
 ### Changes
 
+- The `sparkline` theme hides point markers on hover while keeping
+  tooltips available
+  ([\#142](https://github.com/jbkunst/highcharter/issues/142)).
+
 - The [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
   vignette shows how to use a continuous color scale for scatter points
   and display the mapped value in the tooltip

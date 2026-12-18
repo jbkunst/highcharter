@@ -31,34 +31,34 @@ Compare the current highcharter presets first, then the other
 adaptations. The three presets taken from Highcharts close the
 collection.
 
-- [datawrapper](#tab-8633-1)
-- [carbon](#tab-8633-2)
-- [cloudscape](#tab-8633-3)
-- [smpl](#tab-8633-4)
-- [hcrt](#tab-8633-5)
-- [tufte](#tab-8633-6)
-- [economist](#tab-8633-7)
-- [ft](#tab-8633-8)
-- [538](#tab-8633-9)
-- [alone](#tab-8633-10)
-- [bloom](#tab-8633-11)
-- [bslib](#tab-8633-12)
-- [chalk](#tab-8633-13)
-- [db](#tab-8633-14)
-- [elementary](#tab-8633-15)
-- [ffx](#tab-8633-16)
-- [flat](#tab-8633-17)
-- [flatdark](#tab-8633-18)
-- [ggplot2](#tab-8633-19)
-- [google](#tab-8633-20)
-- [handdrawn](#tab-8633-21)
-- [monokai](#tab-8633-22)
-- [sparkline](#tab-8633-23)
-- [superheroes](#tab-8633-24)
-- [void](#tab-8633-25)
-- [darkunica](#tab-8633-26)
-- [gridlight](#tab-8633-27)
-- [sandsignika](#tab-8633-28)
+- [datawrapper](#tab-3242-1)
+- [carbon](#tab-3242-2)
+- [cloudscape](#tab-3242-3)
+- [smpl](#tab-3242-4)
+- [hcrt](#tab-3242-5)
+- [tufte](#tab-3242-6)
+- [economist](#tab-3242-7)
+- [ft](#tab-3242-8)
+- [538](#tab-3242-9)
+- [alone](#tab-3242-10)
+- [bloom](#tab-3242-11)
+- [bslib](#tab-3242-12)
+- [chalk](#tab-3242-13)
+- [db](#tab-3242-14)
+- [elementary](#tab-3242-15)
+- [ffx](#tab-3242-16)
+- [flat](#tab-3242-17)
+- [flatdark](#tab-3242-18)
+- [ggplot2](#tab-3242-19)
+- [google](#tab-3242-20)
+- [handdrawn](#tab-3242-21)
+- [monokai](#tab-3242-22)
+- [sparkline](#tab-3242-23)
+- [superheroes](#tab-3242-24)
+- [void](#tab-3242-25)
+- [darkunica](#tab-3242-26)
+- [gridlight](#tab-3242-27)
+- [sandsignika](#tab-3242-28)
 
 Use
 [`hc_themes()`](https://jkunst.com/highcharter/reference/hc_theme.md) to
@@ -465,9 +465,10 @@ The setter changes an R process option shared by its sessions.
 
 ### Sparklines in tables and value boxes
 
-Use `hc_add_theme("sparkline")` for a compact chart with an outlined
-tooltip and no axes or legend. These value boxes show Tokyo’s monthly
-temperatures as an area and columns, using the same data and scale.
+These value boxes show Tokyo’s monthly temperatures as an area and
+columns on the same scale. The `sparkline` preset hides the axes and
+legend. Hover over the area to read the month and temperature while the
+line stays free of point markers.
 
 ``` r
 

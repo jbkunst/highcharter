@@ -160,9 +160,11 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-The `sparkline` preset handles the spacing and outlined tooltip. The
-area uses the box’s text color; month labels and temperature units
-belong to the data.
+Hover over the area to read the month and temperature. The `sparkline`
+preset hides the axes and point markers.
+`hc_xAxis(categories = month.abb)` supplies the month names for the
+tooltip, and `hc_colors("currentColor")` matches the area to the box’s
+text color.
 
 For several comparable boxes, set the same `min` and `max` in
 [`hc_yAxis()`](https://jkunst.com/highcharter/reference/hc_yAxis.md). To

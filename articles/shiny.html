@@ -243,9 +243,11 @@ text.</p>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
-<p>The <code>sparkline</code> preset handles the spacing and outlined
-tooltip. The area uses the box’s text color; month labels and
-temperature units belong to the data.</p>
+<p>Hover over the area to read the month and temperature. The
+<code>sparkline</code> preset hides the axes and point markers.
+<code>hc_xAxis(categories = month.abb)</code> supplies the month names
+for the tooltip, and <code>hc_colors("currentColor")</code> matches the
+area to the box’s text color.</p>
 <p>For several comparable boxes, set the same <code>min</code> and
 <code>max</code> in <code><a href="../reference/hc_yAxis.html">hc_yAxis()</a></code>. To connect a box to a
 larger chart, give its series the same <code>id</code> and add
