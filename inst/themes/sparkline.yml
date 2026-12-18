@@ -91,6 +91,5 @@ plotOptions:
       enabled: false
       states:
         hover:
-          enabled: true
-          radius: 2
+          enabled: false
     fillOpacity: 0.25

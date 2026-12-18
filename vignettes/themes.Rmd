@@ -176,9 +176,10 @@ The setter changes an R process option shared by its sessions.
 
 ### Sparklines in tables and value boxes
 
-Use `hc_add_theme("sparkline")` for a compact chart with an outlined tooltip
-and no axes or legend. These value boxes show Tokyo's monthly temperatures
-as an area and columns, using the same data and scale.
+These value boxes show Tokyo's monthly temperatures as an area and columns
+on the same scale. The `sparkline` preset hides the axes and legend. Hover
+over the area to read the month and temperature while the line stays free of
+point markers.
 
 ```{r sparkline-value-box}
 temperatures <- subset(city_weather, city == "Tokyo")

@@ -42,6 +42,9 @@ library changes.
 
 ## Changes
 
+* The `sparkline` theme hides point markers on hover while keeping tooltips
+  available (#142).
+
 * The `hchart()` vignette shows how to use a continuous color scale for scatter
   points and display the mapped value in the tooltip (#396).
 
