@@ -217,6 +217,93 @@ hcmap(
   hc_title(text = "Standard time in Europe")
 ```
 
+## Pies on a map
+
+Match each row to a country with `joinBy = c("iso-a2", "id")`. Then give
+each pie the same country code in `onPoint`. For example, the pie with
+`onPoint = list(id = "PL")` follows Poland when you zoom. Its teal slice
+shows 15 successes out of 18 trials. All pies have the same diameter, so
+their slices compare proportions across countries. Hover over a slice
+for the count and percentage.
+
+``` r
+
+library(highcharter)
+
+# Illustrative counts from highcharter issue #814.
+outcomes <- data.frame(
+  id = c("PL", "NO", "DE", "BY", "FR", "CZ", "SE"),
+  country = c(
+    "Poland",
+    "Norway",
+    "Germany",
+    "Belarus",
+    "France",
+    "Czechia",
+    "Sweden"
+  ),
+  successes = c(15, 20, 10, 10, 1, 20, 20),
+  failures = c(3, 2, 10, 15, 2, 20, 8)
+)
+
+chart <- hcmap(
+  "custom/world.topo.json",
+  data = outcomes,
+  joinBy = c("iso-a2", "id"),
+  color = "#d0dcd5",
+  nullColor = "#e6e9e6",
+  borderColor = "#bac4c0",
+  enableMouseTracking = FALSE
+) |>
+  hc_title(text = "Trial outcomes by country") |>
+  hc_subtitle(
+    text = "Illustrative counts: successes (teal) and failures (gold)"
+  ) |>
+  hc_mapView(
+    projection = list(name = "WebMercator"),
+    fitToGeometry = list(
+      type = "MultiPoint",
+      coordinates = list(c(-3, 45), c(33, 64))
+    )
+  ) |>
+  hc_mapNavigation(enabled = TRUE, enableMouseWheelZoom = FALSE) |>
+  hc_colorAxis(visible = FALSE) |>
+  hc_plotOptions(
+    pie = list(
+      size = 30,
+      borderRadius = 0,
+      colorAxis = FALSE,
+      colors = c("#117a75", "#e7b45b"),
+      dataLabels = list(enabled = FALSE)
+    )
+  ) |>
+  hc_legend(enabled = FALSE) |>
+  hc_tooltip(
+    headerFormat = "<b>{series.name}</b><br/>",
+    pointFormat = "{point.name}: <b>{point.y} ({point.percentage:.0f}%)</b>"
+  ) |>
+  hc_size(height = 480)
+
+for (i in seq_len(nrow(outcomes))) {
+  row <- outcomes[i, ]
+  chart <- hc_add_series(
+    chart,
+    type = "pie",
+    name = row$country,
+    onPoint = list(id = row$id),
+    data = list(
+      list(name = "Successes", y = row$successes),
+      list(name = "Failures", y = row$failures)
+    )
+  )
+}
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
+```
+
 ## South Atlantic wind field
 
 On 27 March 2004, Hurricane Catarina approached southern Brazil. This
