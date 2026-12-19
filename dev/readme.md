@@ -448,15 +448,24 @@ Bundled Highcharts JS: 12.6.0.
 
 ## Update Highcharts
 
-Run this from the repository root with Node.js and npm installed:
+For every Highcharts JS update, including patch releases, run both commands
+from the repository root. The first updates the JavaScript bundle. The second
+regenerates the R option helpers against that exact release.
 
 ```sh
 npm --prefix dev/highcharts-bundle run update -- 13.1.1
+Rscript dev/generate-highcharts-api.R
 ```
 
-Pass the exact release you want. The command pins Highcharts in the npm manifests,
+Pass the exact release you want to npm. The update script pins Highcharts in the npm manifests,
 builds the base and Stock Tools bundles, copies Stock Tools CSS and icons, and updates
-the Highcharts versions in all widget YAML files. To reproduce the committed version,
+the Highcharts versions in all widget YAML files. If the R generator reports
+missing or obsolete examples, follow the [API review steps](#generate-the-highcharts-r-api)
+and rerun it. Before completing the update, check that the version in the first
+line of `R/highcharts-api.R` matches the npm pin and review the generated
+changes to the helpers, `NAMESPACE` and `man/`.
+
+To reproduce the committed version,
 run `npm ci` and `npm run build` from `dev/highcharts-bundle`. Review the diff and run
 the [widget gallery](highcharts-bundle/README.md) against the updated package.
 
@@ -667,9 +676,17 @@ every `dev/examples-api/<option>.R` against the candidate. Each example must
 return a widget that sets that option. Successful runs update
 `R/highcharts-api.R`, the API help pages and `NAMESPACE`.
 
-To cover a new upstream option, add a small offline example under its exact
-Highcharts name. The command reports missing and obsolete example names on a
-version change. Review those names against the upstream changelog for renames.
+If the generator reports `missing_examples` or `obsolete_examples`, it stops
+before writing any helpers. Compare the reported names with the upstream API
+and changelog to identify additions, renames and removals. For example, the
+update to 13.1.1 surfaced both `palette` and `dataTable` for review.
+
+For each addition, decide what an R user would do with the option. For a new
+helper, add a small offline example at `dev/examples-api/<option>.R` using
+the exact Highcharts name. If an option is deliberately omitted from the R
+API, record the exclusion and its reason in the generator. For a rename or
+removal, review existing R callers and update the affected examples and help.
+Rerun the generator until it validates all examples.
 
 Use `highcharts_demo()` for general chart options. When an option needs a
 different chart shape, start from `monthly_generation`. For example, aggregate
