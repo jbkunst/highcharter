@@ -78,8 +78,8 @@
 - [Connected
   charts](https://jkunst.com/highcharter/articles/connected-charts.md):
 
-  Link tooltips, zoom and legends across separate highcharter widgets,
-  and arrange four connected charts on one page.
+  Connect monthly, quarterly and annual views of electricity generation
+  so a legend click hides or shows the same source in all three charts.
 
 - [Drilldown](https://jkunst.com/highcharter/articles/drilldown.md):
 

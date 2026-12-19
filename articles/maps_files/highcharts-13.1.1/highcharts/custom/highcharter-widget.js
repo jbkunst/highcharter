@@ -1,4 +1,62 @@
 (function(global) {
+  // Use the same pixel geometry for R layouts and the live force layout.
+  // Drawing the head in the link's own path preserves its color and visibility.
+  function directedEdgePath(from, to, lane) {
+    const ax = from.plotX, ay = from.plotY, bx = to.plotX, by = to.plotY;
+    if (![ax, ay, bx, by].every(Number.isFinite)) return [];
+    const radius = p => p.marker?.radius ?? p.options.marker?.radius ??
+      p.radius ?? p.series.options.marker?.radius ?? 0;
+    const dx = bx - ax, dy = by - ay, length = Math.hypot(dx, dy);
+    let path, x, y, angle;
+    if (from === to) {
+      const r = Math.max(radius(to), 2), loop = r + 12 * lane;
+      x = bx + r * 0.7;
+      y = by - r * 0.7;
+      angle = Math.atan2(2 * loop - r * 0.7, r * 0.7 - loop);
+      path = [['M', bx - r * 0.7, y],
+        ['C', bx - loop, by - 2 * loop, bx + loop, by - 2 * loop, x, y]];
+    } else {
+      if (!length) return [];
+      const bend = lane * Math.min(32, length / 3);
+      const cx = (ax + bx) / 2 - bend * dy / length;
+      const cy = (ay + by) / 2 + bend * dx / length;
+      const start = Math.atan2(cy - ay, cx - ax);
+      angle = Math.atan2(by - cy, bx - cx);
+      x = bx - radius(to) * Math.cos(angle);
+      y = by - radius(to) * Math.sin(angle);
+      path = [['M', ax + radius(from) * Math.cos(start), ay + radius(from) * Math.sin(start)],
+        bend ? ['Q', cx, cy, x, y] : ['L', x, y]];
+    }
+    const size = from === to ? 6 : Math.min(7, length / 4);
+    path.push(['M', x - size * Math.cos(angle - 0.5), y - size * Math.sin(angle - 0.5)],
+      ['L', x, y], ['L', x - size * Math.cos(angle + 0.5), y - size * Math.sin(angle + 0.5)]);
+    return path;
+  }
+
+  Highcharts.addEvent(Highcharts.Series, 'afterInit', function() {
+    const edge = this.options.custom?.igraphEdge;
+    if (!edge) return;
+    this.getGraphPath = function() {
+      const nodes = this.chart.series[0].data;
+      const from = nodes[edge.from], to = nodes[edge.to];
+      return from && to ? directedEdgePath(from, to, edge.lane) : [];
+    };
+  });
+
+  // Highcharts asks each link for its path on every simulation and drag step.
+  const networkPoint = Highcharts.seriesTypes.networkgraph.prototype.pointClass.prototype;
+  Highcharts.wrap(networkPoint, 'getLinkPath', function(proceed) {
+    const lane = this.options.custom?.igraphLane;
+    if (lane === undefined) return proceed();
+    const from = this.fromNode, to = this.toNode;
+    const path = directedEdgePath(from, to, lane);
+    // The initial network render precedes the first layout iteration.
+    if (!path.length) return proceed();
+    this.plotX = (from.plotX + to.plotX) / 2;
+    this.plotY = (from.plotY + to.plotY) / 2;
+    return path;
+  });
+
   // Highcharts 12.6 still reads these labels from its global defaults during
   // render and redraw. Use the owning chart's language for each synchronous call.
   function useChartLanguage(proceed) {

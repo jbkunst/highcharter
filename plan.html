@@ -114,7 +114,7 @@
 </tr><tr><td>10. Final helper review</td>
 <td>Models and forecasts use base R to generate linked series IDs without consuming random numbers. Color stops are built directly as position/color pairs. Data-frame series validate and add options in one place. GeoJSON and TopoJSON share a property extraction step using base R and <code>bind_rows()</code>. Kept <code>zoo</code> for calendar time series.</td>
 </tr><tr><td>11. Example data</td>
-<td>The map articles use the installed Robinson map and a World Bank income and population snapshot. The same daily ERA5 table powers the monthly demo and the Santiago radial. The showcase contains the HIMYM inputs, stars and WHO/UNICEF coverage, and the data helpers article annotates the Tour de France route.</td>
+<td>The map articles use the installed Robinson map and a World Bank income and population snapshot. The daily ERA5 table powers the Shiny weather example and the Santiago radial. The monthly electricity demo and connected charts share simulated generation data. The showcase contains the HIMYM inputs, stars and WHO/UNICEF coverage, and the data helpers article annotates the Tour de France route.</td>
 </tr><tr><td>12. Package options</td>
 <td>Removed the verbose and debug switches and their R and browser traces. External map loading is selected per call with <code>hcmap(map_source = ...)</code>.</td>
 </tr></tbody></table><p>The package also dropped <code>assertthat</code>, the global-variable declarations and <code>hc_rm_series()</code>. Both list parsing formats are available through <code>list_parse(keep_names = ...)</code>. See the <a href="NEWS.html#breaking-changes">breaking changes</a> for the series migration.</p>

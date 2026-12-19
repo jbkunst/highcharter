@@ -320,9 +320,7 @@ chart
 
 Inspired by [Weather Radials](http://weather-radials.com/), each spoke
 shows one day in Santiago in 2025. Its ends mark the minimum and maximum
-temperature, and its color reflects the daily mean. The monthly lines in
-[`highcharts_demo()`](https://jkunst.com/highcharter/reference/highcharts_demo.md)
-average those same daily means for each city.
+temperature, and its color reflects the daily mean in `city_weather`.
 
 Show R code
 

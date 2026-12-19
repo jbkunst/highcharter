@@ -84,12 +84,17 @@
 </div>
 <div class="section level3">
 <h3 id="new-features-0-13-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-1-0"></a></h3>
-<ul><li><p><code>export_hc(hc)</code> invisibly returns the chart’s JavaScript as a string when the output path is omitted or set to <code>NULL</code> (<a href="https://github.com/jbkunst/highcharter/issues/371" class="external-link">#371</a>).</p></li>
+<ul><li><p><code><a href="../reference/hc_palette.html">hc_palette()</a></code> configures Highcharts’ light and dark color schemes for an individual chart. The example gives hydro, wind and solar distinct colors that adapt to the reader’s display preference.</p></li>
+<li><p><code><a href="../reference/hchart.html">hchart()</a></code> draws arrows for directed igraph edges in both the default R layout and the interactive <code>type = "networkgraph"</code> layout (<a href="https://github.com/jbkunst/highcharter/issues/768" class="external-link">#768</a>).</p></li>
+<li><p><code>export_hc(hc)</code> invisibly returns the chart’s JavaScript as a string when the output path is omitted or set to <code>NULL</code> (<a href="https://github.com/jbkunst/highcharter/issues/371" class="external-link">#371</a>).</p></li>
 <li><p>The opt-in <code>datawrapper</code> theme adds an editorial style with inside-left y-axis labels, a quiet horizontal grid and the bundled Roboto font. Its colors are inspired by a reference chart, not an official Datawrapper palette. Chart-specific scales, stacking and labels remain explicit options.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-0-13-1-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-1-0"></a></h3>
-<ul><li><p>The <code>sparkline</code> theme hides point markers on hover while keeping tooltips available (<a href="https://github.com/jbkunst/highcharter/issues/142" class="external-link">#142</a>).</p></li>
+<ul><li><p>The <code><a href="../reference/hchart.html">hchart()</a></code> example compares planned and actual delivery dates on two date axes (<a href="https://github.com/jbkunst/highcharter/issues/787" class="external-link">#787</a>). The <code><a href="../reference/hc_drilldown.html">hc_drilldown()</a></code> example shows how to label the button that returns to quarterly totals (<a href="https://github.com/jbkunst/highcharter/issues/802" class="external-link">#802</a>), and <code><a href="../reference/hc_exporting.html">hc_exporting()</a></code> links to a recipe for saving a chart as SVG from R (<a href="https://github.com/jbkunst/highcharter/issues/750" class="external-link">#750</a>).</p></li>
+<li><p><code><a href="../reference/highcharts_demo.html">highcharts_demo()</a></code> shows a simulated year of hydro, wind and solar generation. The new <code>monthly_generation</code> dataset also supplies the quarterly and annual totals in the <code><a href="../reference/hc_connect.html">hc_connect()</a></code> example.</p></li>
+<li><p>The <code><a href="../reference/hc_plotOptions.html">hc_plotOptions()</a></code> example shows how to label the last available value in each series, including series with trailing missing values (<a href="https://github.com/jbkunst/highcharter/issues/777" class="external-link">#777</a>).</p></li>
+<li><p>The <code>sparkline</code> theme hides point markers on hover while keeping tooltips available (<a href="https://github.com/jbkunst/highcharter/issues/142" class="external-link">#142</a>).</p></li>
 <li><p>The <code><a href="../reference/hchart.html">hchart()</a></code> vignette shows how to use a continuous color scale for scatter points and display the mapped value in the tooltip (<a href="https://github.com/jbkunst/highcharter/issues/396" class="external-link">#396</a>).</p></li>
 </ul><div class="section level4">
 <h4 id="highcharts-js-0-13-1-0-1">Highcharts JS<a class="anchor" aria-label="anchor" href="#highcharts-js-0-13-1-0-1"></a></h4>

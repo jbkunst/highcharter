@@ -64,6 +64,8 @@ Map R columns to point fields with hcaes(), then add series to a chart.
   : plotOptions options for highcharter objects
 - [`hc_colors()`](https://jkunst.com/highcharter/reference/hc_colors.md)
   : Colors options for highcharter objects
+- [`hc_palette()`](https://jkunst.com/highcharter/reference/hc_palette.md)
+  : Palette options for highcharter objects
 - [`hc_colorAxis()`](https://jkunst.com/highcharter/reference/hc_colorAxis.md)
   : colorAxis options for highcharter objects
 - [`hc_defs()`](https://jkunst.com/highcharter/reference/hc_defs.md) :
@@ -274,7 +276,7 @@ Map R columns to point fields with hcaes(), then add series to a chart.
 ## Examples and package information
 
 - [`highcharts_demo()`](https://jkunst.com/highcharter/reference/highcharts_demo.md)
-  : Monthly temperatures in four cities
+  : A year of hydro, wind and solar generation
 
 - [`highcharter-package`](https://jkunst.com/highcharter/reference/highcharter.md)
   [`highcharter`](https://jkunst.com/highcharter/reference/highcharter.md)
@@ -284,6 +286,9 @@ Map R columns to point fields with hcaes(), then add series to a chart.
 
 - [`city_weather`](https://jkunst.com/highcharter/reference/city_weather.md)
   : Daily temperatures in four cities in 2025
+
+- [`monthly_generation`](https://jkunst.com/highcharter/reference/monthly_generation.md)
+  : Simulated monthly electricity generation
 
 - [`pokemon`](https://jkunst.com/highcharter/reference/pokemon.md) :
   Pokémon types and base stats

@@ -27,8 +27,8 @@ hchart(object, ..., layout = NULL, type = c("igraph", "networkgraph"))
 - type:
 
   `"igraph"` uses positions calculated in R; `"networkgraph"` lets
-  Highcharts arrange the network in the browser. Both show connectivity,
-  without arrowheads for directed edges.
+  Highcharts arrange the network in the browser. Both draw arrows for
+  directed edges. Edges in opposite directions curve to opposite sides.
 
 ## Details
 

@@ -34,6 +34,16 @@ JavaScript library changes.
 
 ### New features
 
+- [`hc_palette()`](https://jkunst.com/highcharter/reference/hc_palette.md)
+  configures Highcharts’ light and dark color schemes for an individual
+  chart. The example gives hydro, wind and solar distinct colors that
+  adapt to the reader’s display preference.
+
+- [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md) draws
+  arrows for directed igraph edges in both the default R layout and the
+  interactive `type = "networkgraph"` layout
+  ([\#768](https://github.com/jbkunst/highcharter/issues/768)).
+
 - `export_hc(hc)` invisibly returns the chart’s JavaScript as a string
   when the output path is omitted or set to `NULL`
   ([\#371](https://github.com/jbkunst/highcharter/issues/371)).
@@ -45,6 +55,29 @@ JavaScript library changes.
   labels remain explicit options.
 
 ### Changes
+
+- The [`hchart()`](https://jkunst.com/highcharter/reference/hchart.md)
+  example compares planned and actual delivery dates on two date axes
+  ([\#787](https://github.com/jbkunst/highcharter/issues/787)). The
+  [`hc_drilldown()`](https://jkunst.com/highcharter/reference/hc_drilldown.md)
+  example shows how to label the button that returns to quarterly totals
+  ([\#802](https://github.com/jbkunst/highcharter/issues/802)), and
+  [`hc_exporting()`](https://jkunst.com/highcharter/reference/hc_exporting.md)
+  links to a recipe for saving a chart as SVG from R
+  ([\#750](https://github.com/jbkunst/highcharter/issues/750)).
+
+- [`highcharts_demo()`](https://jkunst.com/highcharter/reference/highcharts_demo.md)
+  shows a simulated year of hydro, wind and solar generation. The new
+  `monthly_generation` dataset also supplies the quarterly and annual
+  totals in the
+  [`hc_connect()`](https://jkunst.com/highcharter/reference/hc_connect.md)
+  example.
+
+- The
+  [`hc_plotOptions()`](https://jkunst.com/highcharter/reference/hc_plotOptions.md)
+  example shows how to label the last available value in each series,
+  including series with trailing missing values
+  ([\#777](https://github.com/jbkunst/highcharter/issues/777)).
 
 - The `sparkline` theme hides point markers on hover while keeping
   tooltips available
