@@ -477,20 +477,6 @@ gallery(
 )
 ```
 
-## Pies on scatter points {#scatterpie}
-
-Read each country's GDP per person on the horizontal axis and its life
-expectancy on the vertical axis. The teal slice shows the share of people who
-live in urban areas. For example, India and Brazil differ on both axes, and
-Brazil has the larger urban share.
-
-Give each scatter point an `id`, then use that same `id` in the pie's
-`onPoint` option. To anchor pies to countries instead, see
-[Pies on a map](maps.html#country-pies).
-
-```{r scatterpie-example, code=readLines(system.file("examples", "chart-types", "scatterpie.R", package="highcharter"), encoding="UTF-8")}
-```
-
 ## Gridded measurements
 
 Each cell has a column (`x`), a row (`y`) and a measurement (`value`).
@@ -517,6 +503,20 @@ gallery(c("heatmap", "tilemap", "contour"), function(type) {
 Intervals use start and end positions. A Venn diagram sizes intersections by
 `sets` and `value`, and a solid
 gauge displays a single measurement (`y`).
+
+### Pies on scatter points {#scatterpie}
+
+Each pie sits at a country's GDP per person and life expectancy. Its area
+shows the total population, and its teal slice shows the urban share. Brazil
+and Chile are both about 88% urban, but Brazil's population is more than ten
+times as large. Hover over either pie to read both values.
+
+Use `onPoint` to anchor each pie to its scatter point. The `size` option sets
+the diameter, so scale it by the square root of population to make the area
+proportional to population. The same approach works for [pies on a map](maps.html#country-pies).
+
+```{r scatterpie-example, code=readLines(system.file("examples", "chart-types", "scatterpie.R", package="highcharter"), encoding="UTF-8")}
+```
 
 ### Timeline
 

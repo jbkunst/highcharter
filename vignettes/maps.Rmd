@@ -227,12 +227,14 @@ hcmap(
 
 ## Pies on a map {#country-pies}
 
-Match each row to a country with `joinBy = c("iso-a2", "id")`. Then give
-each pie the same country code in `onPoint`. For example, the pie with
-`onPoint = list(id = "PL")` follows Poland when you zoom. Its teal slice
-shows 15 successes out of 18 trials. All pies have the same diameter, so
-their slices compare proportions across countries. Hover over a slice for
-the count and percentage.
+Germany and Czechia both succeeded in half their trials. Czechia ran 40 trials
+to Germany's 20, so its pie has twice the area. Hover over a slice to see the
+country's total and the count and percentage for that outcome.
+
+Match each row to a country with `joinBy = c("iso-a2", "id")` and pass the
+same code to `onPoint` so the pie follows its country when you zoom.
+Scale the diameter (`size`) by the square root of the total trial count, as
+in the [scatterpie example](chart-types.html#scatterpie).
 
 ```{r country-pies-example, code=readLines(system.file("examples", "maps", "country-pies.R", package="highcharter"), encoding="UTF-8")}
 ```

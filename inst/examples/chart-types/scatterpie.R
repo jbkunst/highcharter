@@ -5,12 +5,13 @@ wdi <- read.csv(system.file("extdata/wdi-home.csv.gz", package = "highcharter"))
 indicators <- c(
   "NY.GDP.PCAP.PP.KD" = "income",
   "SP.DYN.LE00.IN" = "life",
+  "SP.POP.TOTL" = "population",
   "SP.URB.TOTL.IN.ZS" = "urban"
 )
 countries <- wdi |>
   filter(
     year == 2023,
-    iso3 %in% c("KEN", "IND", "BRA", "CHL", "JPN"),
+    iso3 %in% c("KEN", "BRA", "CHL", "JPN"),
     indicator %in% names(indicators)
   ) |>
   transmute(country = name, indicator = unname(indicators[indicator]), value) |>
@@ -25,7 +26,9 @@ chart <- hchart(
   enableMouseTracking = FALSE
 ) |>
   hc_title(text = "Income and life expectancy, 2023") |>
-  hc_subtitle(text = "Population share: urban (teal) and rural (gold)") |>
+  hc_subtitle(
+    text = "Pie area shows population. Teal is urban and gold is rural."
+  ) |>
   hc_xAxis(
     min = 0,
     max = 55000,
@@ -34,7 +37,6 @@ chart <- hchart(
   hc_yAxis(title = list(text = "Life expectancy (years)")) |>
   hc_plotOptions(
     pie = list(
-      size = 34,
       borderRadius = 0,
       colors = c("#117a75", "#e7b45b"),
       dataLabels = list(enabled = FALSE)
@@ -42,7 +44,7 @@ chart <- hchart(
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_tooltip(
-    headerFormat = "<b>{series.name}</b><br/>",
+    headerFormat = "<b>{series.name}</b><br/>Population: {series.options.custom.population:,.0f}<br/>",
     pointFormat = "{point.name}: {point.y:.1f}%"
   ) |>
   hc_caption(text = "Source: World Bank, World Development Indicators.")
@@ -54,6 +56,8 @@ for (i in seq_len(nrow(countries))) {
     type = "pie",
     name = row$country,
     onPoint = list(id = row$country),
+    size = 52 * sqrt(row$population / max(countries$population)),
+    custom = list(population = row$population),
     data = list(
       list(name = "Urban", y = row$urban),
       list(name = "Rural", y = 100 - row$urban)

@@ -15,6 +15,7 @@ outcomes <- data.frame(
   successes = c(15, 20, 10, 10, 1, 20, 20),
   failures = c(3, 2, 10, 15, 2, 20, 8)
 )
+outcomes$trials <- outcomes$successes + outcomes$failures
 
 chart <- hcmap(
   "custom/world.topo.json",
@@ -27,8 +28,9 @@ chart <- hcmap(
 ) |>
   hc_title(text = "Trial outcomes by country") |>
   hc_subtitle(
-    text = "Illustrative counts: successes (teal) and failures (gold)"
+    text = "Pie area shows the number of trials. Teal is success and gold is failure."
   ) |>
+  hc_caption(text = "Illustrative trial counts.") |>
   hc_mapView(
     projection = list(name = "WebMercator"),
     fitToGeometry = list(
@@ -40,7 +42,6 @@ chart <- hcmap(
   hc_colorAxis(visible = FALSE) |>
   hc_plotOptions(
     pie = list(
-      size = 30,
       borderRadius = 0,
       colorAxis = FALSE,
       colors = c("#117a75", "#e7b45b"),
@@ -49,7 +50,7 @@ chart <- hcmap(
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_tooltip(
-    headerFormat = "<b>{series.name}</b><br/>",
+    headerFormat = "<b>{series.name}</b><br/>Trials: {point.total}<br/>",
     pointFormat = "{point.name}: <b>{point.y} ({point.percentage:.0f}%)</b>"
   ) |>
   hc_size(height = 480)
@@ -61,6 +62,7 @@ for (i in seq_len(nrow(outcomes))) {
     type = "pie",
     name = row$country,
     onPoint = list(id = row$id),
+    size = 42 * sqrt(row$trials / max(outcomes$trials)),
     data = list(
       list(name = "Successes", y = row$successes),
       list(name = "Failures", y = row$failures)

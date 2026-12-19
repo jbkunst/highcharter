@@ -49,9 +49,9 @@ library changes.
 
 ## Changes
 
-* The scatter and map examples use `onPoint` to anchor a small pie to each
-  observation or country. On the map, each pie follows its country when
-  zooming (#814).
+* The scatter and map examples use `onPoint` to anchor a pie to each
+  observation or country. Pie area shows population in the scatterplot and
+  total trials on the map, where each pie follows its country on zoom (#814).
 
 * The 2024 income map example keeps countries with missing values visible
   and uses `nullInteraction` and `nullFormat` to show “No data” on hover
