@@ -477,6 +477,20 @@ gallery(
 )
 ```
 
+## Pies on scatter points {#scatterpie}
+
+Read each country's GDP per person on the horizontal axis and its life
+expectancy on the vertical axis. The teal slice shows the share of people who
+live in urban areas. For example, India and Brazil differ on both axes, and
+Brazil has the larger urban share.
+
+Give each scatter point an `id`, then use that same `id` in the pie's
+`onPoint` option. To anchor pies to countries instead, see
+[Pies on a map](maps.html#country-pies).
+
+```{r scatterpie-example, code=readLines(system.file("examples", "chart-types", "scatterpie.R", package="highcharter"), encoding="UTF-8")}
+```
+
 ## Gridded measurements
 
 Each cell has a column (`x`), a row (`y`) and a measurement (`value`).
