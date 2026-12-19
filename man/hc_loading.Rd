@@ -29,7 +29,7 @@ highcharts_demo() |>
       load = htmlwidgets::JS(
         "function () {
     const chart = this;
-    chart.showLoading('Loading temperatures...');
+    chart.showLoading('Loading generation data...');
     setTimeout(function () {
       if (chart.container) chart.hideLoading();
     }, 1200);

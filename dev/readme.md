@@ -671,11 +671,15 @@ To cover a new upstream option, add a small offline example under its exact
 Highcharts name. The command reports missing and obsolete example names on a
 version change. Review those names against the upstream changelog for renames.
 
-Use `highcharts_demo()` for general chart options and override defaults to make
-the chart easier to read, compare or explore. Keep each example focused on one
-useful improvement, with a short comment explaining its purpose. For specialized
-options, use appropriate offline data instead: bundled SPY prices for Stock,
-packaged maps for map controls, and explicit tasks for Gantt dependencies.
+Use `highcharts_demo()` for general chart options. When an option needs a
+different chart shape, start from `monthly_generation`. For example, aggregate
+months into quarters for drilldown or give the simulated year calendar dates
+for Stock navigation. Lead each option example with a question the reader
+can answer or an action they can take. For example, stack the three sources
+to read their combined monthly generation. Keep the options needed for that task.
+Use dedicated inputs when the option depends on them, such as OHLC prices for
+Stock Tools, geometry for maps, task dependencies for Gantt or a large point
+cloud for Boost. Show the empty chart for `hc_noData()`.
 
 Most wrappers call `.hc_opt()`. Colors and tooltips also preserve their R
 arguments. Use `hc_set_language()` for the session language and

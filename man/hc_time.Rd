@@ -27,17 +27,23 @@ Since v6.0.5, the time options were moved from the \code{global} object to the
 \code{time} object, and time options can be set on each individual chart.
 }
 \examples{
-# The first observation is midnight UTC and 21:00 the previous day in Santiago.
+# Place the simulated months on a 2025 calendar. Each month starts at local
+# midnight in Santiago, including months with daylight-saving transitions.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+zone <- "America/Santiago"
+start <- as.POSIXct("2025-01-01 00:00:00", tz = zone)
+
 highchart() |>
   hc_add_series(
-    name = "Orders",
-    data = c(12, 18, 15),
-    pointStart = datetime_to_timestamp(as.Date("2025-01-01")),
-    pointInterval = 3600000
+    name = "Solar",
+    data = solar$twh,
+    pointStart = datetime_to_timestamp(start),
+    pointIntervalUnit = "month"
   ) |>
-  hc_title(text = "Hourly orders in Santiago") |>
-  hc_xAxis(type = "datetime", labels = list(format = "{value:\%H:\%M}")) |>
-  hc_yAxis(title = list(text = "Orders")) |>
-  hc_tooltip(xDateFormat = "\%e \%b \%Y, \%H:\%M") |>
-  hc_time(timezone = "America/Santiago")
+  hc_title(text = "Solar generation by reporting month") |>
+  hc_subtitle(text = "Month boundaries follow Santiago local time") |>
+  hc_xAxis(type = "datetime", labels = list(format = "{value:\%b}")) |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(xDateFormat = "\%e \%b \%Y, \%H:\%M", valueSuffix = " TWh") |>
+  hc_time(timezone = zone)
 }

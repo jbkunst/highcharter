@@ -17,11 +17,11 @@ module. For an overview on the matter, see the docs and read our Fair
 Usage Policy.
 }
 \examples{
-# Open the chart menu to download the image or the underlying temperatures.
+# Open the chart menu to download the image or the underlying generation data.
 highcharts_demo() |>
   hc_exporting(
     enabled = TRUE,
-    filename = "monthly-city-temperatures",
+    filename = "monthly-electricity-generation",
     buttons = list(
       contextButton = list(menuItems = c("downloadPNG", "downloadCSV"))
     )

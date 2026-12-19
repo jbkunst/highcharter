@@ -21,7 +21,7 @@ can be updated after chart initialization through the \code{Chart.update} or
 # Explain what to look for rather than repeating the title.
 highcharts_demo() |>
   hc_caption(
-    text = "Compare July in Tokyo and Santiago to see the seasons reverse.",
+    text = "Solar generation exceeds wind generation in July and August.",
     align = "left"
   )
 }

@@ -17,7 +17,7 @@ apply for different screen or chart sizes. Each rule specifies additional
 chart options.
 }
 \examples{
-# Keep the city names visible on small screens; use endpoint legends on wide ones.
+# Keep source names visible on small screens; use endpoint legends on wide ones.
 highcharts_demo() |>
   hc_responsive(
     rules = list(
@@ -27,7 +27,7 @@ highcharts_demo() |>
           legend = list(itemDistance = 12, symbolWidth = 12),
           yAxis = list(
             title = list(text = NULL),
-            labels = list(format = "{value}\u00b0C")
+            labels = list(format = "{value} TWh")
           )
         )
       ),

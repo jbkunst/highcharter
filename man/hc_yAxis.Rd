@@ -24,37 +24,47 @@ Named options update the first axis. Supply unnamed axis lists,
 individually or in one list, to replace the collection. Series can select an axis by ID.
 }
 \examples{
-# Highlight a temperature interval so readers can compare when cities enter it.
+# Highlight the generation range where wind and solar cross.
 highcharts_demo() |>
   hc_yAxis(
     plotBands = list(list(
-      from = 18,
-      to = 24,
+      from = 180,
+      to = 210,
       color = "rgba(53, 183, 121, 0.12)",
-      label = list(text = "18\u201324 \u00b0C", align = "left")
+      label = list(text = "180 to 210 TWh", align = "left")
     ))
   )
 
-# Independent scales for two series in the same plotting area.
+# Compare the solar total (left) with its share of the three sources (right).
+mix <- xtabs(twh ~ month + source, highcharter::monthly_generation)
+solar <- as.numeric(mix[, "Solar"])
+share <- 100 * solar / as.numeric(rowSums(mix))
+
 highchart() |>
-  hc_title(text = "Cafe sales and profit margin") |>
-  hc_xAxis(categories = month.abb[1:3]) |>
+  hc_title(text = "Solar generation and its share of the monthly mix") |>
+  hc_xAxis(categories = month.abb) |>
   hc_yAxis(
-    list(id = "sales", title = list(text = "Sales ($)")),
-    list(id = "margin", title = list(text = "Margin (\%)"), opposite = TRUE)
+    list(id = "generation", min = 0, title = list(text = "Generation (TWh)")),
+    list(
+      id = "share",
+      min = 0,
+      title = list(text = "Solar share (\%)"),
+      opposite = TRUE
+    )
   ) |>
   hc_add_series(
-    data = c(100, 125, 120),
+    name = "Solar generation",
     type = "column",
-    name = "Sales",
-    yAxis = "sales",
-    tooltip = list(valuePrefix = "$")
+    data = solar,
+    yAxis = "generation",
+    tooltip = list(valueSuffix = " TWh")
   ) |>
   hc_add_series(
-    data = c(15, 18, 16),
-    name = "Margin",
-    yAxis = "margin",
+    name = "Solar share",
+    type = "spline",
+    data = share,
+    yAxis = "share",
     tooltip = list(valueSuffix = "\%")
   ) |>
-  hc_tooltip(shared = TRUE, table = TRUE)
+  hc_tooltip(shared = TRUE, table = TRUE, valueDecimals = 1)
 }

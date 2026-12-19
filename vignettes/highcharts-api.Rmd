@@ -23,135 +23,102 @@ For the complete walkthrough with Palmer penguins, JavaScript objects and
 nested R lists, see [JavaScript API Basics](highchartsjs-api-basics.html).
 
 Tom Bishop's legend example shows how to read the Highcharts API from R.
-Start with monthly temperatures. Hover over a month to compare the cities in a table.
+Start with one simulated year of hydro, wind and solar generation. Hover over a
+month to compare the three sources in terawatt-hours (TWh). The examples below
+use the same chart or summarize its data, `monthly_generation`.
 
 ```{r}
 library(highcharter)
 
-hc <- highcharts_demo() |> hc_tooltip(table = TRUE)
+generation <- highcharter::monthly_generation
+hc <- highcharts_demo()
 hc
 ```
 
-The JavaScript legend below places the entries in the upper right and underlines
-the legend title. In R, the top-level option becomes `hc_legend()` and each nested
-object becomes a named list. Keep the option names in camel case.
+Place the source names next to the ends of their curves so readers can identify
+them where they read the December values. In R, the top-level option becomes
+`hc_legend()` and the nested title object becomes a named list.
 [Highcharts legend options](https://api.highcharts.com/highcharts/legend).
 
 ```js
 legend: {
-  layout: 'vertical', align: 'right', verticalAlign: 'top',
-  title: { text: 'Cities', style: { textDecoration: 'underline' } }
+  layout: 'proximate', align: 'right',
+  title: { text: 'Source' }
 }
 ```
 
 ```{r translate-legend}
 hc |>
   hc_legend(
-    layout = "vertical",
+    layout = "proximate",
     align = "right",
-    verticalAlign = "top",
-    title = list(text = "Cities", style = list(textDecoration = "underline"))
+    title = list(text = "Source")
   )
 ```
 
 ## Chart layout and type
 
-With `hc_chart` you can define general chart options.
+Drag across June to September to inspect the two crossings between solar and
+wind. Use **Reset zoom** to return to the full year.
 
 ```{r}
 hc |>
-  hc_chart(
-    borderColor = '#EBBA95',
-    borderRadius = 10,
-    borderWidth = 2,
-    backgroundColor = list(
-      linearGradient = c(0, 0, 500, 500),
-      stops = list(
-        list(0, 'rgb(255, 255, 255)'),
-        list(1, 'rgb(200, 200, 255)')
-      )
-    )
-  )
+  hc_chart(zooming = list(type = "x")) |>
+  hc_xAxis(minRange = 2)
 ```
 
-Now change type to column and add 3d effect.
-
-```{r}
-hc <- hc |>
-  hc_chart(
-    type = "column",
-    options3d = list(
-      enabled = TRUE,
-      beta = 15,
-      alpha = 15
-    )
-  )
-hc
-
-# back to the line!
-hc <- hc_chart(hc, type = "line", options3d = list(enabled = FALSE))
-```
+To read the combined monthly total and each source's contribution, see the
+[stacked columns in the plot options example](../reference/hc_plotOptions.html#ref-examples).
 
 ## Title, subtitle, caption and credits
 
-A good chart always have at least title, right? Then you can do it better adding relevant information
-using a subtitle or caption, even link to the source of data:
+Use the title to pose a question, the subtitle to identify the simulated data,
+and the caption to point out the months that answer the question. The credits
+link to the dataset so readers can explore the numbers themselves.
 
 ```{r}
 hc |>
-  hc_title(
-    text = "This is the title of the chart"
-  ) |>
-  hc_subtitle(
-    text = "This is an intereseting subtitle to give
-    context for the chart or some interesting fact"
-  ) |>
+  hc_title(text = "When does solar generation overtake wind?") |>
+  hc_subtitle(text = "Simulated monthly electricity generation in TWh") |>
   hc_caption(
-    text = "This is a long text to give some
-    subtle details of the data which can be relevant to the reader.
-    This is usually a long text that's why I'm trying to put a
-    <i>loooooong</i> text.",
-    useHTML = TRUE
+    text = "Solar generation exceeds wind generation in July and August.",
+    align = "left"
   ) |>
   hc_credits(
-    text = "Chart created using R and highcharter",
-    href = "http://jkunst.com/highcharter",
+    text = "Simulated data: highcharter",
+    href = "https://jkunst.com/highcharter/reference/monthly_generation.html",
     enabled = TRUE
   )
 ```
 
 ## Axes, ticks and plot bands
 
-Usually is desirable get control or modify the behavior of the axis:
+For a quarterly review, label the four quarter ends while keeping all twelve
+monthly observations available to hover. March is at position 2 because
+Highcharts numbers categories from zero.
 
 ```{r}
 hc |>
   hc_xAxis(
-    title = list(text = "Month in x Axis"),
-    opposite = TRUE
-  ) |>
-  hc_yAxis(
-    title = list(text = "Temperature on the Y axis"),
-    opposite = TRUE,
-    minorTickInterval = "auto",
-    minorGridLineDashStyle = "LongDashDotDot",
-    showFirstLabel = FALSE,
-    showLastLabel = FALSE
+    tickPositions = c(2, 5, 8, 11),
+    title = list(text = "Quarter ends")
   )
 ```
 
-A good feature is `plotLines` and `plotBand` which you can use in both axis. For example:
+The dashed `plotLines` marker sits between June and July. Month positions start
+at zero, so the boundary is at 5.5. The shaded `plotBands` interval marks
+180–210 TWh, where the wind and solar curves cross.
 
 ```{r}
 hc |>
   hc_xAxis(
     plotLines = list(
       list(
-        label = list(text = "This is a plotLine"),
-        color = "#FF0000",
+        label = list(text = "Second half of the year"),
+        color = "#526472",
+        dashStyle = "Dash",
         width = 2,
-        value = 4,
-        # the zIndex is used to put the label text over the grid lines
+        value = 5.5,
         zIndex = 1
       )
     )
@@ -159,12 +126,10 @@ hc |>
   hc_yAxis(
     plotBands = list(
       list(
-        from = 20,
-        to = 50,
-        color = hex_to_rgba("red", 0.1),
-        label = list(text = "This is a plotBand"),
-        # the zIndex is used to put the label text over the grid lines
-        zIndex = 1
+        from = 180,
+        to = 210,
+        color = "rgba(53, 183, 121, 0.12)",
+        label = list(text = "180–210 TWh", align = "left")
       )
     )
   )
@@ -172,12 +137,14 @@ hc |>
 
 ## Category order
 
-Sort the frequency table to display the most common cylinder count first.
-`hchart()` keeps that order and uses the dimension name for the axis title.
+Sum the twelve months for each source, then sort the totals from highest to
+lowest. `hchart()` uses that order for the columns.
 
 ```{r category-order}
-counts <- sort(table(Cylinders = mtcars$cyl), decreasing = TRUE)
-hchart(counts, name = "Cars")
+annual <- sort(xtabs(twh ~ source, generation), decreasing = TRUE)
+hchart(annual, name = "Annual generation") |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(valueSuffix = " TWh")
 ```
 
 For another common adjustment, see [Keep other series visible on hover](#keep-other-series-visible-on-hover).
@@ -186,38 +153,28 @@ For a layout with several pairs of axes, see [Multiple axes](multiple-axes.html)
 
 ## Legend & tooltip
 
+Hover over July and then September. The crosshair marks the month and the
+tooltip ranks the three sources by generation. Solar ranks above wind in July;
+wind ranks above solar in September.
+
 ```{r}
 hc |>
-  hc_legend(
-    align = "left",
-    verticalAlign = "top",
-    layout = "vertical",
-    x = 0,
-    y = 100
-  ) |>
-  hc_tooltip(
-    crosshairs = TRUE,
-    backgroundColor = "#F0F0F0",
-    shared = TRUE,
-    borderWidth = 5
-  )
+  hc_xAxis(crosshair = TRUE) |>
+  hc_tooltip(table = TRUE, sort = TRUE)
 ```
 
 For a chart inside the tooltip, see [Charts inside tooltips](showcase.html#charts-inside-tooltips).
 
 ### HTML table legend
 
-An external table can show summary statistics next to each series name.
+An external table can show December generation and the monthly minimum and
+maximum for each source. Each button uses the series ID from `highcharts_demo()`.
 `hc_legend(enabled = FALSE)` hides the built-in legend. HTML supplies the
 table and buttons, CSS styles their visible state, and the click handler
 calls the native `series.setVisible()` toggle.
 
 ```{r legend-table}
-values <- list(North = c(3, 1, 5), South = c(2, 4, 3))
-chart <- highchart() |> hc_legend(enabled = FALSE)
-for (city in names(values)) {
-  chart <- hc_add_series(chart, id = city, name = city, data = values[[city]])
-}
+values <- split(generation$twh, generation$source)
 
 tags <- htmltools::tags
 toggle <- "const panel = this.closest('section');
@@ -227,18 +184,19 @@ toggle <- "const panel = this.closest('section');
   this.setAttribute('aria-pressed', String(series.visible));"
 
 tags$section(
-  chart,
-  tags$style(".city-legend button[aria-pressed=false] { opacity: 0.55; }"),
+  hc |> hc_legend(enabled = FALSE),
+  tags$style(".source-legend button[aria-pressed=false] { opacity: 0.55; }"),
   tags$table(
-    class = "city-legend",
-    tags$thead(tags$tr(lapply(c("City", "Last", "Min", "Max"), tags$th))),
-    tags$tbody(lapply(names(values), function(city) {
-      x <- values[[city]]
+    class = "source-legend",
+    tags$caption("Monthly generation (TWh)"),
+    tags$thead(tags$tr(lapply(c("Source", "December", "Min", "Max"), tags$th))),
+    tags$tbody(lapply(names(values), function(source) {
+      x <- values[[source]]
       tags$tr(
         tags$th(tags$button(
-          city,
+          source,
           type = "button",
-          `data-series` = city,
+          `data-series` = source,
           `aria-pressed` = "true",
           onclick = toggle
         )),
@@ -253,13 +211,13 @@ tags$section(
 
 To link legends, tooltips or zoom across separate widgets, use highcharter's
 [`hc_connect()`](../reference/hc_connect.html) helper. The
-[Connected charts](connected-charts.html) article shows how to combine time
-series, differences, a pie and columns in one layout.
+[Connected charts](connected-charts.html) article links monthly generation,
+quarterly columns and an annual pie through their legends.
 
 ## Keep other series visible on hover
 
-Move the pointer over a city to inspect it. An inactive opacity of one keeps
-the other cities visible at full strength for comparison.
+Move the pointer over a source to inspect it. An inactive opacity of one keeps
+the other sources visible at full strength for comparison.
 
 ```{r inactive-series}
 hc |> hc_plotOptions(series = list(states = list(inactive = list(opacity = 1))))
@@ -267,15 +225,22 @@ hc |> hc_plotOptions(series = list(states = list(inactive = list(opacity = 1))))
 
 ## Responsive layout
 
-Resize the chart below 500 px to hide its legend. Highcharts restores the
-legend when the chart grows past that width.
+On a wide chart, the legend sits beside the curves. At 500 px or less, it moves
+below the plot to give the months more room. Readers can still toggle any source.
 
 ```{r responsive-legend}
 hc |>
+  hc_legend(layout = "proximate", align = "right") |>
   hc_responsive(
     rules = list(list(
       condition = list(maxWidth = 500),
-      chartOptions = list(legend = list(enabled = FALSE))
+      chartOptions = list(
+        legend = list(
+          layout = "horizontal",
+          align = "center",
+          verticalAlign = "bottom"
+        )
+      )
     ))
   )
 ```

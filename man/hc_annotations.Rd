@@ -27,9 +27,8 @@ are supported.
 See more in the general docs.
 }
 \examples{
-tokyo <- subset(highcharter::city_weather, city == "Tokyo")
-monthly <- tapply(tokyo$temp_mean, format(tokyo$date, "\%m"), mean)
-peak <- unname(which.max(monthly))
+hydro <- subset(highcharter::monthly_generation, source == "Hydro")
+peak <- hydro[which.max(hydro$twh), ]
 
 highcharts_demo() |>
   hc_annotations(list(
@@ -37,10 +36,10 @@ highcharts_demo() |>
       point = list(
         xAxis = 0,
         yAxis = 0,
-        x = peak - 1L,
-        y = unname(monthly[peak])
+        x = peak$month - 1L,
+        y = peak$twh
       ),
-      format = "Warmest month in Tokyo: {y:.1f} \u00b0C",
+      format = "Hydro peak: {y:.1f} TWh",
       y = -14
     ))
   ))

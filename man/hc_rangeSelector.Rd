@@ -18,24 +18,22 @@ ranges in the chart, like 1 day, 1 week, 1 month etc. It also provides
 input boxes where min and max dates can be manually input.
 }
 \examples{
-# Daily SPY closing prices included with the package; no download needed.
-prices <- read.csv(system.file(
-  "extdata",
-  "spy-2025.csv",
-  package = "highcharter"
-))
-close <- xts::xts(prices$SPY.Close, order.by = as.Date(prices$date))
+# Use the buttons to compare short and long windows of the same series.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+# Give the twelve monthly totals calendar dates for the Stock time axis.
+monthly <- ts(solar$twh, start = 2025, frequency = 12)
 
 highchart(type = "stock") |>
-  hc_add_series(close, name = "SPY") |>
-  hc_title(text = "SPY daily closing prices in 2025") |>
-  hc_yAxis(title = list(text = "Price (USD)")) |>
-  hc_tooltip(valueDecimals = 2, valuePrefix = "$") |>
+  hc_add_series(monthly, name = "Solar generation") |>
+  hc_title(text = "Monthly solar generation") |>
+  hc_subtitle(text = "Simulated generation on a 2025 calendar") |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(xDateFormat = "\%B \%Y", valueDecimals = 1, valueSuffix = " TWh") |>
+  hc_xAxis(minRange = 28 * 24 * 3600 * 1000) |>
   hc_rangeSelector(
     verticalAlign = "bottom",
-    selected = 3,
+    selected = 1,
     buttons = list(
-      list(type = "month", count = 1, text = "1m"),
       list(type = "month", count = 3, text = "3m"),
       list(type = "month", count = 6, text = "6m"),
       list(type = "all", text = "All")

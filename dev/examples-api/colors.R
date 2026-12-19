@@ -1,3 +1,3 @@
-# Four distinct hues from the Okabe-Ito palette, one per city.
+# Match the source colors in the quarterly columns and annual pie in hc_connect().
 highcharts_demo() |>
-  hc_colors(c("#0072B2", "#D55E00", "#009E73", "#CC79A7"))
+  hc_colors(c("#286AA3", "#16816F", "#CA720D"))

@@ -24,11 +24,18 @@ Please note that the default way of adding data in Highcharts, without
 the need of a module, is through the series.\emph{type}.data option.
 }
 \examples{
-# Read CSV directly in the browser, using the first column as categories.
+# Pass a CSV string to Highcharts. The browser reads month names as categories.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+csv <- paste(
+  c("Month,Solar", sprintf("\%s,\%.1f", month.abb[solar$month], solar$twh)),
+  collapse = "\n"
+)
+
 highchart() |>
-  hc_title(text = "Orders picked up at the cafe") |>
   hc_chart(type = "column") |>
-  hc_yAxis(title = list(text = "Orders")) |>
-  hc_legend(enabled = FALSE) |>
-  hc_data(csv = "Month,Orders\nJan,120\nFeb,180\nMar,150\nApr,210")
+  hc_title(text = "Monthly solar generation") |>
+  hc_xAxis(type = "category") |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(valueSuffix = " TWh") |>
+  hc_data(csv = csv)
 }

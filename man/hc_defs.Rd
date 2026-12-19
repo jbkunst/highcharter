@@ -19,14 +19,13 @@ for annotations.
 An example of the arrow marker:
 }
 \examples{
-tokyo <- subset(highcharter::city_weather, city == "Tokyo")
-monthly <- tapply(tokyo$temp_mean, format(tokyo$date, "\%m"), mean)
-peak <- unname(which.max(monthly))
+hydro <- subset(highcharter::monthly_generation, source == "Hydro")
+peak <- hydro[which.max(hydro$twh), ]
 point <- function(month, value) {
   list(xAxis = 0, yAxis = 0, x = month - 1L, y = unname(value))
 }
 
-# Define a reusable SVG marker, then use it to point to Tokyo's warmest month.
+# Define a reusable SVG marker, then point to the peak in hydro generation.
 highcharts_demo() |>
   hc_defs(
     diamond = list(
@@ -49,8 +48,8 @@ highcharts_demo() |>
     shapes = list(list(
       type = "path",
       points = list(
-        point(peak - 2L, monthly[peak] + 5),
-        point(peak, monthly[peak])
+        point(peak$month - 2L, peak$twh + 35),
+        point(peak$month, peak$twh)
       ),
       stroke = "#B44816",
       strokeWidth = 2,

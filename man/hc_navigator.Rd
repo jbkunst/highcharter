@@ -17,33 +17,20 @@ displaying a view of the entire data set. It provides tools to zoom in
 and out on parts of the data as well as panning across the dataset.
 }
 \examples{
-# Daily SPY closing prices included with the package; no download needed.
-prices <- read.csv(system.file(
-  "extdata",
-  "spy-2025.csv",
-  package = "highcharter"
-))
-close <- xts::xts(prices$SPY.Close, order.by = as.Date(prices$date))
+# Shade the months outside the visible range. Drag a handle to change the range.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+# Give the twelve monthly totals calendar dates for the Stock time axis.
+monthly <- ts(solar$twh, start = 2025, frequency = 12)
 
 highchart(type = "stock") |>
-  hc_add_series(close, name = "SPY") |>
-  hc_title(text = "SPY daily closing prices in 2025") |>
-  hc_yAxis(title = list(text = "Price (USD)")) |>
-  hc_tooltip(valueDecimals = 2, valuePrefix = "$") |>
-  hc_rangeSelector(selected = 3) |>
+  hc_add_series(monthly, name = "Solar generation") |>
+  hc_title(text = "Monthly solar generation") |>
+  hc_subtitle(text = "Simulated generation on a 2025 calendar") |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(xDateFormat = "\%B \%Y", valueDecimals = 1, valueSuffix = " TWh") |>
+  hc_rangeSelector(selected = 2) |>
   hc_navigator(
-    height = 60,
-    outlineColor = "#31688E",
-    series = list(
-      color = "#31688E",
-      type = "areaspline",
-      fillOpacity = 0.15
-    ),
-    handles = list(
-      width = 10,
-      height = 20,
-      backgroundColor = "#E5F0F5",
-      borderColor = "#31688E"
-    )
+    maskInside = FALSE,
+    handles = list(width = 10, height = 20)
   )
 }

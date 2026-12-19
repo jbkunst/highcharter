@@ -10,23 +10,31 @@ highcharts_demo() |>
     ))
   )
 
-# Give each series its own horizontal scale.
+# Give the monthly values and quarterly averages their own category axes.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+quarter <- (solar$month - 1L) %/% 3L + 1L
+averages <- as.numeric(tapply(solar$twh, quarter, mean))
+
 highchart() |>
-  hc_title(text = "Monthly and weekly cafe orders") |>
-  hc_yAxis(title = list(text = "Orders")) |>
+  hc_title(text = "Solar generation by month and quarter") |>
+  hc_yAxis(title = list(text = "Generation (TWh per month)")) |>
   hc_xAxis(
-    list(id = "month", title = list(text = "Month")),
-    list(id = "week", title = list(text = "Week"), opposite = TRUE)
+    list(id = "month", categories = month.abb),
+    list(id = "quarter", categories = paste0("Q", 1:4), opposite = TRUE)
   ) |>
   hc_add_series(
-    data = c(7, 5, 8),
-    pointStart = 1,
-    name = "Monthly",
-    xAxis = "month"
+    name = "Quarterly average",
+    type = "column",
+    data = averages,
+    xAxis = "quarter",
+    pointPadding = 0,
+    groupPadding = 0.04
   ) |>
   hc_add_series(
-    data = c(3, 6, 4, 5),
-    pointStart = 1,
-    name = "Weekly",
-    xAxis = "week"
-  )
+    name = "Monthly generation",
+    type = "spline",
+    data = solar$twh,
+    xAxis = "month",
+    zIndex = 1
+  ) |>
+  hc_tooltip(valueDecimals = 1, valueSuffix = " TWh per month")

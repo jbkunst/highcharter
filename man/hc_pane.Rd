@@ -20,10 +20,16 @@ When used in \code{Highcharts.setOptions} for theming, the pane must be a
 single object, otherwise arrays are supported.
 }
 \examples{
-# A half-circle leaves room below the dial for the value and units.
+# Use the half-circle dial to show wind's share of the three-source total.
+generation <- highcharter::monthly_generation
+wind_share <- 100 *
+  sum(generation$twh[generation$source == "Wind"]) /
+  sum(generation$twh)
+
 highchart() |>
   hc_chart(type = "gauge") |>
-  hc_title(text = "Storage used") |>
+  hc_title(text = "Wind's share of annual generation") |>
+  hc_subtitle(text = "Share of the hydro, wind and solar total") |>
   hc_pane(
     startAngle = -90,
     endAngle = 90,
@@ -34,12 +40,13 @@ highchart() |>
     min = 0,
     max = 100,
     tickInterval = 25,
-    title = list(text = "\% used"),
-    plotBands = list(
-      list(from = 0, to = 70, color = "#009E73"),
-      list(from = 70, to = 90, color = "#E69F00"),
-      list(from = 90, to = 100, color = "#D55E00")
-    )
+    labels = list(format = "{value}\%"),
+    title = list(text = NULL)
   ) |>
-  hc_add_series(name = "Storage", data = 72, tooltip = list(valueSuffix = "\%"))
+  hc_add_series(
+    name = "Wind",
+    data = round(wind_share, 1),
+    dataLabels = list(format = "{y:.1f}\%"),
+    tooltip = list(valueSuffix = "\%")
+  )
 }

@@ -20,7 +20,7 @@ using these options.
 highcharts_demo() |>
   hc_credits(
     enabled = TRUE,
-    text = "Weather data: Open-Meteo",
-    href = "https://open-meteo.com/"
+    text = "Simulated data: highcharter",
+    href = "https://jkunst.com/highcharter/reference/monthly_generation.html"
   )
 }

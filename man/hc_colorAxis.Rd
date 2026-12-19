@@ -40,17 +40,16 @@ Since v7.2.0 \code{colorAxis} can also be an array of options objects.
 See the Axis object for programmatic access to the axis.
 }
 \examples{
-# Let the terrain colors follow elevation, with units in the color legend.
-hchart(datasets::volcano) |>
-  hc_title(text = "Maunga Whau / Mount Eden terrain") |>
+# Shade each source-month cell by its generation in TWh.
+generation <- xtabs(twh ~ source + month, highcharter::monthly_generation)
+colnames(generation) <- month.abb
+
+hchart(generation) |>
+  hc_title(text = "Monthly generation by source") |>
   hc_colorAxis(
-    min = 90,
-    max = 200,
-    stops = list(
-      list(0, "#FFF3CA"),
-      list(0.5, "#C99A58"),
-      list(1, "#843B20")
-    ),
-    labels = list(format = "{value} m")
-  )
+    min = 0,
+    stops = color_stops(5),
+    labels = list(format = "{value} TWh")
+  ) |>
+  hc_tooltip(pointFormat = "{point.name}: {point.value:.1f} TWh")
 }

@@ -1,3 +1,3 @@
-# Compare all four cities at once, ranked from warmest to coolest.
+# Rank the three sources from highest to lowest generation each month.
 highcharts_demo() |>
   hc_tooltip(table = TRUE, sort = TRUE)

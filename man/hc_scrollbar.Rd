@@ -26,30 +26,17 @@ replaced by the classes \code{.highcharts-scrollbar-thumb},
 \code{.highcharts-scrollbar-rifles} and \code{.highcharts-scrollbar-track}.
 }
 \examples{
-# Daily SPY closing prices included with the package; no download needed.
-prices <- read.csv(system.file(
-  "extdata",
-  "spy-2025.csv",
-  package = "highcharter"
-))
-close <- xts::xts(prices$SPY.Close, order.by = as.Date(prices$date))
+# Scroll through a six-month window. Select All to hide the unneeded scrollbar.
+solar <- subset(highcharter::monthly_generation, source == "Solar")
+# Give the twelve monthly totals calendar dates for the Stock time axis.
+monthly <- ts(solar$twh, start = 2025, frequency = 12)
 
 highchart(type = "stock") |>
-  hc_add_series(close, name = "SPY") |>
-  hc_title(text = "SPY daily closing prices in 2025") |>
-  hc_yAxis(title = list(text = "Price (USD)")) |>
-  hc_tooltip(valueDecimals = 2, valuePrefix = "$") |>
-  hc_rangeSelector(selected = 0) |>
-  hc_scrollbar(
-    height = 20,
-    minWidth = 24,
-    barBackgroundColor = "#31688E",
-    barBorderRadius = 7,
-    barBorderWidth = 0,
-    buttonBackgroundColor = "#E5F0F5",
-    buttonBorderWidth = 0,
-    buttonArrowColor = "#31688E",
-    trackBackgroundColor = "#F5FAFC",
-    trackBorderColor = "#D5E3E8"
-  )
+  hc_add_series(monthly, name = "Solar generation") |>
+  hc_title(text = "Monthly solar generation") |>
+  hc_subtitle(text = "Simulated generation on a 2025 calendar") |>
+  hc_yAxis(title = list(text = "Generation (TWh)")) |>
+  hc_tooltip(xDateFormat = "\%B \%Y", valueDecimals = 1, valueSuffix = " TWh") |>
+  hc_rangeSelector(selected = 2) |>
+  hc_scrollbar(showFull = FALSE)
 }

@@ -49,6 +49,9 @@ library changes.
   The new `monthly_generation` dataset also supplies the quarterly and annual
   totals in the `hc_connect()` example.
 
+* The `hc_plotOptions()` example shows how to label the last available value in
+  each series, including series with trailing missing values (#777).
+
 * The `sparkline` theme hides point markers on hover while keeping tooltips
   available (#142).
 

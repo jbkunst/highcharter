@@ -18,10 +18,9 @@ random text anywhere in the chart. The subtitle can be updated after
 chart initialization through the \code{Chart.setTitle} method.
 }
 \examples{
-# Add context below the title while retaining the data source.
+# Explain what the totals cover before readers interpret them as the whole grid.
 highcharts_demo() |>
   hc_subtitle(
-    text = "Four cities, two hemispheres, opposite seasons<br/>ERA5 via Open-Meteo",
-    align = "left"
+    text = "Simulated monthly totals in TWh for hydro, wind and solar only."
   )
 }
