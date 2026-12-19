@@ -132,9 +132,10 @@ hcmap(
 ## Map a continuous value on a globe
 
 An orthographic projection shows one hemisphere at a time. Drag the
-globe to rotate it. Join the 2024 World Bank income data to the country
-codes in the geographic world map. The fill uses a logarithmic scale in
-current US dollars per person. Gray indicates missing data. The
+globe to rotate it. Filter the 2024 World Bank data to reported incomes,
+then join them to the full map. Countries without a reported value stay
+gray. Hover over Cuba to see “No data” or Brazil to see its income in
+current US dollars per person. The fill uses a logarithmic scale. The
 graticule marks parallels and meridians. The ocean circle uses the
 radius of the orthographic projection and shares the graticule’s
 transform during rotation and zoom.
@@ -143,11 +144,16 @@ transform during rotation and zoom.
 
 hcmap(
   "custom/world.topo.json",
-  data = subset(world_income, year == 2024),
+  data = filter(
+    highcharter::world_income,
+    year == 2024,
+    !is.na(gni_per_capita)
+  ),
   value = "gni_per_capita",
   joinBy = c("iso-a3", "iso3"),
   name = "GNI per capita",
   nullColor = "rgba(106,120,124,0.22)",
+  nullInteraction = TRUE,
   borderWidth = 0.3,
   zIndex = 1
 ) |>
@@ -182,7 +188,11 @@ hcmap(
   ) |>
   hc_title(text = "Gross national income per capita, 2024") |>
   hc_mapNavigation(enabled = TRUE, enableMouseWheelZoom = FALSE) |>
-  hc_tooltip(valuePrefix = "$", valueDecimals = 0)
+  hc_tooltip(
+    valuePrefix = "$",
+    valueDecimals = 0,
+    nullFormat = "{point.name}: No data"
+  )
 ```
 
 ## Color regions by category
