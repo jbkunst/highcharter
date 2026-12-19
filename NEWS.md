@@ -32,6 +32,10 @@ library changes.
 
 ## New features
 
+* `hc_palette()` configures Highcharts' light and dark color schemes for an
+  individual chart. The example gives hydro, wind and solar distinct colors
+  that adapt to the reader's display preference.
+
 * `hchart()` draws arrows for directed igraph edges in both the default R
   layout and the interactive `type = "networkgraph"` layout (#768).
 

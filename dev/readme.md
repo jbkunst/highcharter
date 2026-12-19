@@ -676,10 +676,21 @@ every `dev/examples-api/<option>.R` against the candidate. Each example must
 return a widget that sets that option. Successful runs update
 `R/highcharts-api.R`, the API help pages and `NAMESPACE`.
 
+Generate `hc_<option>()` for each public top-level key in the Highcharts chart
+configuration, preserving its spelling and case. The official API reference
+provides a JSON option tree for each product, such as the
+[Highcharts Core option tree](https://api.highcharts.com/highcharts/tree.json).
+Check its version against the `Highcharts.Options` declaration in the pinned
+release. Nested keys are arguments to the parent helper.
+JavaScript classes and runtime methods belong to a separate API.
+
 If the generator reports `missing_examples` or `obsolete_examples`, it stops
 before writing any helpers. Compare the reported names with the upstream API
 and changelog to identify additions, renames and removals. For example, the
-update to 13.1.1 surfaced both `palette` and `dataTable` for review.
+update to 13.1.1 added `hc_palette()` for light and dark chart colors.
+`dataTable` is also a top-level option. We omit its dedicated helper because
+`hchart()` and `hcaes()` already map R data frame columns to series. A caller
+that needs a browser-side table can pass `dataTable` in `highchart(hc_opts = ...)`.
 
 For each addition, decide what an R user would do with the option. For a new
 helper, add a small offline example at `dev/examples-api/<option>.R` using

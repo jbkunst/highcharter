@@ -22,6 +22,20 @@ test_that("widgets preserve missing points, optional fields and singleton arrays
   }
 })
 
+test_that("palette colors remain arrays when a scheme uses a single color", {
+  hc <- highchart() |>
+    hc_palette(colors = "blue", dark = list(backgroundColor = "black")) |>
+    hc_palette(light = list(colors = "navy"), dark = list(colors = "skyblue"))
+  opts <- jsonlite::fromJSON(widget_json(hc$x), simplifyVector = FALSE)
+  palette <- opts$hc_opts$palette
+  expect_identical(palette$colors, list("blue"))
+  expect_identical(palette$light$colors, list("navy"))
+  expect_identical(
+    palette$dark,
+    list(backgroundColor = "black", colors = list("skyblue"))
+  )
+})
+
 test_that("custom widget options retain their property names and UTC timestamps", {
   metadata <- list(
     range = c(low = 2, high = 8),

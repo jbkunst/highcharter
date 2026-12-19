@@ -61,7 +61,9 @@ Follow the [package versioning rule and NEWS format](dev/readme.md#package-versi
 Use the [bundle update instructions](dev/readme.md#update-highcharts) when adopting a Highcharts release.
 Every Highcharts JS update, including a patch, also requires
 [regenerating the R API](dev/readme.md#generate-the-highcharts-r-api).
-Review new, renamed and removed options and decide which need an R helper or
-an updated example before completing the update.
+Generate `hc_<option>()` for each public top-level chart configuration option
+in the pinned Highcharts API. Pass nested options through their parent helper.
+Document deliberate exceptions in the generator and review additions, renames
+and removals before completing the update.
 Edit the module selection in `dev/highcharts-bundle/entry.js` and regenerate the compiled JavaScript.
 The [bundle guide](dev/highcharts-bundle/README.md) covers the build and the mixed-widget grid.

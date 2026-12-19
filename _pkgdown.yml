@@ -73,6 +73,7 @@ reference:
   contents:
   - hc_plotOptions
   - hc_colors
+  - hc_palette
   - hc_colorAxis
   - hc_defs
   - hc_connectors

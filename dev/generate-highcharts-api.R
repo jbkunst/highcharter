@@ -28,8 +28,9 @@ generate_api <- function() {
   properties <- grep("^[[:alpha:]][[:alnum:]]*\\??:", lines)
   names(properties) <- sub("\\??:.*", "", lines[properties])
   stopifnot(length(properties) > 0L, !anyDuplicated(names(properties)))
-  # These have a session-level API. The remaining groups configure a widget.
-  groups <- setdiff(names(properties), c("global", "lang"))
+  # global and lang have session APIs. R data frames already map to series via
+  # hchart()/hcaes(); chart-level dataTable is available through hc_opts.
+  groups <- setdiff(names(properties), c("global", "lang", "dataTable"))
   examples <- list.files("dev/examples-api", pattern = "\\.R$")
   documented <- tools::file_path_sans_ext(examples)
   added <- setdiff(groups, documented)
@@ -177,7 +178,7 @@ generate_api <- function() {
     pinned,
     ": ",
     length(groups),
-    " chart options. Session options: global, lang."
+    " chart option helpers. Session options: global, lang. Via hc_opts: dataTable."
   )
   roxygen2::roxygenise(stage, roclets = c("namespace", "rd"))
   pkgload::load_all(stage, export_all = FALSE, helpers = FALSE, quiet = TRUE)

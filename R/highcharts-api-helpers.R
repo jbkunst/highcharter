@@ -78,6 +78,14 @@ validate_args <- function(name, options) {
   lapply(unclass(options), normalize_categories)
 }
 
+# Highcharts indexes colors as an array even when only one color is supplied.
+.palette_color_array <- function(options) {
+  if (is.list(options) && is.character(options[["colors"]])) {
+    options$colors <- as.list(unname(options$colors))
+  }
+  options
+}
+
 .hc_opt <- function(hc, name, ...) {
   stopifnot(is.highchart(hc))
   options <- list(...)
@@ -101,6 +109,11 @@ validate_args <- function(name, options) {
     hc$x$hc_opts[[name]] <- options
   } else {
     validate_args(paste0("hc_", name), options)
+    if (name == "palette") {
+      schemes <- intersect(names(options), c("light", "dark"))
+      options[schemes] <- lapply(options[schemes], .palette_color_array)
+      options <- .palette_color_array(options)
+    }
     hc$x$hc_opts[[name]] <- if (is.null(current)) {
       options
     } else {

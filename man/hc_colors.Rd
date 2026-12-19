@@ -23,6 +23,9 @@ column.colors, pie.colors.
 In styled mode, the colors option doesn't exist. Instead, colors are
 defined in CSS and applied either through series or point class names, or
 through the chart.colorCount option.
+
+The defaults from v13 invoke CSS variables that are set by the \code{palette}
+option's light and dark themes.
 }
 \examples{
 # Match the source colors in the quarterly columns and annual pie in hc_connect().
