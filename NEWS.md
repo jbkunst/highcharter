@@ -49,6 +49,21 @@ library changes.
 
 ## Changes
 
+* The scatter and map examples use `onPoint` to anchor a small pie to each
+  observation or country. On the map, each pie follows its country when
+  zooming (#814).
+
+* The 2024 income map example keeps countries with missing values visible
+  and uses `nullInteraction` and `nullFormat` to show “No data” on hover
+  (#789).
+
+* The `export_hc()` help shows how to check exported chart options with
+  `jsonlite::validate()` before passing them to an application that requires
+  JSON (#807).
+
+* In the accessible pie chart example, screen readers announce survey shares
+  to one decimal place (#736).
+
 * The `hchart()` example compares planned and actual delivery dates on two
   date axes (#787). The `hc_drilldown()` example shows how to label the
   button that returns to quarterly totals (#802), and `hc_exporting()`
