@@ -41,6 +41,7 @@ chart <- hcmap(
   hc_plotOptions(
     pie = list(
       size = 30,
+      borderRadius = 0,
       colorAxis = FALSE,
       colors = c("#117a75", "#e7b45b"),
       dataLabels = list(enabled = FALSE)

@@ -35,6 +35,7 @@ chart <- hchart(
   hc_plotOptions(
     pie = list(
       size = 34,
+      borderRadius = 0,
       colors = c("#117a75", "#e7b45b"),
       dataLabels = list(enabled = FALSE)
     )
