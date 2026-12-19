@@ -26,14 +26,23 @@ the function writes the JavaScript to the file and returns invisible \code{NULL}
 \description{
 Export chart options as JavaScript
 }
+\details{
+If the receiving application requires JSON, use
+\code{jsonlite::validate(export_hc(hc, as = "is"))} to check the syntax of the
+exported options. JavaScript function callbacks make this check return
+\code{FALSE}. The check applies only to the exported text.
+}
 \examples{
+
+chart <- highcharts_demo()
+jsonlite::validate(export_hc(chart)) # TRUE
 
 fn <- "function(){
   console.log('Category: ' + this.category);
   alert('Category: ' + this.category);
 }"
 
-hc <- highcharts_demo() |>
+hc <- chart |>
   hc_plotOptions(
     series = list(
       cursor = "pointer",
@@ -47,6 +56,7 @@ hc <- highcharts_demo() |>
 hc
 
 js <- export_hc(hc)
+jsonlite::validate(js) # FALSE: the click handler is a JavaScript function
 export_hc(hc, tempfile(fileext = ".js"), as = "is")
 export_hc(hc, tempfile(fileext = ".js"), as = "variable", name = "chartOptions")
 export_hc(hc, tempfile(fileext = ".js"), as = "container", name = "#chart")
