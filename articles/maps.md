@@ -229,12 +229,16 @@ hcmap(
 
 ## Pies on a map
 
-Match each row to a country with `joinBy = c("iso-a2", "id")`. Then give
-each pie the same country code in `onPoint`. For example, the pie with
-`onPoint = list(id = "PL")` follows Poland when you zoom. Its teal slice
-shows 15 successes out of 18 trials. All pies have the same diameter, so
-their slices compare proportions across countries. Hover over a slice
-for the count and percentage.
+Germany and Czechia both succeeded in half their trials. Czechia ran 40
+trials to Germany’s 20, so its pie has twice the area. Hover over a
+slice to see the country’s total and the count and percentage for that
+outcome.
+
+Match each row to a country with `joinBy = c("iso-a2", "id")` and pass
+the same code to `onPoint` so the pie follows its country when you zoom.
+Scale the diameter (`size`) by the square root of the total trial count,
+as in the [scatterpie
+example](https://jkunst.com/highcharter/articles/chart-types.html#scatterpie).
 
 ``` r
 
@@ -255,6 +259,7 @@ outcomes <- data.frame(
   successes = c(15, 20, 10, 10, 1, 20, 20),
   failures = c(3, 2, 10, 15, 2, 20, 8)
 )
+outcomes$trials <- outcomes$successes + outcomes$failures
 
 chart <- hcmap(
   "custom/world.topo.json",
@@ -267,8 +272,9 @@ chart <- hcmap(
 ) |>
   hc_title(text = "Trial outcomes by country") |>
   hc_subtitle(
-    text = "Illustrative counts: successes (teal) and failures (gold)"
+    text = "Pie area shows the number of trials. Teal is success and gold is failure."
   ) |>
+  hc_caption(text = "Illustrative trial counts.") |>
   hc_mapView(
     projection = list(name = "WebMercator"),
     fitToGeometry = list(
@@ -280,7 +286,6 @@ chart <- hcmap(
   hc_colorAxis(visible = FALSE) |>
   hc_plotOptions(
     pie = list(
-      size = 30,
       borderRadius = 0,
       colorAxis = FALSE,
       colors = c("#117a75", "#e7b45b"),
@@ -289,7 +294,7 @@ chart <- hcmap(
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_tooltip(
-    headerFormat = "<b>{series.name}</b><br/>",
+    headerFormat = "<b>{series.name}</b><br/>Trials: {point.total}<br/>",
     pointFormat = "{point.name}: <b>{point.y} ({point.percentage:.0f}%)</b>"
   ) |>
   hc_size(height = 480)
@@ -301,6 +306,7 @@ for (i in seq_len(nrow(outcomes))) {
     type = "pie",
     name = row$country,
     onPoint = list(id = row$id),
+    size = 42 * sqrt(row$trials / max(outcomes$trials)),
     data = list(
       list(name = "Successes", y = row$successes),
       list(name = "Failures", y = row$failures)

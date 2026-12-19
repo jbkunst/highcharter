@@ -470,90 +470,6 @@ gallery(
 )
 ```
 
-## Pies on scatter points
-
-Read each country’s GDP per person on the horizontal axis and its life
-expectancy on the vertical axis. The teal slice shows the share of
-people who live in urban areas. For example, India and Brazil differ on
-both axes, and Brazil has the larger urban share.
-
-Give each scatter point an `id`, then use that same `id` in the pie’s
-`onPoint` option. To anchor pies to countries instead, see [Pies on a
-map](https://jkunst.com/highcharter/articles/maps.html#country-pies).
-
-Show R code
-
-``` r
-
-library(highcharter)
-library(dplyr)
-
-wdi <- read.csv(system.file("extdata/wdi-home.csv.gz", package = "highcharter"))
-indicators <- c(
-  "NY.GDP.PCAP.PP.KD" = "income",
-  "SP.DYN.LE00.IN" = "life",
-  "SP.URB.TOTL.IN.ZS" = "urban"
-)
-countries <- wdi |>
-  filter(
-    year == 2023,
-    iso3 %in% c("KEN", "IND", "BRA", "CHL", "JPN"),
-    indicator %in% names(indicators)
-  ) |>
-  transmute(country = name, indicator = unname(indicators[indicator]), value) |>
-  tidyr::pivot_wider(names_from = indicator, values_from = value)
-
-chart <- hchart(
-  countries,
-  "scatter",
-  hcaes(x = income, y = life, id = country),
-  marker = list(enabled = FALSE),
-  dataLabels = list(enabled = TRUE, format = "{point.id}", y = 34),
-  enableMouseTracking = FALSE
-) |>
-  hc_title(text = "Income and life expectancy, 2023") |>
-  hc_subtitle(text = "Population share: urban (teal) and rural (gold)") |>
-  hc_xAxis(
-    min = 0,
-    max = 55000,
-    title = list(text = "GDP per person (2021 international $ at PPP)")
-  ) |>
-  hc_yAxis(title = list(text = "Life expectancy (years)")) |>
-  hc_plotOptions(
-    pie = list(
-      size = 34,
-      borderRadius = 0,
-      colors = c("#117a75", "#e7b45b"),
-      dataLabels = list(enabled = FALSE)
-    )
-  ) |>
-  hc_legend(enabled = FALSE) |>
-  hc_tooltip(
-    headerFormat = "<b>{series.name}</b><br/>",
-    pointFormat = "{point.name}: {point.y:.1f}%"
-  ) |>
-  hc_caption(text = "Source: World Bank, World Development Indicators.")
-
-for (i in seq_len(nrow(countries))) {
-  row <- countries[i, ]
-  chart <- hc_add_series(
-    chart,
-    type = "pie",
-    name = row$country,
-    onPoint = list(id = row$country),
-    data = list(
-      list(name = "Urban", y = row$urban),
-      list(name = "Rural", y = 100 - row$urban)
-    )
-  )
-}
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
-```
-
 ## Gridded measurements
 
 Each cell has a column (`x`), a row (`y`) and a measurement (`value`). A
@@ -587,6 +503,97 @@ gallery(c("heatmap", "tilemap", "contour"), function(type) {
 Intervals use start and end positions. A Venn diagram sizes
 intersections by `sets` and `value`, and a solid gauge displays a single
 measurement (`y`).
+
+### Pies on scatter points
+
+Each pie sits at a country’s GDP per person and life expectancy. Its
+area shows the total population, and its teal slice shows the urban
+share. Brazil and Chile are both about 88% urban, but Brazil’s
+population is more than ten times as large. Hover over either pie to
+read both values.
+
+Use `onPoint` to anchor each pie to its scatter point. The `size` option
+sets the diameter, so scale it by the square root of population to make
+the area proportional to population. The same approach works for [pies
+on a
+map](https://jkunst.com/highcharter/articles/maps.html#country-pies).
+
+Show R code
+
+``` r
+
+library(highcharter)
+library(dplyr)
+
+wdi <- read.csv(system.file("extdata/wdi-home.csv.gz", package = "highcharter"))
+indicators <- c(
+  "NY.GDP.PCAP.PP.KD" = "income",
+  "SP.DYN.LE00.IN" = "life",
+  "SP.POP.TOTL" = "population",
+  "SP.URB.TOTL.IN.ZS" = "urban"
+)
+countries <- wdi |>
+  filter(
+    year == 2023,
+    iso3 %in% c("KEN", "BRA", "CHL", "JPN"),
+    indicator %in% names(indicators)
+  ) |>
+  transmute(country = name, indicator = unname(indicators[indicator]), value) |>
+  tidyr::pivot_wider(names_from = indicator, values_from = value)
+
+chart <- hchart(
+  countries,
+  "scatter",
+  hcaes(x = income, y = life, id = country),
+  marker = list(enabled = FALSE),
+  dataLabels = list(enabled = TRUE, format = "{point.id}", y = 34),
+  enableMouseTracking = FALSE
+) |>
+  hc_title(text = "Income and life expectancy, 2023") |>
+  hc_subtitle(
+    text = "Pie area shows population. Teal is urban and gold is rural."
+  ) |>
+  hc_xAxis(
+    min = 0,
+    max = 55000,
+    title = list(text = "GDP per person (2021 international $ at PPP)")
+  ) |>
+  hc_yAxis(title = list(text = "Life expectancy (years)")) |>
+  hc_plotOptions(
+    pie = list(
+      borderRadius = 0,
+      colors = c("#117a75", "#e7b45b"),
+      dataLabels = list(enabled = FALSE)
+    )
+  ) |>
+  hc_legend(enabled = FALSE) |>
+  hc_tooltip(
+    headerFormat = "<b>{series.name}</b><br/>Population: {series.options.custom.population:,.0f}<br/>",
+    pointFormat = "{point.name}: {point.y:.1f}%"
+  ) |>
+  hc_caption(text = "Source: World Bank, World Development Indicators.")
+
+for (i in seq_len(nrow(countries))) {
+  row <- countries[i, ]
+  chart <- hc_add_series(
+    chart,
+    type = "pie",
+    name = row$country,
+    onPoint = list(id = row$country),
+    size = 52 * sqrt(row$population / max(countries$population)),
+    custom = list(population = row$population),
+    data = list(
+      list(name = "Urban", y = row$urban),
+      list(name = "Rural", y = 100 - row$urban)
+    )
+  )
+}
+
+if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
+  print(chart)
+}
+chart
+```
 
 ### Timeline
 
