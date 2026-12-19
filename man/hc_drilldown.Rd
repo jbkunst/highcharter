@@ -42,5 +42,8 @@ hchart(
   hc_yAxis(title = list(text = "Generation (TWh)")) |>
   hc_tooltip(valueDecimals = 1, valueSuffix = " TWh") |>
   hc_legend(enabled = FALSE) |>
-  hc_drilldown(series = detail)
+  hc_drilldown(
+    series = detail,
+    breadcrumbs = list(showFullPath = FALSE, format = "Back to quarters")
+  )
 }

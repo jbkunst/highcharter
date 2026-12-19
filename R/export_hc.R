@@ -65,6 +65,11 @@ export_hc <- function(hc, filename = NULL, as = "is", name = NULL) {
   writeLines(js, filename)
 }
 
+#' @name hc_exporting
+#' @seealso [Save an SVG from R](https://jkunst.com/highcharter/articles/highcharts-api.html#save-an-svg-from-r)
+#'   for scripted export with headless Chrome.
+NULL
+
 # Keep explicit JS() expressions executable while quoting ordinary R strings.
 .hc_options_js <- function(options, pretty = FALSE) {
   options <- rapply(

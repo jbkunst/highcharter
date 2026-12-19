@@ -86,7 +86,14 @@ hchart(
   )
 ```
 
-Check automatically if the x column is date class:
+**Compare two dates.** Map the planned delivery date to X and the actual
+delivery date to Y. `hchart()` recognizes both `Date` columns. Each point
+above the dashed line is a late shipment. Hover over it to read both dates.
+
+```{r delivery-dates, code=readLines(system.file("examples", "hchart", "delivery-dates.R", package="highcharter"), encoding="UTF-8")}
+```
+
+A time series uses the same mapping with a date on X and a measurement on Y.
 
 ```{r}
 economics_long2 <- ggplot2::economics_long |>

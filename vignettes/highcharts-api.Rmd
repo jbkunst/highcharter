@@ -106,12 +106,16 @@ hc |>
 ```
 
 The dashed `plotLines` marker sits between June and July. Month positions start
-at zero, so the boundary is at 5.5. The shaded `plotBands` interval marks
+at zero, so the boundary is at 5.5. Bold **Jul** marks the first month when
+solar generation exceeds wind. The shaded `plotBands` interval marks
 180–210 TWh, where the wind and solar curves cross.
 
 ```{r}
 hc |>
   hc_xAxis(
+    labels = list(
+      format = "{#if (eq value 'Jul')}<b>{value}</b>{else}{value}{/if}"
+    ),
     plotLines = list(
       list(
         label = list(text = "Second half of the year"),
@@ -213,6 +217,35 @@ To link legends, tooltips or zoom across separate widgets, use highcharter's
 [`hc_connect()`](../reference/hc_connect.html) helper. The
 [Connected charts](connected-charts.html) article links monthly generation,
 quarterly columns and an annual pie through their legends.
+
+## Save an SVG from R
+
+To include the generation chart in a report, save the widget to a temporary
+HTML file and let a local Chrome or Chromium render it. This example uses
+the `chromote` package. The resulting SVG scales to print size and can be
+opened on its own.
+
+```{r save-chart-svg, eval=FALSE}
+save_chart_svg <- function(chart, path) {
+  page <- tempfile(fileext = ".html")
+  htmlwidgets::saveWidget(chart, page, selfcontained = FALSE)
+
+  browser <- chromote::ChromoteSession$new()
+  on.exit(browser$close())
+  file_path <- normalizePath(page, winslash = "/")
+  browser$go_to(paste0("file:///", sub("^/", "", file_path)))
+  svg <- browser$Runtime$evaluate(
+    "Highcharts.charts.find(Boolean).exporting.getSVG()",
+    returnByValue = TRUE
+  )
+  if (!is.null(svg$exceptionDetails)) {
+    stop(svg$result$description)
+  }
+  writeLines(enc2utf8(svg$result$value), path, useBytes = TRUE)
+}
+
+save_chart_svg(highcharts_demo(), "monthly-generation.svg")
+```
 
 ## Keep other series visible on hover
 

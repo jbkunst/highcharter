@@ -45,6 +45,11 @@ library changes.
 
 ## Changes
 
+* The `hchart()` example compares planned and actual delivery dates on two
+  date axes (#787). The `hc_drilldown()` example shows how to label the
+  button that returns to quarterly totals (#802), and `hc_exporting()`
+  links to a recipe for saving a chart as SVG from R (#750).
+
 * `highcharts_demo()` shows a simulated year of hydro, wind and solar generation.
   The new `monthly_generation` dataset also supplies the quarterly and annual
   totals in the `hc_connect()` example.

@@ -224,6 +224,10 @@ legible at this scale. Hover over an arrow for its speed and bearing.
 [Copernicus ERA5](https://doi.org/10.24381/cds.adbb2d47) ·
 [NASA satellite image of Catarina](https://science.nasa.gov/earth/earth-observatory/rare-south-atlantic-tropical-cyclone-12939/).
 
+`hc_chart(plotBackgroundColor = "#eaf3f6")` gives the ocean its pale blue
+background. Land polygons cover that color onshore. The title and legend sit
+outside the plot area and keep the chart background.
+
 The land is a `map` layer and coastal cities are `mappoint` locations. The
 wind arrows are GeoJSON `LineString` geometries drawn with `mapline`.
 Arrow length is fixed for legibility; `colorKey = "value"` connects wind speed

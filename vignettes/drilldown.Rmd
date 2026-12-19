@@ -18,8 +18,11 @@ library(highcharter)
 hc_set_theme("hcrt", tooltip = list(valueDecimals = 2))
 ```
 
-Drilldown is the concept of inspecting increasingly high resolution data
-through clicking on chart items like columns, points or pie slices.
+Click a column, point or pie slice to explore the observations behind a total.
+Try the [quarterly electricity example](../reference/hc_drilldown.html#ref-examples).
+Select **Q3** to see July, August and September, then select **Back to quarters**
+to compare the four totals again. The `breadcrumbs` option names the return
+button after its destination.
 
 ## Gapminder population
 
@@ -77,6 +80,7 @@ hchart(
 ) |>
   hc_drilldown(
     allowPointDrilldown = TRUE,
+    breadcrumbs = list(showFullPath = FALSE, format = "Back to continents"),
     series = list_parse(gapminder_drilldown)
   ) |>
   hc_tooltip(

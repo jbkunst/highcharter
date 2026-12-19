@@ -34,6 +34,7 @@
 #' fit <- stats::prcomp(USArrests, scale. = TRUE)
 #' hchart(fit)
 #'
+#' @example inst/examples/hchart/delivery-dates.R
 #' @examplesIf requireNamespace("partykit", quietly = TRUE)
 #' # Classification tree: each donut shows the species proportions in a node
 #' tree <- partykit::ctree(Species ~ Petal.Length + Petal.Width, data = iris)
