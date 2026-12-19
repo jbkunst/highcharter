@@ -127,7 +127,7 @@ highchart() |>
   ) |>
   hc_tooltip(valueSuffix = "%", borderColor = "#8ae") |>
   hc_accessibility(
-    point = list(valueDescriptionFormat = "{point.name}, {point.y}%.")
+    point = list(valueDescriptionFormat = "{point.name}, {point.y:.1f}%.")
   ) |>
   hc_exporting(enabled = TRUE)
 ```
