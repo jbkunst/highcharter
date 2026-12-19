@@ -2,7 +2,7 @@ library(highcharter)
 
 santiago <- subset(city_weather, city == "Santiago")
 
-chart <- hchart(
+hchart(
   santiago,
   type = "columnrange",
   hcaes(x = date, low = temp_min, high = temp_max, color = temp_mean)
@@ -27,8 +27,3 @@ chart <- hchart(
   hc_size(
     height = 600
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

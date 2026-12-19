@@ -56,7 +56,7 @@ native <- hchart(
   hc_subtitle(text = "Drag a character to explore the network")
 
 ## ---- network-preview ----
-network_comparison <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   htmltools::tags$meta(
     name = "viewport",
     content = "width=device-width, initial-scale=1"
@@ -64,8 +64,3 @@ network_comparison <- htmltools::browsable(htmltools::tagList(
   fixed,
   native
 ))
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(network_comparison)
-}
-network_comparison

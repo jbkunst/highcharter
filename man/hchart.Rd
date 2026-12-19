@@ -73,7 +73,7 @@ deliveries <- data.frame(
   Delivered = as.Date("2025-04-01") + c(0, 5, 6, 13, 14)
 )
 dates <- range(deliveries$Planned, deliveries$Delivered)
-chart <- hchart(
+hchart(
   deliveries,
   "scatter",
   hcaes(x = Planned, y = Delivered),
@@ -90,11 +90,6 @@ chart <- hchart(
     enableMouseTracking = FALSE
   ) |>
   hc_tooltip(format = "Planned: {point.x:\%d \%b}<br>Delivered: {point.y:\%d \%b}")
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 \dontshow{if (requireNamespace("partykit", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 # Classification tree: each donut shows the species proportions in a node
 tree <- partykit::ctree(Species ~ Petal.Length + Petal.Width, data = iris)

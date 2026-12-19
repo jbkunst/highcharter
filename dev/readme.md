@@ -20,13 +20,12 @@ article (for example `showcase/`, `hchart/`, `maps/` and `modules/`). Keep each 
 on its own, including its package and data loading. Render a complete recipe
 in one article and link to it from other articles rather than repeating the
 chart. Read and evaluate the same script when showing its source in a vignette.
-Scripts return their chart objects and print a preview when sourced
-interactively outside knitr, so article rendering does not duplicate the output.
-To compare R and native Highcharts layouts locally, run `pkgload::load_all(".")`
-in an interactive R session, then source either `inst/examples/hchart/networks.R`
-for the Les Misérables network (needs igraph), or
-`inst/examples/hchart/dendrograms.R` for the article's nine bird families (needs ape).
-Each script opens a preview of its two variants and uses packaged data.
+End each recipe with the expression that builds its chart or layout. Knitr
+displays that result once. To preview a script in the R console, evaluate
+`source(path)$value`. For example, after `pkgload::load_all(".")`, run
+`source("inst/examples/hchart/networks.R")$value` for the Les Misérables
+network (needs igraph), or `source("inst/examples/hchart/dendrograms.R")$value`
+for the nine bird families (needs ape). Each preview shows both layouts.
 The hchart article reads labeled chunks from both comparison scripts with
 `knitr::read_chunk()`, so the published comparisons use the same data and chart
 definitions as local review. Show each chart below its focused R example;

@@ -11,7 +11,7 @@ grid_file <- system.file(
 )
 data <- utils::read.csv(grid_file, na.strings = character())
 
-chart <- hchart(
+hchart(
   data,
   "tilemap",
   hcaes(x = x, y = y, name = name, group = region)
@@ -35,8 +35,3 @@ chart <- hchart(
   hc_xAxis(visible = FALSE) |>
   hc_yAxis(visible = FALSE) |>
   hc_size(height = 800)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

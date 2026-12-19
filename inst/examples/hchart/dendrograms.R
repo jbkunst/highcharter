@@ -48,7 +48,7 @@ dendrogram_heights <- htmltools::tags$section(
   heights
 )
 
-dendrogram_comparison <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   htmltools::tags$meta(
     name = "viewport",
     content = "width=device-width, initial-scale=1"
@@ -56,8 +56,3 @@ dendrogram_comparison <- htmltools::browsable(htmltools::tagList(
   dendrogram_heights,
   tree
 ))
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(dendrogram_comparison)
-}
-dendrogram_comparison

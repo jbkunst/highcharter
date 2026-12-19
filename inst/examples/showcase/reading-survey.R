@@ -9,7 +9,7 @@ survey <- data.frame(
   strongly_agree = c(30, 10, 15)
 )
 
-chart <- highchart() |>
+highchart() |>
   hc_chart(type = "bar") |>
   hc_title(text = "How do you feel about reading?") |>
   hc_xAxis(categories = survey$item) |>
@@ -67,8 +67,3 @@ chart <- highchart() |>
   }"
     )
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

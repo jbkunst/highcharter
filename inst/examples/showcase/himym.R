@@ -21,7 +21,7 @@ favorite_pies <- data.frame(
   percent = c(85, 64, 75, 100, 57)
 )
 
-chart <- highchart() |>
+highchart() |>
   # Data
   hc_add_series(
     favorite_pies,
@@ -82,8 +82,3 @@ chart <- highchart() |>
     href = "https://www.youtube.com/watch?v=f_J8QU1m0Ng",
     style = list(fontSize = "12px")
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

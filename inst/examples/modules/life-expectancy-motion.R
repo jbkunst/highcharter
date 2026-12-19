@@ -11,7 +11,7 @@ points <- history |>
   group_by(name = as.character(continent)) |>
   summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
 
-chart <- highchart() |>
+highchart() |>
   hc_chart(type = "bar") |>
   hc_title(text = "Longer lives, different trajectories") |>
   hc_subtitle(text = "Population-weighted life expectancy by continent") |>
@@ -38,8 +38,3 @@ chart <- highchart() |>
     text = "Source: Gapminder. The continent means are weighted by population."
   ) |>
   hc_size(height = 460)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

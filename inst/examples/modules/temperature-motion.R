@@ -16,7 +16,7 @@ cells <- city_weather |>
     .groups = "drop"
   )
 
-chart <- highchart() |>
+highchart() |>
   hc_title(text = "Daily mean temperatures, 2025") |>
   hc_xAxis(
     categories = as.character(1:28),
@@ -44,8 +44,3 @@ chart <- highchart() |>
     magnet = list(step = 1),
     updateInterval = 1500
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

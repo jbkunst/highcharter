@@ -84,11 +84,7 @@ tooltip_donut <- hchart(
     hideDelay = 1000
   )
 
-tooltip_charts <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   tooltip_population,
   tooltip_donut
 ))
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(tooltip_charts)
-}
-tooltip_charts

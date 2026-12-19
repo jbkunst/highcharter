@@ -13,7 +13,7 @@ plates <- jsonlite::read_json(system.file(
   mustWork = TRUE
 ))
 
-chart <- hcmap(
+hcmap(
   "custom/world.topo.json",
   name = "Land",
   showInLegend = FALSE,
@@ -62,8 +62,3 @@ chart <- hcmap(
     text = "Use the minus (−) zoom button to explore the rest of the world.<br>Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil.",
     style = list(color = "#c4c4c4")
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

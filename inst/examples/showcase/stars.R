@@ -46,7 +46,7 @@ y <- sprintf("{point.%s:.2f}", c("lum", "temp", "distance", "radiussun"))
 
 tltip <- tooltip_table(x, y)
 
-chart <- hchart(
+hchart(
   stars,
   "scatter",
   hcaes(
@@ -94,8 +94,3 @@ chart <- hchart(
   hc_size(
     height = 700
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart

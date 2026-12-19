@@ -103,11 +103,7 @@ pictograms <- hchart(
   hc_legend(labelFormat = "{name} <span style='opacity: 0.4'>{y}</span>") |>
   hc_colors(pull(df2, col))
 
-icon_examples <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   svg_markers,
   pictograms
 ))
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(icon_examples)
-}
-icon_examples

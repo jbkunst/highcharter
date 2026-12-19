@@ -101,7 +101,3 @@ datawrapper_examples <- list(
   datawrapper = datawrapper_line,
   area = datawrapper_area
 )
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(htmltools::browsable(htmltools::tagList(datawrapper_examples)))
-}
-invisible(datawrapper_examples)

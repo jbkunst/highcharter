@@ -45,7 +45,7 @@ charts <- lapply(names(locales), function(language) {
 })
 options(old)
 
-language_grid <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   htmltools::tags$meta(
     name = "viewport",
     content = "width=device-width, initial-scale=1"
@@ -60,8 +60,3 @@ language_grid <- htmltools::browsable(htmltools::tagList(
     "Japanese interface labels are AI-generated translations, not human-reviewed. Localized dates use the browser's Intl formatting."
   )
 ))
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(language_grid)
-}
-language_grid

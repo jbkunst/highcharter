@@ -45,7 +45,7 @@ terms <- head(
   160
 )
 
-chart <- hchart(
+hchart(
   terms,
   "wordcloud",
   name = "Mentions",
@@ -63,8 +63,3 @@ chart <- hchart(
     pointFormat = "{point.weight:,.0f} mentions in the graphics manual"
   ) |>
   hc_size(height = 420)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
