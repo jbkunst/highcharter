@@ -119,7 +119,7 @@ deliveries <- data.frame(
   Delivered = as.Date("2025-04-01") + c(0, 5, 6, 13, 14)
 )
 dates <- range(deliveries$Planned, deliveries$Delivered)
-chart <- hchart(
+hchart(
   deliveries,
   "scatter",
   hcaes(x = Planned, y = Delivered),
@@ -136,11 +136,6 @@ chart <- hchart(
     enableMouseTracking = FALSE
   ) |>
   hc_tooltip(format = "Planned: {point.x:%d %b}<br>Delivered: {point.y:%d %b}")
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 
 {"x":{"hc_opts":{"chart":{"reflow":true},"title":{"text":null},"yAxis":{"title":{"text":"Delivered"},"type":"datetime"},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0.0},"treemap":{"layoutAlgorithm":"squarified","levels":[{"level":1,"colorByPoint":true}]},"sunburst":{"levels":[{"level":1,"colorByPoint":true}]},"scatter":{"marker":{"symbol":"circle"}}},"series":[{"group":"group","data":[{"Planned":"2025-04-01","Delivered":"2025-04-01","x":1743465600000.0,"y":1743465600000.0},{"Planned":"2025-04-04","Delivered":"2025-04-06","x":1743724800000.0,"y":1743897600000.0},{"Planned":"2025-04-08","Delivered":"2025-04-07","x":1744070400000.0,"y":1743984000000.0},{"Planned":"2025-04-11","Delivered":"2025-04-14","x":1744329600000.0,"y":1744588800000.0},{"Planned":"2025-04-15","Delivered":"2025-04-15","x":1744675200000.0,"y":1744675200000.0}],"type":"scatter","name":"Shipments","zIndex":1.0},{"group":"group","data":[{"day":"2025-04-01","x":1743465600000.0,"y":1743465600000.0},{"day":"2025-04-15","x":1744675200000.0,"y":1744675200000.0}],"type":"line","name":"On time","dashStyle":"ShortDash","marker":{"enabled":false},"enableMouseTracking":false}],"xAxis":{"type":"datetime","title":{"text":"Planned"}},"tooltip":{"format":"Planned: {point.x:%d %b}<br>Delivered: {point.y:%d %b}"}},"theme":{"symbols":["circle","circle","circle","circle","circle"],"colors":["#47475c","#61BC7B","#508CC8","#F49952","#9C9EDB","#6699a1"],"chart":{"style":{"fontFamily":"IBM Plex Sans","color":"#666666"}},"title":{"align":"left","style":{"fontFamily":"Alegreya Sans SC","fontSize":"24px","fontWeight":"normal"}},"subtitle":{"align":"left","style":{"fontFamily":"IBM Plex Sans","fontSize":"16px"}},"caption":{"style":{"fontFamily":"IBM Plex Sans","fontSize":"14px"}},"credits":{"style":{"fontFamily":"IBM Plex Sans","fontSize":"10px"}},"legend":{"align":"right","verticalAlign":"bottom","itemStyle":{"fontWeight":"normal","color":"#666666"}},"xAxis":{"gridLineWidth":1,"gridLineColor":"#F3F3F3","lineColor":"#F3F3F3","minorGridLineColor":"#F3F3F3","tickColor":"#F3F3F3","tickWidth":1},"yAxis":{"gridLineColor":"#F3F3F3","lineColor":"#F3F3F3","minorGridLineColor":"#F3F3F3","tickColor":"#F3F3F3","tickWidth":1},"plotOptions":{"series":{"dataLabels":{"style":{"fontWeight":"normal"}}},"line":{"marker":{"enabled":false}},"spline":{"marker":{"enabled":false}},"area":{"marker":{"enabled":false}},"areaspline":{"marker":{"enabled":false}},"arearange":{"marker":{"enabled":false}},"bubble":{"maxSize":"10%"}},"tooltip":{"className":"highcharter-regular-tooltip","valueDecimals":2.0}},"conf_opts":{"lang":{"locale":"en"}},"type":"chart"},"evals":[],"jsHooks":[]}# Classification tree: each donut shows the species proportions in a node
 tree <- partykit::ctree(Species ~ Petal.Length + Petal.Width, data = iris)

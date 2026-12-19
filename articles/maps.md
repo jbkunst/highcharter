@@ -261,7 +261,21 @@ outcomes <- data.frame(
 )
 outcomes$trials <- outcomes$successes + outcomes$failures
 
-chart <- hcmap(
+pies <- lapply(seq_len(nrow(outcomes)), function(i) {
+  row <- outcomes[i, ]
+  list(
+    data = list(
+      list(name = "Successes", y = row$successes),
+      list(name = "Failures", y = row$failures)
+    ),
+    type = "pie",
+    name = row$country,
+    onPoint = list(id = row$id),
+    size = 42 * sqrt(row$trials / max(outcomes$trials))
+  )
+})
+
+hcmap(
   "custom/world.topo.json",
   data = outcomes,
   joinBy = c("iso-a2", "id"),
@@ -270,6 +284,7 @@ chart <- hcmap(
   borderColor = "#bac4c0",
   enableMouseTracking = FALSE
 ) |>
+  hc_add_series_list(pies) |>
   hc_title(text = "Trial outcomes by country") |>
   hc_subtitle(
     text = "Pie area shows the number of trials. Teal is success and gold is failure."
@@ -298,26 +313,6 @@ chart <- hcmap(
     pointFormat = "{point.name}: <b>{point.y} ({point.percentage:.0f}%)</b>"
   ) |>
   hc_size(height = 480)
-
-for (i in seq_len(nrow(outcomes))) {
-  row <- outcomes[i, ]
-  chart <- hc_add_series(
-    chart,
-    type = "pie",
-    name = row$country,
-    onPoint = list(id = row$id),
-    size = 42 * sqrt(row$trials / max(outcomes$trials)),
-    data = list(
-      list(name = "Successes", y = row$successes),
-      list(name = "Failures", y = row$failures)
-    )
-  )
-}
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## South Atlantic wind field
@@ -374,7 +369,7 @@ arrows <- lapply(seq_len(nrow(wind)), function(i) {
   )
 })
 
-chart <- hcmap(
+hcmap(
   "custom/world.topo.json",
   nullColor = "#f0eee8",
   borderColor = "#a8b1af",
@@ -434,11 +429,6 @@ chart <- hcmap(
   hc_title(text = "Catarina off the coast of Brazil") |>
   hc_subtitle(text = "Surface wind \u00b7 27 March 2004, 18:00 UTC") |>
   hc_size(height = 500)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Overlay geometry on web tiles

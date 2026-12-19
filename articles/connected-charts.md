@@ -76,7 +76,7 @@ pie <- hchart(annual, "pie", hcaes(name = source, id = source, y = twh)) |>
 
 # Full-width monthly chart, then two equal columns that wrap on small screens.
 panel <- "flex: 1 1 245px; min-width: 0;"
-electricity <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   monthly,
   htmltools::div(
     style = "display: flex; flex-wrap: wrap; gap: 1rem;",
@@ -84,11 +84,6 @@ electricity <- htmltools::browsable(htmltools::tagList(
     htmltools::div(style = panel, pie)
   )
 ))
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(electricity)
-}
-electricity
 ```
 
 ## Connect tooltips and zoom

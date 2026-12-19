@@ -36,7 +36,7 @@ favorite_pies <- data.frame(
   percent = c(85, 64, 75, 100, 57)
 )
 
-chart <- highchart() |>
+highchart() |>
   # Data
   hc_add_series(
     favorite_pies,
@@ -97,11 +97,6 @@ chart <- highchart() |>
     href = "https://www.youtube.com/watch?v=f_J8QU1m0Ng",
     style = list(fontSize = "12px")
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Charts inside tooltips
@@ -212,14 +207,10 @@ tooltip_donut <- hchart(
     hideDelay = 1000
   )
 
-tooltip_charts <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   tooltip_population,
   tooltip_donut
 ))
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(tooltip_charts)
-}
-tooltip_charts
 ```
 
 ## Pokemon
@@ -251,7 +242,7 @@ survey <- data.frame(
   strongly_agree = c(30, 10, 15)
 )
 
-chart <- highchart() |>
+highchart() |>
   hc_chart(type = "bar") |>
   hc_title(text = "How do you feel about reading?") |>
   hc_xAxis(categories = survey$item) |>
@@ -309,11 +300,6 @@ chart <- highchart() |>
   }"
     )
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Daily temperature range
@@ -330,7 +316,7 @@ library(highcharter)
 
 santiago <- subset(city_weather, city == "Santiago")
 
-chart <- hchart(
+hchart(
   santiago,
   type = "columnrange",
   hcaes(x = date, low = temp_min, high = temp_max, color = temp_mean)
@@ -355,11 +341,6 @@ chart <- hchart(
   hc_size(
     height = 600
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Stars
@@ -421,7 +402,7 @@ y <- sprintf("{point.%s:.2f}", c("lum", "temp", "distance", "radiussun"))
 
 tltip <- tooltip_table(x, y)
 
-chart <- hchart(
+hchart(
   stars,
   "scatter",
   hcaes(
@@ -469,11 +450,6 @@ chart <- hchart(
   hc_size(
     height = 700
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 Background photograph: [ESO/Digitized Sky Survey 2, around the Hubble
@@ -535,7 +511,7 @@ terms <- head(
   160
 )
 
-chart <- hchart(
+hchart(
   terms,
   "wordcloud",
   name = "Mentions",
@@ -553,11 +529,6 @@ chart <- hchart(
     pointFormat = "{point.weight:,.0f} mentions in the graphics manual"
   ) |>
   hc_size(height = 420)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Gantt schedules
@@ -595,7 +566,7 @@ tasks$color <- c(
   "#ac7955"
 )
 
-chart <- hchart(tasks, "gantt", name = "Release plan") |>
+hchart(tasks, "gantt", name = "Release plan") |>
   hc_title(text = "From raw data to release") |>
   hc_subtitle(
     text = "Exploration and modelling run in parallel before review"
@@ -618,11 +589,6 @@ chart <- hchart(tasks, "gantt", name = "Release plan") |>
     )
   ) |>
   hc_size(height = 355)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Volcanoes and plate boundaries
@@ -652,7 +618,7 @@ plates <- jsonlite::read_json(system.file(
   mustWork = TRUE
 ))
 
-chart <- hcmap(
+hcmap(
   "custom/world.topo.json",
   name = "Land",
   showInLegend = FALSE,
@@ -701,11 +667,6 @@ chart <- hcmap(
     text = "Use the minus (−) zoom button to explore the rest of the world.<br>Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil.",
     style = list(color = "#c4c4c4")
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 [Download the volcano catalogue
@@ -733,7 +694,7 @@ grid_file <- system.file(
 )
 data <- utils::read.csv(grid_file, na.strings = character())
 
-chart <- hchart(
+hchart(
   data,
   "tilemap",
   hcaes(x = x, y = y, name = name, group = region)
@@ -757,11 +718,6 @@ chart <- hchart(
   hc_xAxis(visible = FALSE) |>
   hc_yAxis(visible = FALSE) |>
   hc_size(height = 800)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Icons and pictograms
@@ -887,14 +843,10 @@ pictograms <- hchart(
   hc_legend(labelFormat = "{name} <span style='opacity: 0.4'>{y}</span>") |>
   hc_colors(pull(df2, col))
 
-icon_examples <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   svg_markers,
   pictograms
 ))
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(icon_examples)
-}
-icon_examples
 ```
 
 See the [Highcharts item chart

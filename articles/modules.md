@@ -240,7 +240,7 @@ points <- history |>
   group_by(name = as.character(continent)) |>
   summarise(y = first(lifeExp), sequence = list(lifeExp), .groups = "drop")
 
-chart <- highchart() |>
+highchart() |>
   hc_chart(type = "bar") |>
   hc_title(text = "Longer lives, different trajectories") |>
   hc_subtitle(text = "Population-weighted life expectancy by continent") |>
@@ -267,11 +267,6 @@ chart <- highchart() |>
     text = "Source: Gapminder. The continent means are weighted by population."
   ) |>
   hc_size(height = 460)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ### A month-by-month temperature heatmap
@@ -302,7 +297,7 @@ cells <- city_weather |>
     .groups = "drop"
   )
 
-chart <- highchart() |>
+highchart() |>
   hc_title(text = "Daily mean temperatures, 2025") |>
   hc_xAxis(
     categories = as.character(1:28),
@@ -330,11 +325,6 @@ chart <- highchart() |>
     magnet = list(step = 1),
     updateInterval = 1500
   )
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ## Chart language
@@ -397,7 +387,7 @@ charts <- lapply(names(locales), function(language) {
 })
 options(old)
 
-language_grid <- htmltools::browsable(htmltools::tagList(
+htmltools::browsable(htmltools::tagList(
   htmltools::tags$meta(
     name = "viewport",
     content = "width=device-width, initial-scale=1"
@@ -412,11 +402,6 @@ language_grid <- htmltools::browsable(htmltools::tagList(
     "Japanese interface labels are AI-generated translations, not human-reviewed. Localized dates use the browser's Intl formatting."
   )
 ))
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(language_grid)
-}
-language_grid
 ```
 
 Japanese interface labels are AI-generated translations, not

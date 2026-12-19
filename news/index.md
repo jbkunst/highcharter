@@ -56,6 +56,10 @@ JavaScript library changes.
 
 ### Changes
 
+- Installed chart examples now return their result without opening a
+  viewer when sourced. Use `source(path)$value` in the R console to
+  display a chart.
+
 - The scatter and map examples use `onPoint` to anchor a pie to each
   observation or country. Pie area shows population in the scatterplot
   and total trials on the map, where each pie follows its country on

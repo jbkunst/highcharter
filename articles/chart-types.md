@@ -541,7 +541,22 @@ countries <- wdi |>
   transmute(country = name, indicator = unname(indicators[indicator]), value) |>
   tidyr::pivot_wider(names_from = indicator, values_from = value)
 
-chart <- hchart(
+pies <- lapply(seq_len(nrow(countries)), function(i) {
+  row <- countries[i, ]
+  list(
+    data = list(
+      list(name = "Urban", y = row$urban),
+      list(name = "Rural", y = 100 - row$urban)
+    ),
+    type = "pie",
+    name = row$country,
+    onPoint = list(id = row$country),
+    size = 52 * sqrt(row$population / max(countries$population)),
+    custom = list(population = row$population)
+  )
+})
+
+hchart(
   countries,
   "scatter",
   hcaes(x = income, y = life, id = country),
@@ -549,6 +564,7 @@ chart <- hchart(
   dataLabels = list(enabled = TRUE, format = "{point.id}", y = 34),
   enableMouseTracking = FALSE
 ) |>
+  hc_add_series_list(pies) |>
   hc_title(text = "Income and life expectancy, 2023") |>
   hc_subtitle(
     text = "Pie area shows population. Teal is urban and gold is rural."
@@ -572,27 +588,6 @@ chart <- hchart(
     pointFormat = "{point.name}: {point.y:.1f}%"
   ) |>
   hc_caption(text = "Source: World Bank, World Development Indicators.")
-
-for (i in seq_len(nrow(countries))) {
-  row <- countries[i, ]
-  chart <- hc_add_series(
-    chart,
-    type = "pie",
-    name = row$country,
-    onPoint = list(id = row$country),
-    size = 52 * sqrt(row$population / max(countries$population)),
-    custom = list(population = row$population),
-    data = list(
-      list(name = "Urban", y = row$urban),
-      list(name = "Rural", y = 100 - row$urban)
-    )
-  )
-}
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ### Timeline
@@ -798,7 +793,7 @@ skills <- tibble::tibble(
 ) |>
   dplyr::mutate(label = ifelse(lengths(sets) == 1L, name, as.character(value)))
 
-chart <- hchart(
+hchart(
   skills,
   "venn",
   name = "Analysts",
@@ -822,11 +817,6 @@ chart <- hchart(
     style = list(fontSize = "11px")
   ) |>
   hc_size(height = 310)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 Show R code
@@ -848,7 +838,7 @@ col_stops <- data.frame(
   stringsAsFactors = FALSE
 )
 
-chart <- highchart() |>
+highchart() |>
   hc_chart(type = "solidgauge") |>
   hc_pane(
     startAngle = -90,
@@ -880,11 +870,6 @@ chart <- highchart() |>
     )
   ) |>
   hc_size(height = 300)
-
-if (interactive() && !isTRUE(getOption("knitr.in.progress"))) {
-  print(chart)
-}
-chart
 ```
 
 ### Related articles

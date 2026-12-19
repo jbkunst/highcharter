@@ -153,7 +153,7 @@ Show R code
 <span>  percent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">85</span>, <span class="fl">64</span>, <span class="fl">75</span>, <span class="fl">100</span>, <span class="fl">57</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/highchart.html">highchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu"><a href="../reference/highchart.html">highchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="co"># Data</span></span>
 <span>  <span class="fu"><a href="../reference/hc_add_series.html">hc_add_series</a></span><span class="op">(</span></span>
 <span>    <span class="va">favorite_pies</span>,</span>
@@ -213,12 +213,7 @@ Show R code
 <span>    text <span class="op">=</span> <span class="st">"Source: HIMYM"</span>,</span>
 <span>    href <span class="op">=</span> <span class="st">"https://www.youtube.com/watch?v=f_J8QU1m0Ng"</span>,</span>
 <span>    style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fontSize <span class="op">=</span> <span class="st">"12px"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -332,14 +327,10 @@ Show R code
 <span>    hideDelay <span class="op">=</span> <span class="fl">1000</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="va">tooltip_charts</span> <span class="op">&lt;-</span> <span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/browsable.html" class="external-link">browsable</a></span><span class="op">(</span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
+<span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/browsable.html" class="external-link">browsable</a></span><span class="op">(</span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
 <span>  <span class="va">tooltip_population</span>,</span>
 <span>  <span class="va">tooltip_donut</span></span>
-<span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">tooltip_charts</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">tooltip_charts</span></span></code></pre></div>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 </div>
@@ -372,7 +363,7 @@ Show R code
 <span>  strongly_agree <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">10</span>, <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/highchart.html">highchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu"><a href="../reference/highchart.html">highchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_chart.html">hc_chart</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_title.html">hc_title</a></span><span class="op">(</span>text <span class="op">=</span> <span class="st">"How do you feel about reading?"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>categories <span class="op">=</span> <span class="va">survey</span><span class="op">$</span><span class="va">item</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -429,12 +420,7 @@ Show R code
 <span><span class="st">    return this.category + '&lt;br&gt;' + this.series.name + ': ' + share + '%';</span></span>
 <span><span class="st">  }"</span></span>
 <span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -452,7 +438,7 @@ Show R code
 <span></span>
 <span><span class="va">santiago</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">city_weather</span>, <span class="va">city</span> <span class="op">==</span> <span class="st">"Santiago"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
 <span>  <span class="va">santiago</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"columnrange"</span>,</span>
 <span>  <span class="fu"><a href="../reference/hcaes.html">hcaes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date</span>, low <span class="op">=</span> <span class="va">temp_min</span>, high <span class="op">=</span> <span class="va">temp_max</span>, color <span class="op">=</span> <span class="va">temp_mean</span><span class="op">)</span></span>
@@ -476,12 +462,7 @@ Show R code
 <span>  <span class="fu"><a href="../reference/hc_subtitle.html">hc_subtitle</a></span><span class="op">(</span>text <span class="op">=</span> <span class="st">"ERA5 reanalysis via Open-Meteo"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span></span>
 <span>    height <span class="op">=</span> <span class="fl">600</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -541,7 +522,7 @@ Show R code
 <span></span>
 <span><span class="va">tltip</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tooltip_table.html">tooltip_table</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
 <span>  <span class="va">stars</span>,</span>
 <span>  <span class="st">"scatter"</span>,</span>
 <span>  <span class="fu"><a href="../reference/hcaes.html">hcaes</a></span><span class="op">(</span></span>
@@ -588,12 +569,7 @@ Show R code
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span></span>
 <span>    height <span class="op">=</span> <span class="fl">700</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="op">)</span></span></code></pre></div>
 </details><p>Background photograph: <a href="https://www.eso.org/public/images/eso1832b/" class="external-link">ESO/Digitized Sky
 Survey 2, around the Hubble Ultra Deep Field</a>. The dark overlay keeps
 both axes legible over the stars.</p>
@@ -653,7 +629,7 @@ Show R code
 <span>  <span class="fl">160</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
 <span>  <span class="va">terms</span>,</span>
 <span>  <span class="st">"wordcloud"</span>,</span>
 <span>  name <span class="op">=</span> <span class="st">"Mentions"</span>,</span>
@@ -670,12 +646,7 @@ Show R code
 <span>    valueDecimals <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>    pointFormat <span class="op">=</span> <span class="st">"{point.weight:,.0f} mentions in the graphics manual"</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">420</span><span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">420</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -713,7 +684,7 @@ Show R code
 <span>  <span class="st">"#ac7955"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span><span class="va">tasks</span>, <span class="st">"gantt"</span>, name <span class="op">=</span> <span class="st">"Release plan"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span><span class="va">tasks</span>, <span class="st">"gantt"</span>, name <span class="op">=</span> <span class="st">"Release plan"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_title.html">hc_title</a></span><span class="op">(</span>text <span class="op">=</span> <span class="st">"From raw data to release"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_subtitle.html">hc_subtitle</a></span><span class="op">(</span></span>
 <span>    text <span class="op">=</span> <span class="st">"Exploration and modelling run in parallel before review"</span></span>
@@ -735,12 +706,7 @@ Show R code
 <span>      <span class="op">)</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">355</span><span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">355</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -770,7 +736,7 @@ Show R code
 <span>  mustWork <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hcmap.html">hcmap</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/hcmap.html">hcmap</a></span><span class="op">(</span></span>
 <span>  <span class="st">"custom/world.topo.json"</span>,</span>
 <span>  name <span class="op">=</span> <span class="st">"Land"</span>,</span>
 <span>  showInLegend <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -818,12 +784,7 @@ Show R code
 <span>  <span class="fu"><a href="../reference/hc_caption.html">hc_caption</a></span><span class="op">(</span></span>
 <span>    text <span class="op">=</span> <span class="st">"Use the minus (−) zoom button to explore the rest of the world.&lt;br&gt;Volcanoes: Smithsonian GVP · Boundaries: Peter Bird (PB2002), via Nordpil."</span>,</span>
 <span>    style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#c4c4c4"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="op">)</span></span></code></pre></div>
 </details><p><a href="data/holocene-volcanoes.csv.gz">Download the volcano
 catalogue extract</a> · <a href="data/plate-boundaries.geojson.gz">Download the simplified plate
 boundaries</a>.</p>
@@ -847,7 +808,7 @@ Show R code
 <span><span class="op">)</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">grid_file</span>, na.strings <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/hchart.html">hchart</a></span><span class="op">(</span></span>
 <span>  <span class="va">data</span>,</span>
 <span>  <span class="st">"tilemap"</span>,</span>
 <span>  <span class="fu"><a href="../reference/hcaes.html">hcaes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, name <span class="op">=</span> <span class="va">name</span>, group <span class="op">=</span> <span class="va">region</span><span class="op">)</span></span>
@@ -870,12 +831,7 @@ Show R code
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_xAxis.html">hc_xAxis</a></span><span class="op">(</span>visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_yAxis.html">hc_yAxis</a></span><span class="op">(</span>visible <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">800</span><span class="op">)</span></span>
-<span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">chart</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">chart</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/hc_size.html">hc_size</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fl">800</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -1005,14 +961,10 @@ Show R code
 <span>  <span class="fu"><a href="../reference/hc_legend.html">hc_legend</a></span><span class="op">(</span>labelFormat <span class="op">=</span> <span class="st">"{name} &lt;span style='opacity: 0.4'&gt;{y}&lt;/span&gt;"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/hc_colors.html">hc_colors</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html" class="external-link">pull</a></span><span class="op">(</span><span class="va">df2</span>, <span class="va">col</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">icon_examples</span> <span class="op">&lt;-</span> <span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/browsable.html" class="external-link">browsable</a></span><span class="op">(</span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
+<span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/browsable.html" class="external-link">browsable</a></span><span class="op">(</span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
 <span>  <span class="va">svg_markers</span>,</span>
 <span>  <span class="va">pictograms</span></span>
-<span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"knitr.in.progress"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">icon_examples</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">icon_examples</span></span></code></pre></div>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><p>See the <a href="https://www.highcharts.com/docs/chart-and-series-types/item-chart" class="external-link">Highcharts
 item chart guide</a> for other layouts and symbol options.</p>
 </div>
