@@ -3,8 +3,8 @@
 #' @param object An igraph object.
 #' @param layout An igraph layout function, used only with `type = "igraph"`.
 #' @param type `"igraph"` uses positions calculated in R; `"networkgraph"`
-#'   lets Highcharts arrange the network in the browser. Both show connectivity,
-#'   without arrowheads for directed edges.
+#'   lets Highcharts arrange the network in the browser. Both draw arrows for
+#'   directed edges. Edges in opposite directions curve to opposite sides.
 #' @details The native networkgraph retains isolated vertices and stores vertex
 #'   attributes in each node's `custom` field. Vertex `label` (or `name`) supplies
 #'   the displayed name, `color` sets the node color and `size` sets its radius
@@ -37,9 +37,39 @@ hchart.igraph <- function(
         call. = FALSE
       )
     }
-    return(.hchart_igraph_networkgraph(object, ...))
+    hc <- .hchart_igraph_networkgraph(object, ...)
+  } else {
+    hc <- .hchart_igraph_layout(object, ..., layout = layout)
   }
-  .hchart_igraph_layout(object, ..., layout = layout)
+  if (igraph::is_directed(object) && igraph::ecount(object) > 0L) {
+    ends <- igraph::as_edgelist(object, names = FALSE)
+    key <- paste(ends[, 1], ends[, 2])
+    reverse <- paste(ends[, 2], ends[, 1])
+    # Separate repeated links and bend reciprocal links away from each other.
+    lane <- stats::ave(seq_along(key), key, FUN = seq_along) - 1L
+    lane <- lane + (reverse %in% key)
+    series <- hc$x$hc_opts$series
+    if (type == "networkgraph") {
+      for (i in seq_along(key)) {
+        series[[1]]$data[[i]]$custom$igraphLane <- lane[i]
+      }
+    } else {
+      edges <- which(vapply(
+        series,
+        function(s) identical(s$linkedTo, "e"),
+        logical(1)
+      ))
+      for (i in seq_along(edges)) {
+        series[[edges[i]]]$custom$igraphEdge <- list(
+          from = ends[i, 1] - 1L,
+          to = ends[i, 2] - 1L,
+          lane = lane[i]
+        )
+      }
+    }
+    hc$x$hc_opts$series <- series
+  }
+  hc
 }
 
 .hchart_igraph_layout <- function(object, ..., layout = NULL) {

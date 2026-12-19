@@ -32,6 +32,9 @@ library changes.
 
 ## New features
 
+* `hchart()` draws arrows for directed igraph edges in both the default R
+  layout and the interactive `type = "networkgraph"` layout (#768).
+
 * `export_hc(hc)` invisibly returns the chart's JavaScript as a string when the output
   path is omitted or set to `NULL` (#371).
 
