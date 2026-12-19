@@ -368,32 +368,32 @@ hex_to_rgba <- function(x, alpha = 1) {
   sprintf("rgba(%d,%d,%d,%s)", rgb[1L, ], rgb[2L, ], rgb[3L, ], alpha)
 }
 
-#' Monthly temperatures in four cities
+#' A year of hydro, wind and solar generation
 #'
-#' Use this line chart to try themes and chart options. Each point is the
-#' mean of the daily temperatures in [city_weather] for one city and month.
+#' Use this spline chart to try themes and chart options. Each point shows
+#' one simulated monthly total from [monthly_generation], in terawatt-hours.
 #' @examples
 #' highcharts_demo()
 #' @export
 highcharts_demo <- function() {
-  daily <- highcharter::city_weather
-  monthly <- stats::aggregate(
-    list(temperature = daily$temp_mean),
-    list(month = as.integer(format(daily$date, "%m")), city = daily$city),
-    mean
-  )
-  monthly$month <- monthly$month - 1L
+  generation <- highcharter::monthly_generation
   hchart(
-    monthly,
-    "line",
-    hcaes(x = .data$month, y = .data$temperature, group = .data$city)
+    generation,
+    mapping = hcaes(x = .data$month - 1L, y = .data$twh, group = .data$source),
+    id = levels(generation$source)
   ) |>
-    hc_title(text = "Monthly mean temperatures in 2025") |>
-    hc_subtitle(text = "ERA5 reanalysis via Open-Meteo") |>
-    hc_caption(text = "July was warmer in Tokyo than in Santiago.") |>
+    hc_chart(type = "spline") |>
+    hc_title(text = "A year of hydro, wind and solar") |>
+    hc_subtitle(text = "Simulated monthly electricity generation") |>
     hc_xAxis(categories = month.abb, title = list(text = NULL)) |>
-    hc_yAxis(title = list(text = "Temperature (\u00b0C)")) |>
-    hc_tooltip(shared = TRUE, valueDecimals = 1, valueSuffix = " \u00b0C")
+    hc_yAxis(min = 0, title = list(text = "Generation (TWh)")) |>
+    hc_plotOptions(spline = list(marker = list(enabled = FALSE))) |>
+    hc_tooltip(
+      shared = TRUE,
+      table = TRUE,
+      valueDecimals = 1,
+      valueSuffix = " TWh"
+    )
 }
 
 #' Create vector of color from vector

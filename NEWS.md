@@ -45,6 +45,10 @@ library changes.
 
 ## Changes
 
+* `highcharts_demo()` shows a simulated year of hydro, wind and solar generation.
+  The new `monthly_generation` dataset also supplies the quarterly and annual
+  totals in the `hc_connect()` example.
+
 * The `sparkline` theme hides point markers on hover while keeping tooltips
   available (#142).
 

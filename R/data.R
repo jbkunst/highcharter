@@ -23,6 +23,19 @@
 #'   based on ERA5, Copernicus Climate Change Service, \doi{10.24381/cds.adbb2d47}.
 "city_weather"
 
+#' Simulated monthly electricity generation
+#'
+#' One illustrative year of hydro, wind and solar generation. Each source
+#' follows a seasonal curve. The values do not represent a particular country.
+#' @format A data frame with 36 rows and three columns:
+#' \describe{
+#'   \item{month}{Month number, from 1 (January) to 12 (December).}
+#'   \item{source}{Generation source, a factor with levels Hydro, Wind and Solar.}
+#'   \item{twh}{Electricity generated during the month, in terawatt-hours.}
+#' }
+#' @seealso [highcharts_demo()]
+"monthly_generation"
+
 #' Pokémon types and base stats
 #'
 #' A fixed collection of 898 Pokémon (IDs 1 to 898). Height is in decimetres

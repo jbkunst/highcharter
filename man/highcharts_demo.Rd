@@ -2,13 +2,13 @@
 % Please edit documentation in R/helpers.R
 \name{highcharts_demo}
 \alias{highcharts_demo}
-\title{Monthly temperatures in four cities}
+\title{A year of hydro, wind and solar generation}
 \usage{
 highcharts_demo()
 }
 \description{
-Use this line chart to try themes and chart options. Each point is the
-mean of the daily temperatures in \link{city_weather} for one city and month.
+Use this spline chart to try themes and chart options. Each point shows
+one simulated monthly total from \link{monthly_generation}, in terawatt-hours.
 }
 \examples{
 highcharts_demo()

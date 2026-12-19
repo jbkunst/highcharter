@@ -1,13 +1,18 @@
 # highcharts demos ----
 
-test_that("the monthly demo averages daily temperatures within each city", {
-  series <- highcharts_demo()$x$hc_opts$series
-  expect_setequal(vapply(series, `[[`, "", "name"), unique(city_weather$city))
+test_that("the monthly demo plots the packaged generation with stable source IDs", {
+  chart <- highcharts_demo()$x$hc_opts
+  expect_identical(chart$chart$type, "spline")
+  series <- chart$series
+  expect_identical(
+    vapply(series, `[[`, "", "name"),
+    levels(monthly_generation$source)
+  )
   for (line in series) {
-    daily <- city_weather[city_weather$city == line$name, ]
-    expected <- tapply(daily$temp_mean, format(daily$date, "%m"), mean)
+    expected <- monthly_generation[monthly_generation$source == line$name, ]
+    expect_identical(line$id, line$name)
     expect_equal(vapply(line$data, `[[`, numeric(1), "x"), 0:11)
-    expect_equal(vapply(line$data, `[[`, numeric(1), "y"), as.numeric(expected))
+    expect_equal(vapply(line$data, `[[`, numeric(1), "y"), expected$twh)
   }
 })
 

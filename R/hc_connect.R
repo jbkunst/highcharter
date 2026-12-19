@@ -13,39 +13,8 @@
 #'   pie points with the same explicit `id`. Enable an interaction on both widgets.
 #' @return The highchart widget.
 #' @seealso [Connected charts](https://jkunst.com/highcharter/articles/connected-charts.html)
-#'   for linked time series, legends across chart types, and a four-chart layout.
-#' @examples
-#' # Fictional monthly sales. Matching series IDs link the legends.
-#' cafes <- list(
-#'   list(id = "harbor", name = "Harbor", data = c(12, 15, 18, 16, 22, 25)),
-#'   list(id = "garden", name = "Garden", data = c(18, 16, 14, 19, 21, 23)),
-#'   list(id = "station", name = "Station", data = c(9, 12, 16, 21, 18, 24))
-#' )
-#' base <- highchart() |>
-#'   hc_add_series_list(cafes) |>
-#'   hc_xAxis(categories = month.abb[1:6], crosshair = TRUE) |>
-#'   hc_yAxis(title = list(text = "Sales (thousands of dollars)")) |>
-#'   hc_tooltip(shared = TRUE, table = TRUE, valueDecimals = 0,
-#'              valuePrefix = "$", valueSuffix = "k") |>
-#'   hc_connect("cafes", sync = c("hover", "legend")) |>
-#'   hc_size(height = 320)
-#'
-#' # Hover a month or click a legend item in either chart.
-#' trends <- base |>
-#'   hc_chart(type = "line") |>
-#'   hc_title(text = "Coffee around town") |>
-#'   hc_subtitle(text = "Hover a month or toggle a cafe")
-#' sales <- base |>
-#'   hc_chart(type = "column") |>
-#'   hc_title(text = "The same sales, another view") |>
-#'   hc_plotOptions(column = list(
-#'     borderRadius = 4,
-#'     dataLabels = list(enabled = TRUE)
-#'   )) |>
-#'   hc_caption(text = "Legends and tooltips are linked in both directions.")
-#' if (interactive()) {
-#'   htmltools::browsable(htmltools::tagList(trends, sales))
-#' }
+#'   for monthly, quarterly and annual views with a shared legend interaction.
+#' @example inst/examples/connected-charts/electricity.R
 #' @export
 hc_connect <- function(hc, group, sync = c("hover", "zoom")) {
   stopifnot(is.highchart(hc))

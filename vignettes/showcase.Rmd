@@ -104,8 +104,7 @@ at zero. Click **Neutral** in the legend to toggle both halves together.
 ## Daily temperature range
 
 Inspired by [Weather Radials](http://weather-radials.com/), each spoke shows one day in Santiago in 2025. Its ends mark the minimum and
-maximum temperature, and its color reflects the daily mean. The monthly lines
-in `highcharts_demo()` average those same daily means for each city.
+maximum temperature, and its color reflects the daily mean in `city_weather`.
 
 ```{r weather, echo=FALSE, code=readLines(system.file("examples", "showcase", "daily-temperature.R", package="highcharter"), encoding="UTF-8")}
 ```

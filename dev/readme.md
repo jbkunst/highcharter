@@ -49,6 +49,9 @@ article's existing download links. The Stars script embeds its packaged photo.
 `data-raw/maps.R` refreshes the country and custom RDS files in `inst/maps/`.
 The refresh uses pinned upstream sources and mapshaper for the Chilean regions.
 `data-raw/world_income.R` and `data-raw/city_weather.R` refresh the offline data from the World Bank and Open-Meteo.
+`data-raw/monthly_generation.R` generates the simulated electricity data used by
+`highcharts_demo()`. The help for `hc_connect()` and the Connected charts article
+both read `inst/examples/connected-charts/electricity.R`.
 
 At this level, `build-site.R` builds the website,
 `build-shinylive.R` exports the browser app,
