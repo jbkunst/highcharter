@@ -212,6 +212,29 @@ demo("proxy", "the proxy playground", height = 510)
 To switch from weekly to daily Stock prices when the visible date range narrows, [run the Stock proxy app](../live/stock/index.html) or
 [read the Stock walkthrough](stock.html#update-a-series-and-its-visible-range-in-shiny).
 
+### Update several charts with one input
+
+The [dashboard redesign app](../live/dashboard-redesign/index.html) draws four
+views of quarterly UK gas consumption. Select **Label data directly** to
+compare names at the ends of lines, values on bars and shares inside the pie.
+Each widget reports when it is ready. Its observer then sends the selected
+design classes to that widget, keeping the current data and plot in place.
+
+```{r dashboard-proxy, eval=FALSE}
+# Inside the observer for one chart in the dashboard
+req(input[[paste0(chart_id, "_ready")]])
+highchartProxy(chart_id, session) |>
+  hcpxy_update(
+    chart = list(
+      className = paste(c("gas-design", input$edits), collapse = " ")
+    )
+  )
+```
+
+[View the complete app.R](https://github.com/jbkunst/highcharter/blob/main/pkgdown/shiny/dashboard-redesign/app.R).
+The design checklist draws on [Darkhorse's animated redesigns](https://obumbratta.com/naked-data)
+and the [React Graph Gallery line chart remake](https://www.react-graph-gallery.com/example/line-chart-design-improvement).
+
 ## Events
 
 Gain ranges from −12 dB (cut) to +12 dB (boost), with 0 dB neutral.

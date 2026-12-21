@@ -50,6 +50,11 @@ tags$div(
     "Compare cities, extend a passenger forecast, or rearrange an item chart using Shiny proxies."
   ),
   card(
+    "dashboard-redesign",
+    "Dashboard redesign",
+    "Apply one design checklist to four charts of UK gas consumption using Shiny proxies."
+  ),
+  card(
     "events",
     "Equalizer",
     "Drag a frequency band and compare its live gain with the final value on release."
