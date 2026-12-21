@@ -294,6 +294,29 @@ the item layout while preserving the counts.</li>
 range narrows, <a href="../live/stock/index.html">run the Stock proxy
 app</a> or <a href="stock.html#update-a-series-and-its-visible-range-in-shiny">read
 the Stock walkthrough</a>.</p>
+<div class="section level3">
+<h3 id="update-several-charts-with-one-input">Update several charts with one input<a class="anchor" aria-label="anchor" href="#update-several-charts-with-one-input"></a>
+</h3>
+<p>The <a href="../live/dashboard-redesign/index.html">dashboard
+redesign app</a> draws four views of quarterly UK gas consumption.
+Select <strong>Label data directly</strong> to compare names at the ends
+of lines, values on bars and shares inside the pie. Each widget reports
+when it is ready. Its observer then sends the selected design classes to
+that widget, keeping the current data and plot in place.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Inside the observer for one chart in the dashboard</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/req.html" class="external-link">req</a></span><span class="op">(</span><span class="va">input</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">chart_id</span>, <span class="st">"_ready"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/highchartProxy.html">highchartProxy</a></span><span class="op">(</span><span class="va">chart_id</span>, <span class="va">session</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/hcpxy_update.html">hcpxy_update</a></span><span class="op">(</span></span>
+<span>    chart <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      className <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gas-design"</span>, <span class="va">input</span><span class="op">$</span><span class="va">edits</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><a href="https://github.com/jbkunst/highcharter/blob/main/pkgdown/shiny/dashboard-redesign/app.R" class="external-link">View
+the complete app.R</a>. The design checklist draws on <a href="https://obumbratta.com/naked-data" class="external-link">Darkhorse’s animated
+redesigns</a> and the <a href="https://www.react-graph-gallery.com/example/line-chart-design-improvement" class="external-link">React
+Graph Gallery line chart remake</a>.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="events">Events<a class="anchor" aria-label="anchor" href="#events"></a>
@@ -341,7 +364,7 @@ fixed for comparison.</p>
 </p>
 <p>To run an example from a local checkout, load the package and open
 the app directory:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pkgload</span><span class="fu">::</span><span class="fu"><a href="https://pkgload.r-lib.org/reference/load_all.html" class="external-link">load_all</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="st">"pkgdown/shiny/events"</span><span class="op">)</span></span></code></pre></div>
 <p>The <a href="https://github.com/jbkunst/highcharter-shiny" class="external-link">original

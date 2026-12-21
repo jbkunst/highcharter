@@ -19,6 +19,13 @@ eruption.
 Compare cities, extend a passenger forecast, or rearrange an item chart
 using Shiny proxies.
 
+[![](../shiny-gallery/dashboard-redesign.webp)](https://jkunst.com/highcharter/live/dashboard-redesign/index.md)
+
+## Dashboard redesign
+
+Apply one design checklist to four charts of UK gas consumption using
+Shiny proxies.
+
 [![](../shiny-gallery/events.webp)](https://jkunst.com/highcharter/live/events/index.md)
 
 ## Equalizer
